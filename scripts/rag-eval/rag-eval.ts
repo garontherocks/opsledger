@@ -179,7 +179,7 @@ export type AnswerResult = {
   outcome: Outcome;
   /** Validator or provider error code when the answer was rejected. */
   code?: string;
-  claims: { text: string; citations: Citation[] }[];
+  claims: { kind: 'claim' | 'nextStep'; text: string; citations: Citation[] }[];
   /** Model-written reasons for abstaining (shown to the human reviewer). */
   unknowns: string[];
 };
@@ -227,7 +227,11 @@ export async function runRagEval(makeProvider: (current: () => string) => TextPr
           ...base,
           sources: answer.sources.map(s => goldenId.get(s.runbookId) ?? 'unknown'),
           outcome,
-          claims: [...answer.content.claims, ...answer.content.nextSteps].map(c => ({
+          claims: [
+            ...answer.content.claims.map(c => ({ ...c, kind: 'claim' as const })),
+            ...answer.content.nextSteps.map(c => ({ ...c, kind: 'nextStep' as const })),
+          ].map(c => ({
+            kind: c.kind,
             text: c.text,
             citations: c.citations.map(x => ({ runbook: runbookOf.get(x.chunkId) ?? 'unknown', quote: x.quote })),
           })),

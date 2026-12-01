@@ -96,6 +96,16 @@ export const SKILLS: Skill[] = [
     flows: [],
   },
   {
+    id: 'llm-judge',
+    name: 'Calibrated LLM judge',
+    tool: "Qwen3 14B and Gemini as judges · blind human labels · Cohen's kappa",
+    provenance: 'recorded',
+    note: 'Two judge models grade whether each RAG claim is supported by its quotes and answers the question. Their verdicts are recorded once and compared in CI with blind human labels: agreement, kappa, false passes and hidden controls.',
+    files: ['llm-judge.unit.test.ts'],
+    steps: [],
+    flows: [],
+  },
+  {
     id: 'prompt-injection-evals',
     name: 'Prompt-injection & eval regression',
     tool: 'Promptfoo · deterministic graders · egress guard',
