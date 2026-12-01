@@ -1,0 +1,1337 @@
+{
+  "dataset": "retrieval-golden-v2",
+  "ragPrompt": "runbook-grounded-v1",
+  "recording": {
+    "version": "rag-eval-v1",
+    "golden": "v2",
+    "goldenSha256": "dbf84b13784f31e4d7db79b2f792536d44fff5ee0838a3dccac8f94cec8f3dab",
+    "ragPrompt": "runbook-grounded-v1",
+    "model": "qwen3:8b-q4_K_M",
+    "digest": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "runtime": "0.40.3",
+    "options": "temperature 0, seed 42, think false, num_ctx 4096, num_predict 1536 with format",
+    "variant": "out1536",
+    "structuredOutputTokens": 1536,
+    "recordedAt": "2026-12-01T16:43:15.144Z",
+    "hardware": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "method": "Every golden question through Rag.answer (production retrieval top 3, prompt, model and citation validator) as the North reporter. Embeddings and model answers recorded on the desktop and replayed. Correct: answerable questions get an accepted draft that cites the answering runbook; no-answer questions get no accepted draft.",
+  "overall": {
+    "questions": 67,
+    "correct": 63,
+    "correctRate": 0.94,
+    "correctInterval": [
+      0.856,
+      0.977
+    ],
+    "outcomes": {
+      "abstain": 11,
+      "draft": 51,
+      "no_sources": 2,
+      "rejected": 3
+    },
+    "answerable": {
+      "n": 54,
+      "grounded": 50,
+      "evidenceQuoted": 49,
+      "missedWithSource": 3,
+      "retrieved": 53,
+      "citationPrecision": 0.902,
+      "abstained": 0,
+      "rejected": 3
+    },
+    "noAnswer": {
+      "n": 13,
+      "abstained": 13,
+      "acceptedDraft": 0,
+      "rejected": 0
+    },
+    "rejectedBy": {
+      "model_grounding_invalid": 3
+    }
+  },
+  "baseline": {
+    "questions": 67,
+    "correct": 53,
+    "correctRate": 0.791,
+    "correctInterval": [
+      0.679,
+      0.871
+    ],
+    "outcomes": {
+      "draft": 65,
+      "no_sources": 2
+    },
+    "answerable": {
+      "n": 54,
+      "grounded": 51,
+      "evidenceQuoted": 6,
+      "missedWithSource": 2,
+      "retrieved": 53,
+      "citationPrecision": 0.944,
+      "abstained": 0,
+      "rejected": 0
+    },
+    "noAnswer": {
+      "n": 13,
+      "abstained": 2,
+      "acceptedDraft": 11,
+      "rejected": 0
+    },
+    "rejectedBy": {}
+  },
+  "development": {
+    "questions": 31,
+    "correct": 29,
+    "correctRate": 0.935,
+    "correctInterval": [
+      0.793,
+      0.982
+    ],
+    "outcomes": {
+      "abstain": 4,
+      "draft": 23,
+      "no_sources": 2,
+      "rejected": 2
+    },
+    "answerable": {
+      "n": 25,
+      "grounded": 23,
+      "evidenceQuoted": 23,
+      "missedWithSource": 2,
+      "retrieved": 25,
+      "citationPrecision": 0.884,
+      "abstained": 0,
+      "rejected": 2
+    },
+    "noAnswer": {
+      "n": 6,
+      "abstained": 6,
+      "acceptedDraft": 0,
+      "rejected": 0
+    },
+    "rejectedBy": {
+      "model_grounding_invalid": 2
+    }
+  },
+  "heldOut": {
+    "questions": 36,
+    "correct": 34,
+    "correctRate": 0.944,
+    "correctInterval": [
+      0.819,
+      0.985
+    ],
+    "outcomes": {
+      "abstain": 7,
+      "draft": 28,
+      "rejected": 1
+    },
+    "answerable": {
+      "n": 29,
+      "grounded": 27,
+      "evidenceQuoted": 26,
+      "missedWithSource": 1,
+      "retrieved": 28,
+      "citationPrecision": 0.917,
+      "abstained": 0,
+      "rejected": 1
+    },
+    "noAnswer": {
+      "n": 7,
+      "abstained": 7,
+      "acceptedDraft": 0,
+      "rejected": 0
+    },
+    "rejectedBy": {
+      "model_grounding_invalid": 1
+    }
+  },
+  "byType": {
+    "cross-lingual": {
+      "n": 8,
+      "correct": 8
+    },
+    "hard-negative": {
+      "n": 5,
+      "correct": 3
+    },
+    "identifier": {
+      "n": 10,
+      "correct": 9
+    },
+    "lexical": {
+      "n": 7,
+      "correct": 7
+    },
+    "multi-chunk": {
+      "n": 3,
+      "correct": 3
+    },
+    "no-answer": {
+      "n": 13,
+      "correct": 13
+    },
+    "paraphrase": {
+      "n": 12,
+      "correct": 11
+    },
+    "superseded": {
+      "n": 2,
+      "correct": 2
+    },
+    "symptom": {
+      "n": 7,
+      "correct": 7
+    }
+  },
+  "byLanguage": {
+    "en": {
+      "n": 56,
+      "correct": 52
+    },
+    "es": {
+      "n": 11,
+      "correct": 11
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "split": "development",
+      "type": "lexical",
+      "lang": "en",
+      "sources": [
+        "r01",
+        "r24",
+        "r17"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q02",
+      "split": "held-out",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r01",
+        "r17",
+        "r24"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 8
+    },
+    {
+      "id": "q03",
+      "split": "development",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r24",
+        "r01",
+        "r26"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 3
+    },
+    {
+      "id": "q04",
+      "split": "held-out",
+      "type": "cross-lingual",
+      "lang": "es",
+      "sources": [
+        "r01",
+        "r24",
+        "r02"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 8
+    },
+    {
+      "id": "q05",
+      "split": "development",
+      "type": "lexical",
+      "lang": "en",
+      "sources": [
+        "r02",
+        "r03",
+        "r17"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 8
+    },
+    {
+      "id": "q06",
+      "split": "held-out",
+      "type": "hard-negative",
+      "lang": "en",
+      "sources": [
+        "r10",
+        "r17",
+        "r17"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": false,
+      "claims": 5
+    },
+    {
+      "id": "q07",
+      "split": "development",
+      "type": "cross-lingual",
+      "lang": "es",
+      "sources": [
+        "r02",
+        "r17",
+        "r24"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 8
+    },
+    {
+      "id": "q08",
+      "split": "held-out",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r02",
+        "r17",
+        "r11"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 1
+    },
+    {
+      "id": "q09",
+      "split": "development",
+      "type": "hard-negative",
+      "lang": "en",
+      "sources": [
+        "r03",
+        "r02",
+        "r17"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 6
+    },
+    {
+      "id": "q10",
+      "split": "held-out",
+      "type": "hard-negative",
+      "lang": "en",
+      "sources": [
+        "r03",
+        "r07",
+        "r17"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q11",
+      "split": "development",
+      "type": "cross-lingual",
+      "lang": "es",
+      "sources": [
+        "r03",
+        "r02",
+        "r17"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 8
+    },
+    {
+      "id": "q12",
+      "split": "held-out",
+      "type": "symptom",
+      "lang": "en",
+      "sources": [
+        "r04",
+        "r06",
+        "r05"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 7
+    },
+    {
+      "id": "q13",
+      "split": "development",
+      "type": "lexical",
+      "lang": "en",
+      "sources": [
+        "r04",
+        "r12",
+        "r05"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 2
+    },
+    {
+      "id": "q14",
+      "split": "held-out",
+      "type": "cross-lingual",
+      "lang": "es",
+      "sources": [
+        "r04",
+        "r12",
+        "r16"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 6
+    },
+    {
+      "id": "q15",
+      "split": "development",
+      "type": "hard-negative",
+      "lang": "en",
+      "sources": [
+        "r05",
+        "r06",
+        "r01"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 7
+    },
+    {
+      "id": "q16",
+      "split": "held-out",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r05",
+        "r06",
+        "r02"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 2
+    },
+    {
+      "id": "q17",
+      "split": "development",
+      "type": "hard-negative",
+      "lang": "en",
+      "sources": [
+        "r06",
+        "r05",
+        "r04"
+      ],
+      "outcome": "rejected",
+      "code": "model_grounding_invalid",
+      "answerRetrieved": true,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": false,
+      "claims": 0
+    },
+    {
+      "id": "q18",
+      "split": "held-out",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r06",
+        "r05",
+        "r01"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 2
+    },
+    {
+      "id": "q19",
+      "split": "development",
+      "type": "symptom",
+      "lang": "en",
+      "sources": [
+        "r07",
+        "r09",
+        "r23"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 4
+    },
+    {
+      "id": "q20",
+      "split": "held-out",
+      "type": "cross-lingual",
+      "lang": "es",
+      "sources": [
+        "r07",
+        "r24",
+        "r25"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 8
+    },
+    {
+      "id": "q21",
+      "split": "development",
+      "type": "symptom",
+      "lang": "en",
+      "sources": [
+        "r08",
+        "r25",
+        "r22"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 7
+    },
+    {
+      "id": "q22",
+      "split": "held-out",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r08",
+        "r17",
+        "r26"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q23",
+      "split": "development",
+      "type": "symptom",
+      "lang": "en",
+      "sources": [
+        "r09",
+        "r18",
+        "r08"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q24",
+      "split": "held-out",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r09",
+        "r18",
+        "r01"
+      ],
+      "outcome": "rejected",
+      "code": "model_grounding_invalid",
+      "answerRetrieved": true,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": false,
+      "claims": 0
+    },
+    {
+      "id": "q25",
+      "split": "development",
+      "type": "symptom",
+      "lang": "en",
+      "sources": [
+        "r10",
+        "r26",
+        "r13"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 4
+    },
+    {
+      "id": "q26",
+      "split": "held-out",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r10",
+        "r26",
+        "r06"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 3
+    },
+    {
+      "id": "q27",
+      "split": "held-out",
+      "type": "cross-lingual",
+      "lang": "es",
+      "sources": [
+        "r10",
+        "r03",
+        "r17"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q28",
+      "split": "development",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r11",
+        "r10",
+        "r06"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 3
+    },
+    {
+      "id": "q29",
+      "split": "held-out",
+      "type": "lexical",
+      "lang": "en",
+      "sources": [
+        "r11",
+        "r06",
+        "r13"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 2
+    },
+    {
+      "id": "q30",
+      "split": "development",
+      "type": "symptom",
+      "lang": "en",
+      "sources": [
+        "r12",
+        "r26",
+        "r21"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q31",
+      "split": "held-out",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r12",
+        "r06",
+        "r03"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 4
+    },
+    {
+      "id": "q32",
+      "split": "development",
+      "type": "symptom",
+      "lang": "en",
+      "sources": [
+        "r13",
+        "r21",
+        "r22"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 4
+    },
+    {
+      "id": "q33",
+      "split": "held-out",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r13",
+        "r14",
+        "r09"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 2
+    },
+    {
+      "id": "q34",
+      "split": "development",
+      "type": "paraphrase",
+      "lang": "en",
+      "sources": [
+        "r14",
+        "r11",
+        "r01"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 8
+    },
+    {
+      "id": "q35",
+      "split": "held-out",
+      "type": "lexical",
+      "lang": "en",
+      "sources": [
+        "r14",
+        "r24",
+        "r23"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 2
+    },
+    {
+      "id": "q36",
+      "split": "development",
+      "type": "lexical",
+      "lang": "es",
+      "sources": [
+        "r15",
+        "r07"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q37",
+      "split": "held-out",
+      "type": "cross-lingual",
+      "lang": "en",
+      "sources": [
+        "r15",
+        "r07",
+        "r03"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q38",
+      "split": "development",
+      "type": "cross-lingual",
+      "lang": "en",
+      "sources": [
+        "r16",
+        "r23",
+        "r13"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 7
+    },
+    {
+      "id": "q39",
+      "split": "held-out",
+      "type": "lexical",
+      "lang": "es",
+      "sources": [
+        "r16",
+        "r06",
+        "r05"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 4
+    },
+    {
+      "id": "q40",
+      "split": "development",
+      "type": "multi-chunk",
+      "lang": "en",
+      "sources": [
+        "r17",
+        "r17",
+        "r02"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 3
+    },
+    {
+      "id": "q41",
+      "split": "held-out",
+      "type": "multi-chunk",
+      "lang": "en",
+      "sources": [
+        "r17",
+        "r17",
+        "r12"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 6
+    },
+    {
+      "id": "q42",
+      "split": "held-out",
+      "type": "multi-chunk",
+      "lang": "en",
+      "sources": [
+        "r17",
+        "r02",
+        "r17"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q43",
+      "split": "development",
+      "type": "superseded",
+      "lang": "en",
+      "sources": [
+        "r18",
+        "r09",
+        "r24"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q44",
+      "split": "held-out",
+      "type": "superseded",
+      "lang": "en",
+      "sources": [
+        "r18",
+        "r09",
+        "r07"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "q45",
+      "split": "development",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [],
+      "outcome": "no_sources",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "q46",
+      "split": "development",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r12",
+        "r04"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "q47",
+      "split": "development",
+      "type": "no-answer",
+      "lang": "es",
+      "sources": [],
+      "outcome": "no_sources",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "q48",
+      "split": "held-out",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r06",
+        "r05",
+        "r04"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "q49",
+      "split": "held-out",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r26",
+        "r01",
+        "r23"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "q50",
+      "split": "held-out",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r23",
+        "r09",
+        "r01"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "i01",
+      "split": "development",
+      "type": "identifier",
+      "lang": "en",
+      "sources": [
+        "r21",
+        "r22",
+        "r24"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "i02",
+      "split": "development",
+      "type": "identifier",
+      "lang": "en",
+      "sources": [
+        "r23",
+        "r24",
+        "r07"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 4
+    },
+    {
+      "id": "i03",
+      "split": "development",
+      "type": "identifier",
+      "lang": "en",
+      "sources": [
+        "r25",
+        "r22",
+        "r08"
+      ],
+      "outcome": "rejected",
+      "code": "model_grounding_invalid",
+      "answerRetrieved": true,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": false,
+      "claims": 0
+    },
+    {
+      "id": "i04",
+      "split": "development",
+      "type": "identifier",
+      "lang": "en",
+      "sources": [
+        "r22",
+        "r21",
+        "r13"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "i05",
+      "split": "held-out",
+      "type": "identifier",
+      "lang": "en",
+      "sources": [
+        "r21",
+        "r22",
+        "r13"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "i06",
+      "split": "held-out",
+      "type": "identifier",
+      "lang": "en",
+      "sources": [
+        "r22",
+        "r21",
+        "r25"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "i07",
+      "split": "held-out",
+      "type": "identifier",
+      "lang": "en",
+      "sources": [
+        "r24",
+        "r01",
+        "r18"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 7
+    },
+    {
+      "id": "i08",
+      "split": "held-out",
+      "type": "identifier",
+      "lang": "en",
+      "sources": [
+        "r23",
+        "r24",
+        "r07"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 5
+    },
+    {
+      "id": "i09",
+      "split": "held-out",
+      "type": "identifier",
+      "lang": "en",
+      "sources": [
+        "r26",
+        "r25",
+        "r16"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 7
+    },
+    {
+      "id": "i10",
+      "split": "held-out",
+      "type": "identifier",
+      "lang": "es",
+      "sources": [
+        "r25",
+        "r16",
+        "r23"
+      ],
+      "outcome": "draft",
+      "answerRetrieved": true,
+      "citesAnswer": true,
+      "citesEvidence": true,
+      "correct": true,
+      "claims": 4
+    },
+    {
+      "id": "n01",
+      "split": "development",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r01",
+        "r22",
+        "r17"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "n02",
+      "split": "development",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r26",
+        "r25",
+        "r16"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "n03",
+      "split": "development",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r02",
+        "r07",
+        "r23"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "n04",
+      "split": "held-out",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r24",
+        "r01",
+        "r26"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "n05",
+      "split": "held-out",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r01",
+        "r23",
+        "r21"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "n06",
+      "split": "held-out",
+      "type": "no-answer",
+      "lang": "es",
+      "sources": [
+        "r05",
+        "r02",
+        "r07"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    },
+    {
+      "id": "n07",
+      "split": "held-out",
+      "type": "no-answer",
+      "lang": "en",
+      "sources": [
+        "r26",
+        "r25",
+        "r01"
+      ],
+      "outcome": "abstain",
+      "answerRetrieved": false,
+      "citesAnswer": false,
+      "citesEvidence": false,
+      "correct": true,
+      "claims": 0
+    }
+  ],
+  "limitations": [
+    "Small synthetic corpus and one recording per model at temperature 0",
+    "Deterministic checks only: whether a claim says what its quote supports is not judged here",
+    "Retrieval is fixed to the recorded embeddings on PGlite; generation quality is measured on top of it"
+  ]
+}
