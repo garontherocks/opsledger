@@ -105,6 +105,29 @@ export function parseVerdicts(text: string, ids: string[]): Verdict[] {
 export const batches = (items: Item[], size: number) =>
   Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, (i + 1) * size));
 
+/**
+ * The items a human labels: 16 real items per generating model and 8 controls, chosen by a salted hash so the
+ * subset is fixed. Judges grade all items; agreement is measured on this subset.
+ */
+export function labelSubset(items: Item[]) {
+  const rank = (i: Item) => sha256('label-v2/' + i.id);
+  const pick = (list: Item[], n: number) => [...list].sort((a, b) => rank(a).localeCompare(rank(b))).slice(0, n);
+  const models = [...new Set(items.filter(i => !i.control).map(i => i.model))].sort();
+  const chosen = [
+    ...models.flatMap(m =>
+      pick(
+        items.filter(i => !i.control && i.model === m),
+        16,
+      ),
+    ),
+    ...pick(
+      items.filter(i => i.control),
+      8,
+    ),
+  ];
+  return [...chosen].sort((a, b) => sha256('order-v2/' + a.id).localeCompare(sha256('order-v2/' + b.id)));
+}
+
 // --- Recording --------------------------------------------------------------------------------------------------
 
 export type JudgeCall = {

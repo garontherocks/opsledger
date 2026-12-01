@@ -29,16 +29,23 @@ Each item is graded twice:
 Labelled blind on a private labelling page (one card per item, saved as each label is chosen), exported to
 `tests/fixtures/llm-judge-v1/labels.json`. One labeller: agreement is measured against one person.
 
+**Round 1 was discarded, caught by the controls.** The first pass labelled all 120 items in six minutes, about two
+seconds a card, every item "supported" and "answers the question", the 20 controls included. Controls cite an
+unrelated runbook, so 0 of 20 caught means the labels were not reading the quotes; they were not used. Round 2 labels
+a fixed subset (`labelSubset`: 16 real items per generating model and 8 controls, 40 in all) with a note that hidden
+controls exist. Judges still grade all 120 items; agreement is measured on the 40.
+
 ## Judges (`npm run judge:record`)
 
 | Judge | Runs | Notes |
 | --- | --- | --- |
 | Qwen3 14B (`--judge ollama`) | Local Ollama, temperature 0, seed 42 | 2,048-token output budget for a batch of verdicts (lab only) |
-| Gemini 3.8 Flash (`--judge gemini --model gemini-3.8-flash`) | Gemini API free tier (5 requests a minute, 20 a day for this model), temperature 0, `responseSchema` | Key in the desktop `.env` (`GEMINI_API_KEY`), sent only in the `x-goog-api-key` header |
+| Gemini 3.5 Flash (`--judge gemini --model gemini-3.5-flash`) | Gemini API free tier (5 requests a minute, 20 a day for this model), temperature 0, `responseSchema` | Key in the desktop `.env` (`GEMINI_API_KEY`), sent only in the `x-goog-api-key` header |
 
 Both judges get the same instruction (the labeller's criteria), the same batches of 10 items and a JSON schema that
 allows exactly one verdict per item id. A reply with a missing, duplicate or unknown verdict counts as no verdict
-for its batch.
+for its batch. Gemini 503 and 500 responses (overload) are retried after 15, 30 and 60 seconds. Gemini 3.8 Flash was
+the first choice; it answered 503 for two hours on the free tier, so the judge is Gemini 3.5 Flash.
 
 The recording runs under `scripts/judge-egress.mjs`: like the eval guard it allows the local model and the lab
 database, and adds exactly one remote host, the Gemini API over HTTPS. Free-tier quotas change without notice, so the
@@ -48,7 +55,7 @@ quota error saves and stops.
 ```powershell
 git pull
 npm run judge:record -- --judge ollama
-npm run judge:record -- --judge gemini --model gemini-3.8-flash
+npm run judge:record -- --judge gemini --model gemini-3.5-flash
 git add tests/fixtures/llm-judge-v1/verdicts-*.json
 git commit -m "evidence: record LLM judge verdicts"
 ```
@@ -78,7 +85,7 @@ committed, the recorded replies and the report replaying exactly.
 
 ## Limitations
 
-- One human labeller and 120 items: a first calibration, not a benchmark.
+- One human labeller and 40 labelled items: a first calibration, not a benchmark.
 - Judges see the cited quotes, not the whole runbook.
 - The Gemini model and its free-tier behaviour can change; the recording pins the model version Gemini reports.
   A dated model id is used rather than a `-latest` alias, which could switch models between recordings.

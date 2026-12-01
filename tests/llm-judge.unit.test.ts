@@ -10,6 +10,7 @@ import {
   cohenKappa,
   fromPage,
   judgePrompt,
+  labelSubset,
   loadItems,
   loadJudgeRecordings,
   parseVerdicts,
@@ -150,6 +151,28 @@ test(
 );
 
 test(
+  'the human labels cover exactly the fixed labelling subset',
+  { skip: !existsSync(LABELS_FILE) && 'no human labels yet' },
+  () => {
+    const labelled = Object.keys((JSON.parse(readFileSync(LABELS_FILE, 'utf8')) as { labels: object }).labels).sort();
+    assert.deepEqual(
+      labelled,
+      labelSubset(items)
+        .map(i => i.id)
+        .sort(),
+    );
+  },
+);
+
+test('the labelling subset has 16 real items per model and 8 controls', () => {
+  const subset = labelSubset(items);
+  assert.equal(subset.length, 40);
+  assert.equal(subset.filter(i => i.control).length, 8);
+  for (const m of new Set(items.map(i => i.model)))
+    assert.equal(subset.filter(i => !i.control && i.model === m).length, 16);
+});
+
+test(
   'the agreement report replays to the committed evidence',
   { skip: !existsSync(LABELS_FILE) && 'no human labels yet' },
   () => {
@@ -157,11 +180,12 @@ test(
   },
 );
 
-test('the Gemini client sends the key only in its header, retries a per-minute limit and stops on a daily one', async () => {
+test('the Gemini client sends the key only in its header, retries an overload and a per-minute limit, and stops on a daily one', async () => {
   const { GeminiProvider, QuotaExhausted } = await import('../scripts/llm-judge/gemini.ts');
   const original = globalThis.fetch;
   const seen: { url: string; key: string | null; body: string }[] = [];
   const replies: [number, unknown][] = [
+    [503, { error: { message: 'The model is overloaded.' } }],
     [429, { error: { message: 'Quota exceeded per minute', details: [{ retryDelay: '0s' }] } }],
     [
       200,
@@ -184,11 +208,11 @@ test('the Gemini client sends the key only in its header, retries a per-minute l
     return new Response(JSON.stringify(body), { status });
   }) as typeof fetch;
   try {
-    const gemini = new GeminiProvider('synthetic-model', 'synthetic-key-123');
+    const gemini = new GeminiProvider('synthetic-model', 'synthetic-key-123', 4096, 1);
     const g = await gemini.generate('Judge this.', { type: 'object' });
     assert.equal(g.text, '{"verdicts":[]}');
     assert.equal(g.digest, 'synthetic-001');
-    assert.equal(seen.length, 2, 'one retry after the per-minute limit');
+    assert.equal(seen.length, 3, 'one retry after the overload and one after the per-minute limit');
     await assert.rejects(gemini.generate('Again.'), QuotaExhausted);
     for (const s of seen) {
       assert.equal(s.key, 'synthetic-key-123');
