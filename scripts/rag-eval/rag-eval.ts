@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { config } from '../../apps/api/src/config.ts';
 import { HttpError } from '../../apps/api/src/errors.ts';
 import type { Generation, TextProvider } from '../../apps/api/src/local-model.ts';
-import { Rag, RAG_PROMPT_VERSION } from '../../apps/api/src/rag.ts';
+import { Rag, RAG_MIN_SCORE, RAG_PROMPT_VERSION } from '../../apps/api/src/rag.ts';
 import { testDatabase } from '../../tests/database.ts';
 import { seedLab, NORTH } from '../seed.ts';
 import { wilson } from '../model-contrast/contrast.ts';
@@ -226,9 +226,14 @@ export async function runRagEval(makeProvider: (current: () => string) => TextPr
       } catch (error) {
         if (!(error instanceof HttpError)) throw error; // replay mismatches and bugs fail the run
         const rejected = error.code.startsWith('model_') && error.code !== 'model_unavailable';
+        // A rejected answer returns no sources, but the model was shown some. Repeat the answer path's own search
+        // (top 3, score >= 0.2) so retrieval and generation failures can still be told apart.
+        const shown = (await retrieval.search('north-reporter', NORTH, { q: q.q.slice(0, 200), limit: 3 })).filter(
+          h => h.score >= RAG_MIN_SCORE,
+        );
         results.push({
           ...base,
-          sources: [],
+          sources: shown.map(h => goldenId.get(h.runbookId) ?? 'unknown'),
           outcome: rejected ? 'rejected' : 'error',
           code: error.code,
           claims: [],

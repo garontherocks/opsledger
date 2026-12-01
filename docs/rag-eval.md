@@ -62,6 +62,42 @@ git commit -m "evidence: record end-to-end RAG answers, Qwen3 8B and 14B"
 git push
 ```
 
+## Results of the first recording (2026-12-01)
+
+Ollama 0.40.3 on an RTX 4070 Ti SUPER, `qwen3:8b-q4_K_M` and `qwen3:14b-q4_K_M`, prompt `runbook-grounded-v1`.
+Reports: [`evidence/rag-eval-qwen3-8b-q4-K-M.json`](../evidence/rag-eval-qwen3-8b-q4-K-M.json),
+[`evidence/rag-eval-qwen3-14b-q4-K-M.json`](../evidence/rag-eval-qwen3-14b-q4-K-M.json).
+
+| 67 questions | Top-source baseline | Qwen3 8B | Qwen3 14B |
+| --- | --- | --- | --- |
+| Correct (95% CI) | 53 (0.68–0.87) | 50 (0.63–0.84) | **57 (0.75–0.92)** |
+| Held-out correct | — | 28 / 36 | 31 / 36 |
+| Answerable: grounded draft | 51 / 54 | 37 / 54 | 44 / 54 |
+| Answerable: expected evidence quoted | 6 / 54 | 36 / 54 | 42 / 54 |
+| Answer runbook among the sources shown | 53 / 54 | 53 / 54 | 53 / 54 |
+| Citation precision | 0.94 | 0.91 | **1.00** |
+| No-answer: accepted drafts | **11 / 13** | **0 / 13** | **0 / 13** |
+| Rejected by the validator | 0 | 16 (13 truncated, 3 invalid citation) | 9 (8 truncated, 1 invalid citation) |
+
+**Finding: retrieval is rarely the bottleneck, and almost every miss is a refusal, not a wrong answer.** The
+answering runbook was among the sources shown in 53 of 54 answerable questions. With the right source shown, the 8B's
+16 misses were all rejections by the contract or citation validator; the 14B's 9 were 8 rejections and 1 abstention
+(`q31`). The only accepted draft that did not cite the answering runbook is the 8B on `q06`, the one question where
+retrieval did not show it: a hard negative, answered from the similar runbook `r10` with a valid quote. The citation
+check proves a quote exists in a source, not that the source answers the question; that gap is what the next block
+(a calibrated judge) is for.
+
+**Finding: the models beat the baseline where it matters.** The baseline looks competitive on answerable questions
+because retrieval is good, but it answers 11 of 13 questions that have no answer. Both models abstained on all 13,
+and they quote the evidence the golden set expects (36 and 42 times against 6).
+
+**Finding: most rejections are an output budget, not a reasoning error.** 13 of the 8B's 16 rejections and 8 of the
+14B's 9 are `model_truncated`: the reply hit `num_predict` (768 tokens with a schema) before the JSON closed, and the
+parser refused the partial answer. The 8B is also weak on cross-lingual questions (2 of 8, against 5 of 8 for the 14B).
+
+**Next experiment:** raise the output budget and measure whether the truncated answers come back without new
+unsupported citations, the same one-variable ablation as the agent prompts.
+
 ## Tests (`tests/rag-eval.integration.test.ts`)
 
 - Canonical ids round-trip; invented ids survive unchanged.
@@ -69,7 +105,9 @@ git push
 - A model that invents quotes has every answer rejected by the citation validator.
 - The trivial baseline is grounded exactly when retrieval ranked the answer first; its recording replays into a fresh
   database with identical scores.
-- Each committed recording replays to its committed report.
+- A rejected answer still records the sources the model was shown.
+- Each committed recording replays to its committed report. `npm run rag:eval:report` rebuilds the reports from the
+  recordings when the scoring changes.
 
 ## Limitations
 
