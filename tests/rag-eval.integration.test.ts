@@ -137,9 +137,9 @@ test(
     for (const recording of recordings) {
       assert.equal(recording.manifest.goldenSha256, goldenSha256(), 'recorded against the current golden set');
       const scored = scoreAll(await runRagEval(current => replayingProvider(recording, current), port++));
-      const committed = JSON.parse(readFileSync(reportFile(recording.manifest.model), 'utf8')) as ReturnType<
-        typeof ragReport
-      >;
+      const committed = JSON.parse(
+        readFileSync(reportFile(recording.manifest.model, recording.manifest.variant), 'utf8'),
+      ) as ReturnType<typeof ragReport>;
       assert.deepEqual(ragReport(scored, recording.manifest, baseline), committed, recording.manifest.model);
     }
   },

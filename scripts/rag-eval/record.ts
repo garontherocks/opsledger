@@ -1,5 +1,6 @@
 // Records the end-to-end RAG evaluation on the desktop (docs/rag-eval.md).
-//   npm run rag:eval:record
+//   npm run rag:eval:record                              (product output budget, 768 tokens)
+//   npm run rag:eval:record -- --output-tokens 1536      (lab ablation, recorded as variant out1536)
 // Answers every question of retrieval golden set v2 through the production answer path (Rag.answer) with the pinned
 // Qwen3 8B from .env, then with CONTRAST_MODEL (default qwen3:14b-q4_K_M), both through the production Ollama
 // provider (temperature 0, seed 42, thinking off). Retrieval uses the committed golden embeddings, so the model is
@@ -9,7 +10,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { config } from '../../apps/api/src/config.ts';
-import { OllamaProvider, type TextProvider } from '../../apps/api/src/local-model.ts';
+import { OllamaProvider, OUTPUT_BUDGET, type TextProvider } from '../../apps/api/src/local-model.ts';
 import { RAG_PROMPT_VERSION } from '../../apps/api/src/rag.ts';
 import {
   goldenSha256,
@@ -54,6 +55,10 @@ if (!contrast) throw new Error(`${contrastName} is not installed: run \`ollama p
 if (process.env.CONTRAST_DIGEST && process.env.CONTRAST_DIGEST !== contrast.digest)
   throw new Error(`${contrastName} digest ${contrast.digest} differs from CONTRAST_DIGEST`);
 const only = process.argv.includes('--only-pinned');
+// Lab ablation: the structured output budget (product default 768 tokens). A raised budget records as its own variant.
+const budgetFlag = process.argv.indexOf('--output-tokens');
+const outputTokens = budgetFlag >= 0 ? Number(process.argv[budgetFlag + 1]) : OUTPUT_BUDGET.structured;
+const variant = outputTokens === OUTPUT_BUDGET.structured ? undefined : `out${outputTokens}`;
 const models = only ? [pinned] : [pinned, contrast];
 
 let hardware = 'unknown';
@@ -83,13 +88,16 @@ const DB_PORT = 55446;
 const baseline = scoreAll(await runRagEval(() => topSourceBaseline, DB_PORT));
 mkdirSync(RAG_EVAL_DIR, { recursive: true });
 for (const model of models) {
-  const ollama = new OllamaProvider({
-    ...settings,
-    // Lab-only: the product's model allowlist stays at the 8B; the contrast model is pinned by digest here instead.
-    OLLAMA_MODEL: model.name as typeof settings.OLLAMA_MODEL,
-    OLLAMA_DIGEST: model.digest,
-    AI_TIMEOUT_MS: 120000,
-  });
+  const ollama = new OllamaProvider(
+    {
+      ...settings,
+      // Lab-only: the product's model allowlist stays at the 8B; the contrast model is pinned by digest here instead.
+      OLLAMA_MODEL: model.name as typeof settings.OLLAMA_MODEL,
+      OLLAMA_DIGEST: model.digest,
+      AI_TIMEOUT_MS: 120000,
+    },
+    { structuredOutputTokens: outputTokens },
+  );
   const live: TextProvider = {
     async generate(text, format) {
       const result = await ollama.generate(text, format);
@@ -117,16 +125,17 @@ for (const model of models) {
     model: model.name,
     digest: model.digest,
     runtime,
-    options: 'temperature 0, seed 42, think false, num_ctx 4096, num_predict 768 with format',
+    options: `temperature 0, seed 42, think false, num_ctx 4096, num_predict ${outputTokens} with format`,
+    ...(variant ? { variant, structuredOutputTokens: outputTokens } : {}),
     recordedAt: new Date().toISOString(),
     hardware,
   };
-  writeFileSync(recordingFile(model.name), JSON.stringify({ manifest, answers }, null, 2) + '\n');
+  writeFileSync(recordingFile(model.name, variant), JSON.stringify({ manifest, answers }, null, 2) + '\n');
   const report = ragReport(scoreAll(run), manifest, baseline);
-  writeFileSync(reportFile(model.name), JSON.stringify(report, null, 2) + '\n');
+  writeFileSync(reportFile(model.name, variant), JSON.stringify(report, null, 2) + '\n');
   const o = report.overall;
   console.log(
-    `${model.name}: ${o.correct}/${o.questions} correct (baseline ${report.baseline.correct}), ` +
+    `${model.name}${variant ? ' ' + variant : ''}: ${o.correct}/${o.questions} correct (baseline ${report.baseline.correct}), ` +
       `no-answer accepted drafts ${o.noAnswer.acceptedDraft}/${o.noAnswer.n}, rejected ${JSON.stringify(o.rejectedBy)}, ` +
       `${Math.round((Date.now() - started) / 1000)} s`,
   );

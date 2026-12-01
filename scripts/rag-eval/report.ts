@@ -25,6 +25,11 @@ for (const file of readdirSync(RAG_EVAL_DIR).filter(f => f.startsWith('recording
   const recording = loadRagRecording(`${RAG_EVAL_DIR}/${file}`)!;
   const scored = scoreAll(await runRagEval(current => replayingProvider(recording, current), 55446));
   const report = ragReport(scored, recording.manifest, baseline);
-  writeFileSync(reportFile(recording.manifest.model), JSON.stringify(report, null, 2) + '\n');
-  console.log(`${recording.manifest.model}: ${report.overall.correct}/${report.overall.questions} correct`);
+  writeFileSync(
+    reportFile(recording.manifest.model, recording.manifest.variant),
+    JSON.stringify(report, null, 2) + '\n',
+  );
+  console.log(
+    `${recording.manifest.model}${recording.manifest.variant ? ' ' + recording.manifest.variant : ''}: ${report.overall.correct}/${report.overall.questions} correct`,
+  );
 }

@@ -14,10 +14,19 @@ export type Generation = {
 export interface TextProvider {
   generate(prompt: string, format?: Record<string, unknown>): Promise<Generation>;
 }
+/** Output budgets in tokens. The product uses the defaults; lab experiments may raise the structured one. */
+export const OUTPUT_BUDGET = { text: 256, structured: 768, structuredMax: 4096 } as const;
 export class OllamaProvider implements TextProvider {
   private settings: Settings;
-  constructor(settings: Settings) {
+  private structuredBudget: number;
+  constructor(settings: Settings, options: { structuredOutputTokens?: number } = {}) {
     this.settings = settings;
+    const budget = options.structuredOutputTokens ?? OUTPUT_BUDGET.structured;
+    if (!Number.isInteger(budget) || budget < OUTPUT_BUDGET.structured || budget > OUTPUT_BUDGET.structuredMax)
+      throw new Error(
+        `structuredOutputTokens must be an integer from ${OUTPUT_BUDGET.structured} to ${OUTPUT_BUDGET.structuredMax}`,
+      );
+    this.structuredBudget = budget;
   }
   async generate(prompt: string, format?: Record<string, unknown>): Promise<Generation> {
     if (prompt.length > 12000) throw new HttpError(413, 'ai_input_budget', 'Summary input budget exceeded');
@@ -81,7 +90,12 @@ export class OllamaProvider implements TextProvider {
             stream: false,
             think: false,
             keep_alive: 0,
-            options: { temperature: 0, seed: 42, num_ctx: 4096, num_predict: format ? 768 : 256 },
+            options: {
+              temperature: 0,
+              seed: 42,
+              num_ctx: 4096,
+              num_predict: format ? this.structuredBudget : OUTPUT_BUDGET.text,
+            },
           }),
         );
       if (output.model !== this.settings.OLLAMA_MODEL)

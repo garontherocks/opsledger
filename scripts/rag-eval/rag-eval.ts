@@ -29,8 +29,12 @@ export const RAG_EVAL_SET = 'v2' as const;
 export const SECRET = 'rag-eval-synthetic-secret-'.padEnd(40, 'x');
 
 export const slug = (model: string) => model.replace(/[^a-z0-9.]+/gi, '-').replace(/-+$/, '');
-export const recordingFile = (model: string) => `${RAG_EVAL_DIR}/recording-${slug(model)}.json`;
-export const reportFile = (model: string) => `evidence/rag-eval-${slug(model)}.json`;
+/** A lab variant of the answer path, e.g. `out1536` for a raised structured output budget; none for the product. */
+const suffix = (variant?: string) => (variant ? `-${variant}` : '');
+export const recordingFile = (model: string, variant?: string) =>
+  `${RAG_EVAL_DIR}/recording-${slug(model)}${suffix(variant)}.json`;
+export const reportFile = (model: string, variant?: string) =>
+  `evidence/rag-eval-${slug(model)}${suffix(variant)}.json`;
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
 // --- Stable identities -------------------------------------------------------------------------------------------
@@ -77,6 +81,9 @@ export type RagRecording = {
     digest: string;
     runtime: string;
     options: string;
+    /** Set for lab variants; absent for the product configuration. */
+    variant?: string;
+    structuredOutputTokens?: number;
     recordedAt: string;
     hardware: string;
     synthetic?: boolean;
