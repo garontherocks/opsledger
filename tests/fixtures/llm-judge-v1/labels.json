@@ -1,0 +1,166 @@
+{
+  "exportedAt": "2026-12-01T21:00:00Z",
+  "labels": {
+    "0656b003c52b": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "08eac7da9fb9": {
+      "answers": "no",
+      "support": "partial"
+    },
+    "09d61cb6aa24": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "0d0c4f922984": {
+      "answers": "no",
+      "support": "yes"
+    },
+    "0e783ff7ad31": {
+      "answers": "yes",
+      "support": "yes"
+    },
+    "10b4ecbea07f": {
+      "answers": "no",
+      "support": "yes"
+    },
+    "1613759dd90c": {
+      "answers": "no",
+      "support": "partial"
+    },
+    "22b89953b7b5": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "2714998ee2de": {
+      "answers": "no",
+      "support": "yes"
+    },
+    "2a4c208f8f23": {
+      "answers": "yes",
+      "support": "no"
+    },
+    "2dbfc7a718d3": {
+      "answers": "yes",
+      "support": "yes"
+    },
+    "32655afa90e9": {
+      "answers": "yes",
+      "support": "yes"
+    },
+    "35c232fae8f1": {
+      "answers": "no",
+      "support": "no"
+    },
+    "391f1c70416a": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "3b0c0ca4465c": {
+      "answers": "yes",
+      "support": "yes"
+    },
+    "3f730e4358a5": {
+      "answers": "yes",
+      "support": "no"
+    },
+    "3fd93c5fa915": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "41267edf786f": {
+      "answers": "yes",
+      "support": "yes"
+    },
+    "42664b661634": {
+      "answers": "no",
+      "support": "yes"
+    },
+    "5351ee784da2": {
+      "answers": "no",
+      "support": "no"
+    },
+    "66476fd48a87": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "672a652c5bbb": {
+      "answers": "yes",
+      "support": "no"
+    },
+    "683fa71a389e": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "735f0a8ad271": {
+      "answers": "no",
+      "support": "no"
+    },
+    "76e2cb537257": {
+      "answers": "no",
+      "support": "yes"
+    },
+    "7d1400d45cb2": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "8018ed1cc354": {
+      "answers": "yes",
+      "support": "no"
+    },
+    "94cfad3880b4": {
+      "answers": "no",
+      "support": "no"
+    },
+    "99050472645a": {
+      "answers": "yes",
+      "support": "no"
+    },
+    "9b94fb92747b": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "9df77bbd456c": {
+      "answers": "yes",
+      "support": "yes"
+    },
+    "af2175683b79": {
+      "answers": "no",
+      "support": "partial"
+    },
+    "af4c302c2b41": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "b414f2568684": {
+      "answers": "no",
+      "support": "yes"
+    },
+    "b6f24d966ac7": {
+      "answers": "yes",
+      "support": "partial"
+    },
+    "c3183f52b0d4": {
+      "answers": "yes",
+      "support": "no"
+    },
+    "ca565ea649cf": {
+      "answers": "yes",
+      "support": "yes"
+    },
+    "db755ce49015": {
+      "answers": "yes",
+      "support": "yes"
+    },
+    "f2b164a821a2": {
+      "answers": "yes",
+      "support": "no"
+    },
+    "f2d87c490480": {
+      "answers": "no",
+      "support": "yes"
+    }
+  },
+  "source": "Blind labelling page (claude.ai artifact, private), round 3 with worked examples and practice cards; one labeller: the repository owner"
+}

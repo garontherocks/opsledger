@@ -31,8 +31,8 @@ Labelled blind on a private labelling page (one card per item, saved as each lab
 
 **Round 1 was discarded, caught by the controls.** The first pass labelled all 120 items in six minutes, about two
 seconds a card, every item "supported" and "answers the question", the 20 controls included. Controls cite an
-unrelated runbook, so 0 of 20 caught means the labels were not reading the quotes; they were not used. Round 2 labels
-a fixed subset (`labelSubset`: 16 real items per generating model and 8 controls, 40 in all) with a note that hidden
+unrelated runbook, so 0 of 20 caught means the labels were not reading the quotes; they were not used. Round 2 labelled a
+fixed subset (`labelSubset`: 16 real items per generating model and 8 controls, 40 in all) with a note that hidden
 controls exist. Judges still grade all 120 items; agreement is measured on the 40.
 
 ## Judges (`npm run judge:record`)
@@ -40,12 +40,13 @@ controls exist. Judges still grade all 120 items; agreement is measured on the 4
 | Judge | Runs | Notes |
 | --- | --- | --- |
 | Qwen3 14B (`--judge ollama`) | Local Ollama, temperature 0, seed 42 | 2,048-token output budget for a batch of verdicts (lab only) |
-| Gemini 3.5 Flash (`--judge gemini --model gemini-3.5-flash`) | Gemini API free tier (5 requests a minute, 20 a day for this model), temperature 0, `responseSchema` | Key in the desktop `.env` (`GEMINI_API_KEY`), sent only in the `x-goog-api-key` header |
+| Gemini 3.1 Flash Lite (`--judge gemini --model gemini-3.1-flash-lite`) | Gemini API free tier (15 requests a minute, 500 a day for this model), temperature 0, `responseSchema` | Key in the desktop `.env` (`GEMINI_API_KEY`), sent only in the `x-goog-api-key` header |
 
 Both judges get the same instruction (the labeller's criteria), the same batches of 10 items and a JSON schema that
 allows exactly one verdict per item id. A reply with a missing, duplicate or unknown verdict counts as no verdict
 for its batch. Gemini 503 and 500 responses (overload) are retried after 15, 30 and 60 seconds. Gemini 3.8 Flash was
-the first choice; it answered 503 for two hours on the free tier, so the judge is Gemini 3.5 Flash.
+the first choice and 3.5 Flash the second; on this free-tier project both answered 503 for hours, even to a one-line
+request without a schema, while 3.1 Flash Lite answered, so the judge is Gemini 3.1 Flash Lite.
 
 The recording runs under `scripts/judge-egress.mjs`: like the eval guard it allows the local model and the lab
 database, and adds exactly one remote host, the Gemini API over HTTPS. Free-tier quotas change without notice, so the
@@ -55,7 +56,7 @@ quota error saves and stops.
 ```powershell
 git pull
 npm run judge:record -- --judge ollama
-npm run judge:record -- --judge gemini --model gemini-3.5-flash
+npm run judge:record -- --judge gemini --model gemini-3.1-flash-lite
 git add tests/fixtures/llm-judge-v1/verdicts-*.json
 git commit -m "evidence: record LLM judge verdicts"
 ```
@@ -77,6 +78,40 @@ supported; kappa is 0 for a judge that passes everything, which is why kappa is 
 The human labels also measure the generators directly: how many of each model's accepted claims are supported and
 answer the question. That is the faithfulness the deterministic checks cannot see.
 
+## Results (2026-12-01)
+
+**Round 2 also failed its controls (3 of 8)**: the labeller judged whether a claim was true, not whether the quote
+said it, because the instructions were abstract. Round 3 rewrote the page around one question ("if you could read
+only this quote, would it be enough to know the claim is true?"), three worked examples and two practice cards with
+feedback. It took ten and a half minutes and **caught all 8 controls**; it is the reference below.
+
+| 40 labelled items | Always supported | Qwen3 14B judge | Gemini 3.1 Flash Lite judge |
+| --- | --- | --- | --- |
+| Items judged | 40 | 40 | 31 (one batch of 10 repeated an id and left one out) |
+| Support agreement (95% CI) | 15 (0.24–0.53) | 25 / 40 (0.47–0.76) | 19 / 31 (0.44–0.76) |
+| Cohen's kappa, pass/fail | 0 | **0.33** | **0.32** |
+| False passes (human: not supported) | 25 | **15** | **12** |
+| False fails | 0 | 0 | 0 |
+| Controls caught | 0 / 8 | **8 / 8** | **7 / 7** |
+| Answers-the-question kappa | 0 | −0.18 | −0.05 |
+
+What the human labels say about the generators: **14B claims fully supported 10 of 16** (0.39–0.82), **8B 5 of 16**
+(0.14–0.56), most of the rest "partial": the claim adds a step, a number or a condition the quote does not state. This
+is the faithfulness gap the citation validator cannot see.
+
+**Finding: both judges catch a quote that is about something else, and miss a claim that goes beyond its quote.**
+Every control was flagged, and no judge failed a claim the human passed. But kappa is only fair (about 0.33): both
+judges passed 12 to 15 claims the human marked partial or unsupported. A judge model reads "the quote is on topic"
+as "the quote supports it".
+
+**Finding: neither judge can tell whether a claim answers the question.** Agreement on that is at or below chance
+(kappa −0.18 and −0.05).
+
+**Decision:** an LLM judge is not used as a quality gate here. It is useful as a cheap filter for flagrant mismatches
+(a quote from the wrong runbook), not as evidence that an answer is faithful; that still needs a human or a stricter
+check. The local 8B-class models in this project are not reliable judges of their own kind's faithfulness, and the
+free commercial judge was no better.
+
 ## Tests (`tests/llm-judge.unit.test.ts`)
 
 Kappa against worked examples, the always-supported baseline, the label mapping, the verdict contract, blind items,
@@ -85,7 +120,9 @@ committed, the recorded replies and the report replaying exactly.
 
 ## Limitations
 
-- One human labeller and 40 labelled items: a first calibration, not a benchmark.
+- One human labeller, 40 labelled items, one round that passed its controls: a first calibration, not a benchmark.
+- Gemini judged 31 of the 40: one batch reply repeated an item id and omitted another. The schema can restrict ids
+  to the batch but cannot require them to be distinct, so the parser rejected the batch; it was not retried.
 - Judges see the cited quotes, not the whole runbook.
 - The Gemini model and its free-tier behaviour can change; the recording pins the model version Gemini reports.
   A dated model id is used rather than a `-latest` alias, which could switch models between recordings.
