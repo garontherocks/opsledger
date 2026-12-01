@@ -1346,6 +1346,6 @@
   "limitations": [
     "Small synthetic corpus and one recording per model at temperature 0",
     "Deterministic checks only: whether a claim says what its quote supports is not judged here",
-    "Retrieval is fixed to the recorded embeddings; generation quality is measured on top of it"
+    "Retrieval is fixed to the recorded embeddings on PGlite; generation quality is measured on top of it"
   ]
 }

@@ -185,7 +185,9 @@ export async function runRagEval(makeProvider: (current: () => string) => TextPr
   const golden = loadGolden(goldenDir(RAG_EVAL_SET));
   const embeddings = golden.recording;
   if (!embeddings) throw new Error(`golden ${RAG_EVAL_SET} embeddings are not recorded`);
-  const db = await testDatabase(port);
+  // Always PGlite, on the desktop and in CI: the prompt carries cosine scores, and their last digits depend on the
+  // database engine, so a recording replays only on the engine it was recorded with.
+  const db = await testDatabase(port, { engine: 'pglite' });
   try {
     await seedLab(db.pool, crypto.randomUUID() + '-Pass9!');
     const { retrieval, goldenId } = await indexCorpus(db.pool, SECRET, golden.corpus, embeddingReplay(embeddings));
@@ -405,7 +407,7 @@ export function ragReport(scored: Scored[], recording: RagRecording['manifest'],
     limitations: [
       'Small synthetic corpus and one recording per model at temperature 0',
       'Deterministic checks only: whether a claim says what its quote supports is not judged here',
-      'Retrieval is fixed to the recorded embeddings; generation quality is measured on top of it',
+      'Retrieval is fixed to the recorded embeddings on PGlite; generation quality is measured on top of it',
     ],
   };
 }

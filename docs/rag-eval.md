@@ -46,6 +46,11 @@ into a fresh one with different ids, and the scores must match.
 If the corpus, the queries, the embeddings, the prompt or the retrieval change, a prompt hash stops matching and the
 replay fails, asking for a new recording.
 
+The evaluation always runs on PGlite, also in CI where the other integration tests use native PostgreSQL. The prompt
+carries each source's cosine score, and its last digits differ between pgvector on the two engines: the first CI replay
+of the desktop recording on native PostgreSQL failed on exactly that, while ranks were identical. Record and replay
+therefore share one engine.
+
 ## Recording on the desktop (Windows)
 
 Uses the same `.env` as the model contrast (`OLLAMA_MODEL`, `OLLAMA_DIGEST`, `OLLAMA_EXPECTED_VERSION`) and

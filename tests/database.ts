@@ -4,8 +4,12 @@ import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
 import { Pool } from 'pg';
 import { randomUUID } from 'node:crypto';
 import { migrate } from '../scripts/migrate.ts';
-export async function testDatabase(port = 55432) {
-  const external = process.env.TEST_DATABASE_URL;
+/**
+ * `engine: 'pglite'` ignores TEST_DATABASE_URL. Recorded evaluations need it: their prompts carry cosine scores,
+ * whose last digits differ between pgvector on native PostgreSQL and on PGlite, so record and replay must share one.
+ */
+export async function testDatabase(port = 55432, options: { engine?: 'pglite' } = {}) {
+  const external = options.engine === 'pglite' ? undefined : process.env.TEST_DATABASE_URL;
   if (external) {
     const url = new URL(external);
     if (!['127.0.0.1', 'localhost'].includes(url.hostname) || !url.pathname.endsWith('_test'))
