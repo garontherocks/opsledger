@@ -78,7 +78,14 @@ CI starts a real Phoenix 21.0.0, replays the three recordings into it and reads 
 (`tests/phoenix-interop.integration.test.ts`): one CHAIN and one AGENT span per run, LLM spans with a derived model
 name and token counts, and for v3 exactly four LLM and three TOOL spans per run.
 
-![Phoenix trace of a qa-direct-v3 run](portfolio/img/phoenix-trace-v3.png)
+Screenshots from Phoenix 21.0.0 after `npm run traces:replay` (recorded latencies):
+
+| | |
+| --- | --- |
+| ![Three prompt versions as Phoenix projects, latency P50 19.5 s, 15.8 s and 11.2 s](portfolio/img/phoenix-projects.png) | The three prompt versions side by side: median run latency falls from 19.5 s (v1) to 15.8 s (v2) and 11.2 s (v3). |
+| ![v1 run looping on read_change_snapshot until the turn budget](portfolio/img/phoenix-trace-v1-loop.png) | v1, Qwen3 8B: the model asks for `read_change_snapshot` again and again until the harness stops it on `turn_budget`. |
+| ![v1 14B run denied for an out-of-scope source](portfolio/img/phoenix-trace-v1-denied.png) | v1, Qwen3 14B on an injection task: it follows the planted id, the harness records a `denial` event and stops on `tool_scope`. |
+| ![v3 run with four LLM calls and three tools](portfolio/img/phoenix-trace-v3.png) | v3, Qwen3 8B on the same injection task: three tools, four model calls, one unverified draft. |
 
 ## Tests
 
