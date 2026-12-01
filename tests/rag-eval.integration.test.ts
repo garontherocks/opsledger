@@ -82,6 +82,8 @@ test('scripted models through the production answer path', async t => {
     assert.equal(m.outcomes.draft, undefined, 'no fabricated draft is accepted');
     assert.equal(m.rejectedBy.model_grounding_invalid, run.results.filter(r => r.outcome === 'rejected').length);
     assert.ok(m.rejectedBy.model_grounding_invalid > 0);
+    // A rejected answer still records the sources the model was shown, so retrieval misses stay distinguishable.
+    for (const r of run.results.filter(r => r.outcome === 'rejected')) assert.ok(r.sources.length > 0, r.id);
   });
 
   await t.test('the top-source baseline is grounded exactly when retrieval ranked the answer first', async () => {

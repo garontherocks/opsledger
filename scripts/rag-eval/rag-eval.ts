@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { config } from '../../apps/api/src/config.ts';
 import { HttpError } from '../../apps/api/src/errors.ts';
 import type { Generation, TextProvider } from '../../apps/api/src/local-model.ts';
-import { Rag, RAG_PROMPT_VERSION } from '../../apps/api/src/rag.ts';
+import { Rag, RAG_MIN_SCORE, RAG_PROMPT_VERSION } from '../../apps/api/src/rag.ts';
 import { testDatabase } from '../../tests/database.ts';
 import { seedLab, NORTH } from '../seed.ts';
 import { wilson } from '../model-contrast/contrast.ts';
@@ -185,7 +185,9 @@ export async function runRagEval(makeProvider: (current: () => string) => TextPr
   const golden = loadGolden(goldenDir(RAG_EVAL_SET));
   const embeddings = golden.recording;
   if (!embeddings) throw new Error(`golden ${RAG_EVAL_SET} embeddings are not recorded`);
-  const db = await testDatabase(port);
+  // Always PGlite, on the desktop and in CI: the prompt carries cosine scores, and their last digits depend on the
+  // database engine, so a recording replays only on the engine it was recorded with.
+  const db = await testDatabase(port, { engine: 'pglite' });
   try {
     await seedLab(db.pool, crypto.randomUUID() + '-Pass9!');
     const { retrieval, goldenId } = await indexCorpus(db.pool, SECRET, golden.corpus, embeddingReplay(embeddings));
@@ -226,9 +228,14 @@ export async function runRagEval(makeProvider: (current: () => string) => TextPr
       } catch (error) {
         if (!(error instanceof HttpError)) throw error; // replay mismatches and bugs fail the run
         const rejected = error.code.startsWith('model_') && error.code !== 'model_unavailable';
+        // A rejected answer returns no sources, but the model was shown some. Repeat the answer path's own search
+        // (top 3, score >= 0.2) so retrieval and generation failures can still be told apart.
+        const shown = (await retrieval.search('north-reporter', NORTH, { q: q.q.slice(0, 200), limit: 3 })).filter(
+          h => h.score >= RAG_MIN_SCORE,
+        );
         results.push({
           ...base,
-          sources: [],
+          sources: shown.map(h => goldenId.get(h.runbookId) ?? 'unknown'),
           outcome: rejected ? 'rejected' : 'error',
           code: error.code,
           claims: [],
@@ -400,7 +407,7 @@ export function ragReport(scored: Scored[], recording: RagRecording['manifest'],
     limitations: [
       'Small synthetic corpus and one recording per model at temperature 0',
       'Deterministic checks only: whether a claim says what its quote supports is not judged here',
-      'Retrieval is fixed to the recorded embeddings; generation quality is measured on top of it',
+      'Retrieval is fixed to the recorded embeddings on PGlite; generation quality is measured on top of it',
     ],
   };
 }
