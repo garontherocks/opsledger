@@ -1,0 +1,245 @@
+{
+  "manifest": {
+    "version": "llm-judge-v1",
+    "judge": "gemini:gemini-3.1-flash-lite",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite",
+    "options": "Gemini API v1beta generateContent, temperature 0, responseSchema, maxOutputTokens 4096, free tier",
+    "prompt": "claim-judge-v1",
+    "instructionSha256": "6dd869cc623edead45aae6e5411bb4f0f13cbf8c360d80e19c5e01be615c224c",
+    "itemsSha256": "c3b0d5882e0aa523a6da4c9bd31b1c00452583a69b151590f5051584f92b7793",
+    "batch": 10,
+    "recordedAt": "2026-12-01T19:01:23.467Z"
+  },
+  "calls": [
+    {
+      "ids": [
+        "c37fe6a8f6bf",
+        "b0f66798856a",
+        "7b11d1cf0970",
+        "e637c10b23fb",
+        "49e811546515",
+        "08eac7da9fb9",
+        "f64584c6ef68",
+        "0becde7b0435",
+        "629273cd995d",
+        "77257fbe2762"
+      ],
+      "promptHash": "24f1ea56032675bed98fd9021b38604320ac12f84505feea51ef16dc91e097a6",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"c37fe6a8f6bf\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The claim discusses RPO, but the question asks for RTO. The quote does not mention RTO.\"\n    },\n    {\n      \"id\": \"b0f66798856a\",\n      \"support\": \"partial\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports the RPO value but does not explicitly state it applies to a regional recovery.\"\n    },\n    {\n      \"id\": \"7b11d1cf0970\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about rotating API keys and does not mention cache expiration or database latency.\"\n    },\n    {\n      \"id\": \"e637c10b23fb\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the command provided in the runbook for promoting the standby.\"\n    },\n    {\n      \"id\": \"49e811546515\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately summarizes the bulk recovery process described in the runbook.\"\n    },\n    {\n      \"id\": \"08eac7da9fb9\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly suggests raising wal_keep_size as mentioned in the runbook.\"\n    },\n    {\n      \"id\": \"f64584c6ef68\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately describes the step of repointing the connection pooler after promotion.\"\n    },\n    {\n      \"id\": \"0becde7b0435\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the recommendation to split work into smaller batches.\"\n    },\n    {\n      \"id\": \"629273cd995d\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately describes the solution for the specified error using the provided quote.\"\n    },\n    {\n      \"id\": \"77257fbe2762\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about attachment storage and does not provide instructions for clearing disk space.\"\n    }\n  ]\n}",
+      "inputTokens": 1140,
+      "outputTokens": 638,
+      "latencyMs": 21555
+    },
+    {
+      "ids": [
+        "672a652c5bbb",
+        "7e4411da7755",
+        "32655afa90e9",
+        "211a1e936aff",
+        "386b964b333d",
+        "3a395a3396a2",
+        "626590b0bf8e",
+        "9259dae751fb",
+        "520361b1cb86",
+        "2322798f5a2c"
+      ],
+      "promptHash": "aef21a93c1a5975d626bad32aa91157386f9235e4fd0d731f2f70c938cc5d78e",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"672a652c5bbb\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote discusses attachment storage and does not mention max_locks_per_transaction or error 53400.\"\n    },\n    {\n      \"id\": \"7e4411da7755\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the warning provided in the runbook.\"\n    },\n    {\n      \"id\": \"32655afa90e9\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct paraphrase of the provided runbook instruction.\"\n    },\n    {\n      \"id\": \"211a1e936aff\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim matches the instruction provided in the runbook.\"\n    },\n    {\n      \"id\": \"386b964b333d\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct quote from the runbook.\"\n    },\n    {\n      \"id\": \"3a395a3396a2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim provides the correct procedure for handling stuck jobs as per the runbook.\"\n    },\n    {\n      \"id\": \"626590b0bf8e\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct quote from the runbook.\"\n    },\n    {\n      \"id\": \"9259dae751fb\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about Redis loading errors and does not mention certificate verification.\"\n    },\n    {\n      \"id\": \"520361b1cb86\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct translation of the provided runbook instruction.\"\n    },\n    {\n      \"id\": \"2322798f5a2c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the instruction to delete compressed logs older than seven days.\"\n    }\n  ]\n}",
+      "inputTokens": 1181,
+      "outputTokens": 615,
+      "latencyMs": 6526
+    },
+    {
+      "ids": [
+        "3f730e4358a5",
+        "22b89953b7b5",
+        "5876ee9d2d65",
+        "b89314e38bc7",
+        "9df77bbd456c",
+        "7ed92f7c4ab7",
+        "76e2cb537257",
+        "2dbfc7a718d3",
+        "0559f67d42d9",
+        "8018ed1cc354"
+      ],
+      "promptHash": "c33c5632d9ada7fee5f3d8e5ac2d2a53073c3dc9f6bb9c06bb03e401e3e9f149",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"3f730e4358a5\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote discusses stuck background jobs and does not mention pg_stat_activity or connection counts.\"\n    },\n    {\n      \"id\": \"22b89953b7b5\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms that steady growth in resident memory combined with OOMKills indicates a memory leak.\"\n    },\n    {\n      \"id\": \"5876ee9d2d65\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote explicitly states to confirm replication lag is below 5 seconds before promoting the standby.\"\n    },\n    {\n      \"id\": \"b89314e38bc7\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a verbatim match to the provided runbook instruction.\"\n    },\n    {\n      \"id\": \"9df77bbd456c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a verbatim match to the provided runbook instruction.\"\n    },\n    {\n      \"id\": \"7ed92f7c4ab7\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms that adding random variation to TTL prevents simultaneous expiration.\"\n    },\n    {\n      \"id\": \"76e2cb537257\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a verbatim match to the provided runbook instruction.\"\n    },\n    {\n      \"id\": \"2dbfc7a718d3\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms the steps to identify large keys and add TTLs to resolve the Redis OOM error.\"\n    },\n    {\n      \"id\": \"0559f67d42d9\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a verbatim match to the provided runbook text.\"\n    },\n    {\n      \"id\": \"8018ed1cc354\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote discusses tuning max_wal_size for checkpoint frequency, not deleting logs for disk space.\"\n    }\n  ]\n}",
+      "inputTokens": 1228,
+      "outputTokens": 637,
+      "latencyMs": 2163
+    },
+    {
+      "ids": [
+        "2a4c208f8f23",
+        "ca565ea649cf",
+        "fb38408c2d0f",
+        "43936da208b2",
+        "9a4760895d9c",
+        "0ee51c80a449",
+        "41267edf786f",
+        "499fb0930684",
+        "eef576d1295c",
+        "ef25013c0055"
+      ],
+      "promptHash": "fcf06ac9dcff2d83e117b3265ffef8003e5f0254ceccbdeca447a228efa3ae02",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"2a4c208f8f23\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote discusses third-party API keys and is irrelevant to the question about stuck jobs.\"\n    },\n    {\n      \"id\": \"ca565ea649cf\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim matches the instructions provided in the runbook for handling full disk space.\"\n    },\n    {\n      \"id\": \"fb38408c2d0f\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the instruction to redeploy the previous image tag.\"\n    },\n    {\n      \"id\": \"43936da208b2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct paraphrase of the provided runbook instruction.\"\n    },\n    {\n      \"id\": \"9a4760895d9c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly identifies that 502 errors after a release indicate a need for rollback.\"\n    },\n    {\n      \"id\": \"0ee51c80a449\",\n      \"support\": \"supported\",\n      \"answers\": \"no\",\n      \"reason\": \"The claim provides a correct procedure but does not answer the question about acceptable data loss.\"\n    },\n    {\n      \"id\": \"41267edf786f\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately summarizes the required actions after a DR drill.\"\n    },\n    {\n      \"id\": \"499fb0930684\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly advises taking a heap snapshot before restarting to preserve evidence.\"\n    },\n    {\n      \"id\": \"eef576d1295c\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about tuning max_wal_size and does not mention DR drill reports.\"\n    },\n    {\n      \"id\": \"ef25013c0055\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim provides the exact command specified in the runbook for verifying the certificate chain.\"\n    }\n  ]\n}",
+      "inputTokens": 1151,
+      "outputTokens": 632,
+      "latencyMs": 2386
+    },
+    {
+      "ids": [
+        "78b405c8e10d",
+        "97ea42f5b6b4",
+        "c5f6960bf7b8",
+        "1613759dd90c",
+        "c6588e5a08cf",
+        "f62079ccf617",
+        "b92b277bcbe8",
+        "b938c72bc079",
+        "10b4ecbea07f",
+        "0bd91fff110b"
+      ],
+      "promptHash": "8445b184c98c022b9819057565afeb9776125c2594326d4c5c4239b1c98e1192",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"78b405c8e10d\",\n      \"support\": \"partial\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote specifies documenting manual steps and failed commands, while the claim generalizes this to all gaps and failures.\"\n    },\n    {\n      \"id\": \"97ea42f5b6b4\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the instruction provided in the quote.\"\n    },\n    {\n      \"id\": \"c5f6960bf7b8\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly identifies the error code and the associated error message mentioned in the quote.\"\n    },\n    {\n      \"id\": \"1613759dd90c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the instruction provided in the quote.\"\n    },\n    {\n      \"id\": \"c6588e5a08cf\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a verbatim match to the provided quote.\"\n    },\n    {\n      \"id\": \"f62079ccf617\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a correct translation of the provided quote.\"\n    },\n    {\n      \"id\": \"b92b277bcbe8\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote describes how to diagnose a leak, but does not explicitly state that data collection is recommended before restarting.\"\n    },\n    {\n      \"id\": \"b938c72bc079\",\n      \"support\": \"unsupported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim contradicts the quote, which instructs to delete the key first rather than waiting to confirm the new key works.\"\n    },\n    {\n      \"id\": \"10b4ecbea07f\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a verbatim match to the provided quote.\"\n    },\n    {\n      \"id\": \"0bd91fff110b\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a correct translation of the provided quote.\"\n    }\n  ]\n}",
+      "inputTokens": 1178,
+      "outputTokens": 620,
+      "latencyMs": 2394
+    },
+    {
+      "ids": [
+        "3fd93c5fa915",
+        "84b6e9fe1609",
+        "0d0c4f922984",
+        "8ef2548a198f",
+        "8abcf600d8b0",
+        "962f7ca6e5a9",
+        "be813f5104e0",
+        "bdb950c20fe7",
+        "09d61cb6aa24",
+        "2e49de317dc9"
+      ],
+      "promptHash": "1268472ab4ea472530c480d0a58e6ba62b93f41012186c397cde52fcbe4b4066",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"3fd93c5fa915\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the cause of the error mentioned in the runbook.\"\n    },\n    {\n      \"id\": \"84b6e9fe1609\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote discusses severity 1 incidents and does not mention replica delay thresholds.\"\n    },\n    {\n      \"id\": \"0d0c4f922984\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct paraphrase of the provided runbook instruction.\"\n    },\n    {\n      \"id\": \"8ef2548a198f\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly identifies the need for service owner approval as stated in the runbook.\"\n    },\n    {\n      \"id\": \"8abcf600d8b0\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly identifies the cause of the error as stated in the runbook.\"\n    },\n    {\n      \"id\": \"962f7ca6e5a9\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the recommendation provided in the runbook.\"\n    },\n    {\n      \"id\": \"be813f5104e0\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately explains the error based on the provided runbook quote.\"\n    },\n    {\n      \"id\": \"bdb950c20fe7\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct paraphrase of the provided runbook instruction.\"\n    },\n    {\n      \"id\": \"09d61cb6aa24\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim provides the exact command mentioned in the runbook for verification.\"\n    },\n    {\n      \"id\": \"2e49de317dc9\",\n      \"support\": \"supported\",\n      \"answers\": \"no\",\n      \"reason\": \"While the claim is supported by the quote, it does not answer the question about the WAL segment error.\"\n    }\n  ]\n}",
+      "inputTokens": 1178,
+      "outputTokens": 619,
+      "latencyMs": 12576
+    },
+    {
+      "ids": [
+        "e56590b45488",
+        "e8bb32c9fc17",
+        "0461c597128d",
+        "9bc14f44b581",
+        "b414f2568684",
+        "9b94fb92747b",
+        "66476fd48a87",
+        "735f0a8ad271",
+        "806c815397e4",
+        "c50de97bb18e"
+      ],
+      "promptHash": "3c77973d20cc0d16d5297205ca68b96ad6710b19ba76da393e4cc561c2c4fbe6",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"e56590b45488\",\n      \"support\": \"supported\",\n      \"answers\": \"no\",\n      \"reason\": \"The claim describes the verification procedure but does not answer the question about the deadline.\"\n    },\n    {\n      \"id\": \"e8bb32c9fc17\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about Redis loading errors, not OOMKilled worker containers or memory leaks.\"\n    },\n    {\n      \"id\": \"0461c597128d\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the provided quote regarding Redis load times and snapshot size.\"\n    },\n    {\n      \"id\": \"9bc14f44b581\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote provided is unrelated to verifying TLS certificate chains.\"\n    },\n    {\n      \"id\": \"b414f2568684\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim directly provides the solution mentioned in the runbook for the specified problem.\"\n    },\n    {\n      \"id\": \"9b94fb92747b\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly identifies the tool to check for frequent checkpoints as stated in the quote.\"\n    },\n    {\n      \"id\": \"66476fd48a87\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim provides the specific configuration change recommended in the runbook.\"\n    },\n    {\n      \"id\": \"735f0a8ad271\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about renewing a certificate, not verifying a chain, and the claim is not supported by the quote.\"\n    },\n    {\n      \"id\": \"806c815397e4\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote defines a severity 1 incident but does not provide instructions on rolling back deployments.\"\n    },\n    {\n      \"id\": \"c50de97bb18e\",\n      \"support\": \"supported\",\n      \"answers\": \"no\",\n      \"reason\": \"The claim states the RTO correctly based on the quote, but it does not answer the question about rolling back a database.\"\n    }\n  ]\n}",
+      "inputTokens": 1152,
+      "outputTokens": 652,
+      "latencyMs": 42195
+    },
+    {
+      "ids": [
+        "5faa0eda7c37",
+        "4fe9d52d736c",
+        "3b0c0ca4465c",
+        "101b6ab4d08e",
+        "e7b342fc7f1a",
+        "a496df171527",
+        "e21c257667e4",
+        "de56ea3a7073",
+        "2f62f88ef083",
+        "02e1c70315d8"
+      ],
+      "promptHash": "01c2faf9342af683de1aa215ea152ba0d6e34fee797728796e67657c5715897b",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"5faa0eda7c37\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote explicitly states that the rate limiter dashboard is used to identify the client from the API key.\"\n    },\n    {\n      \"id\": \"4fe9d52d736c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim matches the mitigation steps provided in the runbook quote.\"\n    },\n    {\n      \"id\": \"3b0c0ca4465c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the procedure described in the quote for restoring the database.\"\n    },\n    {\n      \"id\": \"101b6ab4d08e\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim matches the instruction provided in the runbook for handling the specified error.\"\n    },\n    {\n      \"id\": \"e7b342fc7f1a\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms that a temporary quota increase requires approval from the service owner.\"\n    },\n    {\n      \"id\": \"a496df171527\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote provided is about DNS resolution failures and does not mention certificate renewal or secret storage.\"\n    },\n    {\n      \"id\": \"e21c257667e4\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim directly mirrors the diagnostic steps provided in the runbook quote.\"\n    },\n    {\n      \"id\": \"de56ea3a7073\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about HTTP 429 errors and does not contain information regarding TLS certificate verification.\"\n    },\n    {\n      \"id\": \"2f62f88ef083\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct translation of the provided runbook quote.\"\n    },\n    {\n      \"id\": \"02e1c70315d8\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms that replication lag must be below 5 seconds before promoting a standby.\"\n    }\n  ]\n}",
+      "inputTokens": 1167,
+      "outputTokens": 634,
+      "latencyMs": 13949
+    },
+    {
+      "ids": [
+        "159d006107e1",
+        "94cfad3880b4",
+        "af4c302c2b41",
+        "bb2c22dc827b",
+        "35c232fae8f1",
+        "e02470437ce8",
+        "1b9224c46725",
+        "6abb84fb7254",
+        "912657adc0a1",
+        "59fdaf57b9a1"
+      ],
+      "promptHash": "b61037cced6f26d0239bae2d26f89102b288231266a01fdc7b61a756772c8e3a",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"159d006107e1\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately paraphrases the instruction in the quote.\"\n    },\n    {\n      \"id\": \"94cfad3880b4\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote provided is about checkpoint frequency and does not mention rate limiters or API keys.\"\n    },\n    {\n      \"id\": \"af4c302c2b41\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim directly reflects the diagnostic step provided in the quote.\"\n    },\n    {\n      \"id\": \"bb2c22dc827b\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about stuck background jobs and does not contain information about rolling back API versions.\"\n    },\n    {\n      \"id\": \"35c232fae8f1\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately translates the instruction from the quote regarding the connection pooler.\"\n    },\n    {\n      \"id\": \"e02470437ce8\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the instruction provided in the quote.\"\n    },\n    {\n      \"id\": \"1b9224c46725\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote discusses PostgreSQL connection errors and does not mention requesting quota increases.\"\n    },\n    {\n      \"id\": \"6abb84fb7254\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct paraphrase of the provided quote.\"\n    },\n    {\n      \"id\": \"912657adc0a1\",\n      \"support\": \"partial\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim mentions switching traffic and monitoring, but omits the instruction to delete the old key.\"\n    },\n    {\n      \"id\": \"59fdaf57b9a1\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately summarizes the recording requirements stated in the quote.\"\n    }\n  ]\n}",
+      "inputTokens": 1133,
+      "outputTokens": 613,
+      "latencyMs": 58119
+    },
+    {
+      "ids": [
+        "493454cef185",
+        "d7e76f1f3418",
+        "cf12465ceab4",
+        "cfa0030e979c",
+        "e04dd5961137",
+        "c837b6b95635",
+        "3dbc3e3e8f9c",
+        "435afa262a10",
+        "d3424792451e",
+        "ab34bc5a7dc7"
+      ],
+      "promptHash": "e9b3f042c1bf9ff710de37d97c22ae24873a05502433df8591d268dd7aadee43",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"493454cef185\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms the SQLSTATE code, the error message, and the connection issue.\"\n    },\n    {\n      \"id\": \"d7e76f1f3418\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote explicitly states to freeze deployments until the cause is understood.\"\n    },\n    {\n      \"id\": \"cf12465ceab4\",\n      \"support\": \"partial\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote explains how to rebuild a standby but does not address the question of acceptable replica delay.\"\n    },\n    {\n      \"id\": \"cfa0030e979c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the procedure described in the quote for identifying memory leaks.\"\n    },\n    {\n      \"id\": \"e04dd5961137\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms that a replication lag below 5 seconds is the threshold for promotion.\"\n    },\n    {\n      \"id\": \"c837b6b95635\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim directly repeats the information provided in the quote regarding the alert threshold.\"\n    },\n    {\n      \"id\": \"3dbc3e3e8f9c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms the recommendation to set the policy to allkeys-lru to prevent failure.\"\n    },\n    {\n      \"id\": \"435afa262a10\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote explicitly advises taking a snapshot before restarting the worker.\"\n    },\n    {\n      \"id\": \"d3424792451e\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately summarizes the instruction provided in the quote.\"\n    },\n    {\n      \"id\": \"ab34bc5a7dc7\",\n      \"support\": \"partial\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote provides the command but does not mention the confirmation of delay as a prerequisite.\"\n    }\n  ]\n}",
+      "inputTokens": 1159,
+      "outputTokens": 624,
+      "latencyMs": 20170
+    },
+    {
+      "ids": [
+        "2714998ee2de",
+        "0e783ff7ad31",
+        "683fa71a389e",
+        "af2175683b79",
+        "f2d87c490480",
+        "0656b003c52b",
+        "99050472645a",
+        "5351ee784da2",
+        "f9217a9233ab",
+        "42664b661634"
+      ],
+      "promptHash": "b70b9eef3dd98eff03c46ead722becdbaf536ee3a42811c3ef5bb762153020a5",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"2714998ee2de\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the instruction provided in the quote.\"\n    },\n    {\n      \"id\": \"0e783ff7ad31\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct paraphrase of the provided runbook instruction.\"\n    },\n    {\n      \"id\": \"683fa71a389e\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim matches the instruction in the quote to identify the source of connections.\"\n    },\n    {\n      \"id\": \"af2175683b79\",\n      \"support\": \"partial\",\n      \"answers\": \"no\",\n      \"reason\": \"The claim does not answer the question about whether two keys can be active simultaneously.\"\n    },\n    {\n      \"id\": \"f2d87c490480\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly summarizes the security requirement mentioned in the quote.\"\n    },\n    {\n      \"id\": \"f2d87c490480\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly summarizes the security requirement mentioned in the quote.\"\n    },\n    {\n      \"id\": \"0656b003c52b\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the process described in the quote.\"\n    },\n    {\n      \"id\": \"99050472645a\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote provided is about rotating API keys and does not mention error 53300 or database connections.\"\n    },\n    {\n      \"id\": \"5351ee784da2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct paraphrase of the provided quote.\"\n    },\n    {\n      \"id\": \"f9217a9233ab\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct paraphrase of the provided quote.\"\n    }\n  ]\n}",
+      "inputTokens": 1184,
+      "outputTokens": 610,
+      "latencyMs": 26939
+    },
+    {
+      "ids": [
+        "5d71993ad435",
+        "c3183f52b0d4",
+        "b6f24d966ac7",
+        "391f1c70416a",
+        "d02024a064e2",
+        "3728837af2a2",
+        "f2b164a821a2",
+        "db755ce49015",
+        "e07271d5faac",
+        "7d1400d45cb2"
+      ],
+      "promptHash": "32d0b15beff2f0d252fa706c185b70941662c00dd401ae58df50712d76ba5abf",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"5d71993ad435\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms that a temporary quota increase requires service owner approval and expires in 48 hours.\"\n    },\n    {\n      \"id\": \"c3183f52b0d4\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote provided is about SQLSTATE 53300 and does not mention kill switch flag propagation times.\"\n    },\n    {\n      \"id\": \"b6f24d966ac7\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim matches the instructions provided in the quote for handling rate limit issues.\"\n    },\n    {\n      \"id\": \"391f1c70416a\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim accurately reflects the cause of the standby falling behind as stated in the quote.\"\n    },\n    {\n      \"id\": \"d02024a064e2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote explicitly links SERVFAIL to checking for expired DNSSEC signatures.\"\n    },\n    {\n      \"id\": \"3728837af2a2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim directly repeats the configuration advice provided in the quote for SQLSTATE 53300.\"\n    },\n    {\n      \"id\": \"f2b164a821a2\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote discusses SQLSTATE 53400 and does not mention monitoring checkpoint duration for max_wal_size.\"\n    },\n    {\n      \"id\": \"db755ce49015\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim correctly identifies the 90 percent threshold mentioned in the quote.\"\n    },\n    {\n      \"id\": \"e07271d5faac\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The claim is a direct translation of the provided quote regarding cache expiration and latency.\"\n    },\n    {\n      \"id\": \"7d1400d45cb2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote confirms that the flag change reaches all API instances within 60 seconds.\"\n    }\n  ]\n}",
+      "inputTokens": 1248,
+      "outputTokens": 660,
+      "latencyMs": 2472
+    }
+  ]
+}
