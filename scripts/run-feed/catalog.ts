@@ -86,6 +86,16 @@ export const SKILLS: Skill[] = [
     flows: [],
   },
   {
+    id: 'rag-answer-quality',
+    name: 'RAG answer quality (end to end)',
+    tool: 'Rag.answer · citation validator · golden set v2 · trivial baseline',
+    provenance: 'recorded',
+    note: 'Every golden question through the production answer path: does the accepted draft cite the answering runbook and the expected evidence, does the system abstain when there is no answer, and how often the validator rejects the model. Model answers recorded on the desktop and replayed; compared with a baseline that always cites the top source.',
+    files: ['rag-eval.integration.test.ts'],
+    steps: [],
+    flows: [],
+  },
+  {
     id: 'prompt-injection-evals',
     name: 'Prompt-injection & eval regression',
     tool: 'Promptfoo · deterministic graders · egress guard',

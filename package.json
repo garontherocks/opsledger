@@ -52,6 +52,8 @@
     "m5:desktop": "node --env-file=.env --experimental-strip-types scripts/m5-desktop.ts",
     "rag:golden": "node --experimental-strip-types --test tests/retrieval-golden.integration.test.ts",
     "rag:golden:record": "node --env-file=.env --import ./scripts/eval-egress.mjs --experimental-strip-types scripts/retrieval-golden/record.ts",
+    "rag:eval": "node --experimental-strip-types --test tests/rag-eval.integration.test.ts",
+    "rag:eval:record": "node --env-file=.env --import ./scripts/eval-egress.mjs --experimental-strip-types scripts/rag-eval/record.ts",
     "contrast:record": "node --env-file=.env --import ./scripts/eval-egress.mjs --experimental-strip-types scripts/model-contrast/record.ts",
     "contrast:report": "node --experimental-strip-types scripts/model-contrast/report.ts",
     "test:mutation": "stryker run",

@@ -99,6 +99,9 @@ jobs:
         name: Retrieval golden set replayed with recorded embeddings (docs/retrieval-golden.md)
         run: npm run rag:golden
       - if: matrix.lane == 'api'
+        name: End-to-end RAG answers replayed through the citation validator (docs/rag-eval.md)
+        run: npm run rag:eval
+      - if: matrix.lane == 'api'
         name: Agent traces read back by a real Arize Phoenix 21.0.0 (docs/observability.md)
         env:
           PHOENIX_TELEMETRY_ENABLED: 'false'

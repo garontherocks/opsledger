@@ -16,6 +16,7 @@ was built, milestone by milestone, is in [history](history/README.md).
 | [portfolio/publication.md](portfolio/publication.md) | Publication safety review |
 | [run-feed.md](run-feed.md) | The CI run feed behind the portfolio's Quality run, grouped by skill |
 | [retrieval-golden.md](retrieval-golden.md) | Retrieval quality golden set: recorded embeddings replayed in CI, and its results |
+| [rag-eval.md](rag-eval.md) | End-to-end RAG answers through the citation validator, against a trivial baseline, recorded locally and replayed in CI |
 | [observability.md](observability.md) | OpenTelemetry GenAI traces of agent runs, model calls, retrieval and tools |
 | [model-contrast.md](model-contrast.md) | Qwen3 8B vs 14B on the same agent tasks, recorded locally and scored from OpenTelemetry spans |
 | [mutation-testing.md](mutation-testing.md) | Stryker mutation testing of the agent gates, the output parser and the trajectory evaluator |

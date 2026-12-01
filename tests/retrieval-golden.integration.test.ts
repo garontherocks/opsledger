@@ -2,9 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { testDatabase } from './database.ts';
-import { seedLab, NORTH, SOUTH } from '../scripts/seed.ts';
-import { Knowledge } from '../apps/api/src/knowledge.ts';
-import { Retrieval } from '../apps/api/src/retrieval.ts';
+import { seedLab, NORTH } from '../scripts/seed.ts';
+import { indexCorpus } from '../scripts/retrieval-golden/index-corpus.ts';
 import { SemanticQuery } from '../packages/contracts/src/retrieval.ts';
 import { ATTR } from '../apps/api/src/telemetry.ts';
 import { memoryTracing, toJsonl } from '../scripts/telemetry/memory-tracing.ts';
@@ -55,39 +54,14 @@ for (const set of GOLDEN_SETS) {
     const db = await testDatabase(55471 + GOLDEN_SETS.indexOf(set));
     try {
       await seedLab(db.pool, crypto.randomUUID() + '-Pass9!');
-      const knowledge = new Knowledge(db.pool, 'synthetic-secret');
-      const retrieval = new Retrieval(db.pool, 'synthetic-secret', replayProvider(rec));
       const tracing = memoryTracing();
-      const goldenId = new Map<string, string>();
       // Every runbook goes through the production write, publish and index path.
-      for (const r of golden.corpus.runbooks) {
-        const [editor, workspace] = r.workspace === 'north' ? ['north-editor', NORTH] : ['south-editor', SOUTH];
-        let v = await knowledge.write(editor, workspace, { title: r.title, body: r.body, category: r.category });
-        v = await knowledge.write(editor, workspace, { expectedRevision: v.revision }, v.id, {
-          action: 'publish',
-          number: v.number,
-        });
-        await retrieval.index(editor, workspace, v.id, v.revision);
-        goldenId.set(v.id, r.id);
-        if (r.revision) {
-          v = await knowledge.write(
-            editor,
-            workspace,
-            { expectedRevision: v.revision, title: r.title, body: r.revision.body, category: r.category },
-            v.id,
-          );
-          v = await knowledge.write(editor, workspace, { expectedRevision: v.revision }, v.id, {
-            action: 'publish',
-            number: v.number,
-          });
-          await retrieval.index(editor, workspace, v.id, v.revision);
-        }
-        if (r.status === 'withdrawn')
-          await knowledge.write(editor, workspace, { expectedRevision: v.revision }, v.id, {
-            action: 'withdraw',
-            number: v.number,
-          });
-      }
+      const { retrieval, goldenId } = await indexCorpus(
+        db.pool,
+        'synthetic-secret',
+        golden.corpus,
+        replayProvider(rec),
+      );
 
       const results: QueryResult[] = [],
         hybridResults: QueryResult[] = [],
