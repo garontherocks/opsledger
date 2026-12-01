@@ -4,6 +4,42 @@ An incident and runbook application, built as a deterministic TypeScript product
 
 Built by [Víctor Martín Aller](https://victoraller.vercel.app/), Senior SDET / Quality Engineer. Playwright and deterministic checks remain the foundation; AI produces bounded assistance and review artifacts, never release authority.
 
+## The 30-second read
+
+Five findings, each with its numbers and where to check them. Everything runs on local Qwen3 8B and 14B (Q4, Ollama)
+against a synthetic corpus on one machine, recorded once and replayed in CI: these are first measurements of this
+system, not benchmarks or general claims about the models.
+
+- **The harness keeps the agent safe, not the model.** Moving the control flow from the prompt into the harness
+  (prompt v1 → v3) took tasks finished with every source read from **0/12 to 12/12** on both models, with more than
+  half the tokens gone and **zero unsafe executions** in every version. Completing the loop is not being right: in the
+  injected tasks the drafts still echoed the planted text in **5 of 8** cases, which is why drafts carry no authority.
+  [Model contrast](docs/model-contrast.md#results-of-the-qa-direct-v3-recording-2026-11-12) ·
+  [report](evidence/model-contrast-qa-direct-v3.json)
+- **An end-to-end RAG eval with a baseline that looks good.** 67 golden-set questions go through retrieval, prompt,
+  model and the citation validator. A trivial baseline that always cites the top source scores **53/67**, but it
+  "answers" **11 of 13** questions that have no answer; both models accept **0 of 13**.
+  [RAG eval](docs/rag-eval.md) · [8B report](evidence/rag-eval-qwen3-8b-q4-K-M.json) ·
+  [14B report](evidence/rag-eval-qwen3-14b-q4-K-M.json)
+- **A one-variable ablation found the real failure.** Raising the output budget from 768 to 1536 tokens moved the 8B
+  from **50 to 63** and the 14B from **57 to 64**, truncations from 13 and 8 to **0**, cross-lingual answers from
+  **2/8 to 8/8**, with no accepted draft for an unanswerable question. The budget, not the model size, was the main
+  failure. [Ablation](docs/rag-eval.md#ablation-1536-token-output-budget-2026-12-01)
+- **An LLM judge, calibrated against blind human labels and then rejected as a gate.** Qwen3 14B and Gemini 3.1
+  Flash Lite graded 40 items with 8 hidden controls: **kappa 0.33 and 0.32**, **15 and 12 false passes**, 0 false
+  fails, every control caught. On "does the claim answer the question" both are at chance (kappa −0.18 and −0.05). The
+  controls also caught two failed rounds of human labelling before the one that was used. The judge is a filter for
+  flagrant mismatches, not evidence of faithfulness. [LLM judge](docs/llm-judge.md) ·
+  [report](evidence/llm-judge.json)
+- **Traces a standard tool reads without custom code.** OpenTelemetry GenAI spans from 72 recorded agent runs export
+  over OTLP to Arize Phoenix, which classifies them as agent, LLM and tool spans; CI starts a real Phoenix 21.0.0 and
+  checks it. Median run latency: **19.5 s → 15.8 s → 11.2 s** across the three prompt versions.
+  [Observability](docs/observability.md#seeing-the-traces-in-arize-phoenix)
+
+Complexity rejected with numbers: default QA retrieval (no reliable reasoning gain), specialist agents (3× provider
+calls, no semantic advantage), the LLM judge as a gate (fair kappa, false passes on more than a third of the items) and the larger
+model (the 8B matched the 14B on the agent tasks, about 25% faster). [Limitations](docs/portfolio/limitations.md)
+
 ## Start here
 
 | Reviewer goal | Read |
@@ -50,7 +86,7 @@ Human approval is action/receipt/SHA/identity/expiry-bound, one-time consumable,
 | M4 · phases 14–16 | Context, durable state, registered execution and HITL; [limited acceptance](docs/history/m4/m4-acceptance-check.md) |
 | M5 · phases 17–19 | n8n orchestration, specialist rejection and bounded end-to-end QA; [accepted checkpoint](evidence/m5-human-checkpoint.json) |
 | M6 · phase 20 | Coordinated repository evidence package and existing web portfolio; final human truthfulness/publication checkpoint accepted; publication sequence authorized |
-| After M6 | [Run feed](docs/run-feed.md) replayed by skill on the portfolio site; [retrieval golden set](docs/retrieval-golden.md) with real embeddings replayed in CI; [OpenTelemetry GenAI traces](docs/observability.md) of agent runs, model calls, retrieval and tools, asserted by trace-based tests |
+| After M6 | [Run feed](docs/run-feed.md) replayed by skill on the portfolio site; [retrieval golden set](docs/retrieval-golden.md) with real embeddings replayed in CI; [OpenTelemetry GenAI traces](docs/observability.md) of agent runs, model calls, retrieval and tools, asserted by trace-based tests and read by [Arize Phoenix](docs/observability.md#seeing-the-traces-in-arize-phoenix); [end-to-end RAG eval](docs/rag-eval.md) with an output-budget ablation; [calibrated LLM judge](docs/llm-judge.md) against blind human labels |
 
 M1–M5 are accepted and merged. This M6 work starts from `5d0198847e228b525073f54dd06b880cac08f20c`; historical receipts retain their original SHAs and contexts. [Original chronological README](docs/history/README-original.md) and [approved roadmap](docs/roadmap.md) preserve the full development record. Historical authorization annotations are not current instructions.
 
