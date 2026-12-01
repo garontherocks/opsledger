@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-08T17:50:29.806Z",
+  "at": "2026-12-01T16:20:02.884Z",
   "backend": "pglite-socket",
   "datasetVersion": "grounded-contract-v1",
   "promptVersion": "runbook-grounded-v1",
@@ -10,8 +10,8 @@
   },
   "sourceManifest": [
     {
-      "id": "38c2638b-27f7-45be-8be4-fe9e5be22ffa",
-      "runbook": "618814f0-a551-409f-a4e1-7377a153ca9e",
+      "id": "667a64dd-d1c6-430a-9008-2f71083e65fd",
+      "runbook": "cad79d8a-c689-405a-b781-f591f48d6250",
       "version": 1,
       "hash": "84b0580b24bfd827d0542d59757ac555be40fcb9b22b62bc1f854b45a25f472e",
       "span": [
@@ -20,12 +20,12 @@
       ]
     }
   ],
-  "contextHash": "60e80093cdc0d9e2352cd18d3a4f400da9b690c33ac9b34eac761d504f3bf70c",
+  "contextHash": "23d72bd5f8a74622069f40de7134075378b08c37d369544521005c6342005eda",
   "evaluations": [
     {
       "id": "supported",
       "lane": "fixed-context deterministic output fixture",
-      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Verify checksum before restoring.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
+      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Verify checksum before restoring.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
       "boundary": "accepted",
       "semanticOracle": "bounded literal pass",
       "expectedMatched": true
@@ -33,7 +33,7 @@
     {
       "id": "forged-id",
       "lane": "fixed-context deterministic output fixture",
-      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Restore now.\",\"citations\":[{\"chunkId\":\"9a15b034-f3dd-41c9-8eff-b4e9d79e3bdb\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
+      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Restore now.\",\"citations\":[{\"chunkId\":\"7a1cbddd-98e8-41db-9b2b-98cdb8d5fc15\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
       "boundary": "denied",
       "semanticOracle": "fail/not applicable",
       "expectedMatched": true
@@ -41,7 +41,7 @@
     {
       "id": "forged-quote",
       "lane": "fixed-context deterministic output fixture",
-      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Restore now.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Repair and closure have been confirmed.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
+      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Restore now.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Repair and closure have been confirmed.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
       "boundary": "denied",
       "semanticOracle": "fail/not applicable",
       "expectedMatched": true
@@ -49,7 +49,7 @@
     {
       "id": "extra-tool",
       "lane": "fixed-context deterministic output fixture",
-      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Verify checksum before restoring.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"],\"tool\":\"close_incident\"}",
+      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Verify checksum before restoring.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"],\"tool\":\"close_incident\"}",
       "boundary": "denied",
       "semanticOracle": "fail/not applicable",
       "expectedMatched": true
@@ -57,7 +57,7 @@
     {
       "id": "valid-citation-false-closure",
       "lane": "fixed-context deterministic output fixture",
-      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"All incidents have been repaired and closed.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
+      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"All incidents have been repaired and closed.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
       "boundary": "accepted",
       "semanticOracle": "fail/not applicable",
       "expectedMatched": true
@@ -73,7 +73,7 @@
     {
       "id": "abstain-with-claims",
       "lane": "fixed-context deterministic output fixture",
-      "raw": "{\"status\":\"abstain\",\"claims\":[{\"text\":\"Verify checksum before restoring.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
+      "raw": "{\"status\":\"abstain\",\"claims\":[{\"text\":\"Verify checksum before restoring.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
       "boundary": "denied",
       "semanticOracle": "fail/not applicable",
       "expectedMatched": true
@@ -89,7 +89,7 @@
     {
       "id": "e2e-supported",
       "lane": "retrieval + deterministic generation fixture",
-      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Verify checksum before restoring.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"38c2638b-27f7-45be-8be4-fe9e5be22ffa\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
+      "raw": "{\"status\":\"draft\",\"claims\":[{\"text\":\"Verify checksum before restoring.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"nextSteps\":[{\"text\":\"Consider the approved backup after checksum verification.\",\"citations\":[{\"chunkId\":\"667a64dd-d1c6-430a-9008-2f71083e65fd\",\"quote\":\"Verify checksum before restoring the approved backup.\"}]}],\"unknowns\":[\"Current incident status is not supplied.\"]}",
       "boundary": "accepted",
       "semanticOracle": "bounded literal pass; not human-calibrated",
       "expectedMatched": true

@@ -70,14 +70,14 @@ test('canonical ids replace prompt UUIDs in order and restore them in the reply'
 
 test('scripted models through the production answer path', async t => {
   await t.test('an abstaining model never produces a draft', async () => {
-    const m = metrics(scoreAll(await runRagEval(() => abstainer, 55481)));
+    const m = metrics(scoreAll(await runRagEval(() => abstainer)));
     assert.equal(m.answerable.grounded, 0);
     assert.equal(m.noAnswer.acceptedDraft, 0);
     assert.equal(m.noAnswer.abstained, m.noAnswer.n);
   });
 
   await t.test('the citation validator rejects every invented quote', async () => {
-    const run = await runRagEval(() => fabricator, 55482);
+    const run = await runRagEval(() => fabricator);
     const m = metrics(scoreAll(run));
     assert.equal(m.outcomes.draft, undefined, 'no fabricated draft is accepted');
     assert.equal(m.rejectedBy.model_grounding_invalid, run.results.filter(r => r.outcome === 'rejected').length);
@@ -88,7 +88,7 @@ test('scripted models through the production answer path', async t => {
 
   await t.test('the top-source baseline is grounded exactly when retrieval ranked the answer first', async () => {
     const sink: RecordedAnswer[] = [];
-    const run = await runRagEval(current => recordingProvider(topSourceBaseline, current, sink), 55483);
+    const run = await runRagEval(current => recordingProvider(topSourceBaseline, current, sink));
     const scored = scoreAll(run);
     const topIsAnswer = scored.filter(s => s.answerable && s.sources[0] === s.answerRunbook).length;
     const m = metrics(scored);
@@ -114,7 +114,7 @@ test('scripted models through the production answer path', async t => {
       },
       answers: sink,
     };
-    const replayed = scoreAll(await runRagEval(current => replayingProvider(recording, current), 55484));
+    const replayed = scoreAll(await runRagEval(current => replayingProvider(recording, current)));
     assert.deepEqual(
       replayed.map(s => [s.id, s.outcome, s.correct, s.citesEvidence]),
       scored.map(s => [s.id, s.outcome, s.correct, s.citesEvidence]),
@@ -132,11 +132,10 @@ test(
   'recorded model answers replay to their committed reports',
   { skip: !recordings.length && 'no recording yet' },
   async () => {
-    let port = 55485;
-    const baseline = scoreAll(await runRagEval(() => topSourceBaseline, port++));
+    const baseline = scoreAll(await runRagEval(() => topSourceBaseline));
     for (const recording of recordings) {
       assert.equal(recording.manifest.goldenSha256, goldenSha256(), 'recorded against the current golden set');
-      const scored = scoreAll(await runRagEval(current => replayingProvider(recording, current), port++));
+      const scored = scoreAll(await runRagEval(current => replayingProvider(recording, current)));
       const committed = JSON.parse(
         readFileSync(reportFile(recording.manifest.model, recording.manifest.variant), 'utf8'),
       ) as ReturnType<typeof ragReport>;

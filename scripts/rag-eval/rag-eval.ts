@@ -188,7 +188,8 @@ export type AnswerResult = {
  * Indexes the golden corpus, then asks every golden question through Rag.answer as the North reporter.
  * `provider` is called with `current()` set to the question being answered.
  */
-export async function runRagEval(makeProvider: (current: () => string) => TextProvider, port = 55481) {
+/** `port` 0 (the default) picks a free port; the desktop recording passes 55446, the one its network guard allows. */
+export async function runRagEval(makeProvider: (current: () => string) => TextProvider, port = 0) {
   const golden = loadGolden(goldenDir(RAG_EVAL_SET));
   const embeddings = golden.recording;
   if (!embeddings) throw new Error(`golden ${RAG_EVAL_SET} embeddings are not recorded`);
