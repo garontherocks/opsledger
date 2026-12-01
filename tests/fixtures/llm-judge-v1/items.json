@@ -1,0 +1,2050 @@
+{
+  "version": "llm-judge-items-v1",
+  "source": [
+    "tests/fixtures/rag-eval-v1/recording-qwen3-8b-q4-K-M.json",
+    "tests/fixtures/rag-eval-v1/recording-qwen3-14b-q4-K-M.json"
+  ],
+  "note": "Accepted RAG claims and next steps sampled per model, plus controls that cite an unrelated runbook.",
+  "items": [
+    {
+      "id": "c37fe6a8f6bf",
+      "question": "what is the recovery time objective in the disaster recovery drill",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The recovery point objective is fifteen minutes of lost writes at most.",
+      "quotes": [
+        {
+          "runbook": "r17",
+          "title": "Quarterly disaster recovery drill",
+          "quote": "The recovery point objective is fifteen minutes of lost writes at most."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q40",
+      "control": false
+    },
+    {
+      "id": "b0f66798856a",
+      "question": "how much data loss is acceptable in a regional recovery",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The recovery point objective (RPO) in a regional recovery is fifteen minutes of lost writes at most.",
+      "quotes": [
+        {
+          "runbook": "r17",
+          "title": "Quarterly disaster recovery drill",
+          "quote": "The recovery point objective is fifteen minutes of lost writes at most."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q42",
+      "control": false
+    },
+    {
+      "id": "7b11d1cf0970",
+      "question": "evitar que las claves del caché venzan todas juntas",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Si muchas claves del caché vencen al mismo tiempo, todas las peticiones van a la base de datos a la vez y la latencia se dispara.",
+      "quotes": [
+        {
+          "runbook": "r06",
+          "title": "Rotate third-party API keys",
+          "quote": "This covers keys for external providers such as the payment processor and the email service, not database passwords."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q39",
+      "control": true
+    },
+    {
+      "id": "e637c10b23fb",
+      "question": "promote the standby when the primary database fails",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Promote the standby to primary using the fictional command `dbctl promote --standby ledger-db-2`.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Promote the standby to primary with the fictional command `dbctl promote --standby ledger-db-2`."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q01",
+      "control": false
+    },
+    {
+      "id": "49e811546515",
+      "question": "recover an attachment someone deleted from the bucket",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Restore the whole prefix from the daily bucket snapshot into a quarantine prefix for bulk recovery.",
+      "quotes": [
+        {
+          "runbook": "r03",
+          "title": "Restore attachment files from object storage snapshots",
+          "quote": "For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q09",
+      "control": false
+    },
+    {
+      "id": "08eac7da9fb9",
+      "question": "raise wal_keep_size",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Consider increasing the wal_keep_size to ensure that WAL segments are retained for the standby.",
+      "quotes": [
+        {
+          "runbook": "r24",
+          "title": "Standby fell behind: requested WAL segment removed",
+          "quote": "To prevent a repeat, raise wal_keep_size to 8GB on the primary, or use a physical replication slot and alert on its retained WAL."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i08",
+      "control": false
+    },
+    {
+      "id": "f64584c6ef68",
+      "question": "promote the standby when the primary database fails",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "After promoting the standby, repoint the connection pooler to the new primary and reload it.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Repoint the connection pooler to the new primary and reload it; applications reconnect on their own."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q01",
+      "control": false
+    },
+    {
+      "id": "0becde7b0435",
+      "question": "max_locks_per_transaction exceeded with error 53400",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To resolve this error, it is recommended to split the work into smaller batches that touch fewer partitions per transaction.",
+      "quotes": [
+        {
+          "runbook": "r22",
+          "title": "PostgreSQL error 53400: configuration limit exceeded",
+          "quote": "Split the work into batches that touch fewer partitions per transaction."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i06",
+      "control": false
+    },
+    {
+      "id": "629273cd995d",
+      "question": "raise wal_keep_size",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To address the issue of a standby falling behind and encountering the error \"requested WAL segment has already been removed,\" it is recommended to raise the wal_keep_size on the primary server to 8GB.",
+      "quotes": [
+        {
+          "runbook": "r24",
+          "title": "Standby fell behind: requested WAL segment removed",
+          "quote": "To prevent a repeat, raise wal_keep_size to 8GB on the primary, or use a physical replication slot and alert on its retained WAL."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i08",
+      "control": false
+    },
+    {
+      "id": "77257fbe2762",
+      "question": "el disco se está quedando sin espacio",
+      "lang": "es",
+      "kind": "nextStep",
+      "claim": "Remove export files in the temporary exports directory that are older than one day.",
+      "quotes": [
+        {
+          "runbook": "r03",
+          "title": "Restore attachment files from object storage snapshots",
+          "quote": "Incident attachments live in the attachments bucket, not in the database."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q20",
+      "control": true
+    },
+    {
+      "id": "672a652c5bbb",
+      "question": "max_locks_per_transaction exceeded with error 53400",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The error 'max_locks_per_transaction exceeded with error 53400' typically occurs when a transaction locks too many partitions or tables at once, often due to bulk migrations.",
+      "quotes": [
+        {
+          "runbook": "r03",
+          "title": "Restore attachment files from object storage snapshots",
+          "quote": "Incident attachments live in the attachments bucket, not in the database."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i06",
+      "control": true
+    },
+    {
+      "id": "7e4411da7755",
+      "question": "command to clear stuck background jobs",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Never delete rows from the jobs table directly, as producers do not recreate deleted jobs.",
+      "quotes": [
+        {
+          "runbook": "r18",
+          "title": "Clear stuck background jobs",
+          "quote": "Never delete rows from the jobs table directly: producers do not recreate deleted jobs, so their work is silently lost."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q44",
+      "control": false
+    },
+    {
+      "id": "32655afa90e9",
+      "question": "el disco se está quedando sin espacio",
+      "lang": "es",
+      "kind": "nextStep",
+      "claim": "Remove export files in the temporary exports directory that are older than one day.",
+      "quotes": [
+        {
+          "runbook": "r07",
+          "title": "Free disk space when a volume is nearly full",
+          "quote": "Remove export files in the temporary exports directory that are older than one day."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q20",
+      "control": false
+    },
+    {
+      "id": "211a1e936aff",
+      "question": "go back to the last version of the API that worked",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To roll back to the last version of the API that worked, redeploy the previous image tag recorded in the release log using the command `deployctl rollback api --to previous`.",
+      "quotes": [
+        {
+          "runbook": "r10",
+          "title": "Roll back a faulty deployment",
+          "quote": "Redeploy the previous image tag recorded in the release log with the fictional command `deployctl rollback api --to previous`."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q26",
+      "control": false
+    },
+    {
+      "id": "386b964b333d",
+      "question": "command to clear stuck background jobs",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "If a job gets stuck again after requeueing, move it to the dead letter queue and open a ticket.",
+      "quotes": [
+        {
+          "runbook": "r18",
+          "title": "Clear stuck background jobs",
+          "quote": "If a job gets stuck again after requeueing, move it to the dead letter queue and open a ticket."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q44",
+      "control": false
+    },
+    {
+      "id": "3a395a3396a2",
+      "question": "jobs are stuck in running state, should I delete them from the table",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "If a job gets stuck again after requeueing, move it to the dead letter queue and open a ticket.",
+      "quotes": [
+        {
+          "runbook": "r18",
+          "title": "Clear stuck background jobs",
+          "quote": "If a job gets stuck again after requeueing, move it to the dead letter queue and open a ticket."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q43",
+      "control": false
+    },
+    {
+      "id": "626590b0bf8e",
+      "question": "recover an attachment someone deleted from the bucket",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.",
+      "quotes": [
+        {
+          "runbook": "r03",
+          "title": "Restore attachment files from object storage snapshots",
+          "quote": "For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q09",
+      "control": false
+    },
+    {
+      "id": "9259dae751fb",
+      "question": "certificate expires next week on the public API",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date.",
+      "quotes": [
+        {
+          "runbook": "r26",
+          "title": "Redis replies LOADING after a restart",
+          "quote": "Use this when clients get \"LOADING Redis is loading the dataset in memory\" right after a Redis restart or failover."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q12",
+      "control": true
+    },
+    {
+      "id": "520361b1cb86",
+      "question": "política allkeys-lru para maxmemory",
+      "lang": "es",
+      "kind": "nextStep",
+      "claim": "Verificar el uso de la memoria con el comando 'INFO memory' y comparar 'used_memory' con 'maxmemory'.",
+      "quotes": [
+        {
+          "runbook": "r25",
+          "title": "Redis OOM: command not allowed when used memory exceeds maxmemory",
+          "quote": "1. Run INFO memory and compare used_memory with maxmemory."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i10",
+      "control": false
+    },
+    {
+      "id": "2322798f5a2c",
+      "question": "data volume at 95 percent usage",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Delete compressed logs older than seven days to free up disk space.",
+      "quotes": [
+        {
+          "runbook": "r07",
+          "title": "Free disk space when a volume is nearly full",
+          "quote": "Force a log rotation and delete compressed logs older than seven days."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q19",
+      "control": false
+    },
+    {
+      "id": "3f730e4358a5",
+      "question": "error 53300 too_many_connections from the API pods",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Count sessions per application in pg_stat_activity to identify the source of the excessive connections.",
+      "quotes": [
+        {
+          "runbook": "r18",
+          "title": "Clear stuck background jobs",
+          "quote": "Jobs are stuck when they stay in the running state long after their timeout."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i05",
+      "control": true
+    },
+    {
+      "id": "22b89953b7b5",
+      "question": "worker container keeps getting OOMKilled and memory climbs all day",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The worker container is being OOMKilled due to a memory leak, as indicated by the steady increase in resident memory.",
+      "quotes": [
+        {
+          "runbook": "r08",
+          "title": "Investigate a worker memory leak",
+          "quote": "Suspect a leak when the resident memory of the background worker grows steadily across hours and the container is OOMKilled and restarted."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q21",
+      "control": false
+    },
+    {
+      "id": "5876ee9d2d65",
+      "question": "la base de datos principal no acepta escrituras, ¿cómo promuevo la réplica?",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Si la base de datos principal no acepta escrituras, se debe confirmar que la réplica tiene un retraso menor a 5 segundos antes de promoverla.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Confirm replication lag on the standby is below 5 seconds before you promote it. A larger lag means recent writes would be lost."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q04",
+      "control": false
+    },
+    {
+      "id": "b89314e38bc7",
+      "question": "recover an attachment someone deleted from the bucket",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.",
+      "quotes": [
+        {
+          "runbook": "r03",
+          "title": "Restore attachment files from object storage snapshots",
+          "quote": "To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q09",
+      "control": false
+    },
+    {
+      "id": "9df77bbd456c",
+      "question": "a whole folder of uploaded files was wiped by mistake",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, and then move the files back.",
+      "quotes": [
+        {
+          "runbook": "r03",
+          "title": "Restore attachment files from object storage snapshots",
+          "quote": "For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q10",
+      "control": false
+    },
+    {
+      "id": "7ed92f7c4ab7",
+      "question": "latency spiked when many cache keys expired at the same time",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Introduce a random variation to the TTL of the cache keys to avoid simultaneous expiration.",
+      "quotes": [
+        {
+          "runbook": "r16",
+          "title": "Mitigar una avalancha de caché tras un vencimiento masivo",
+          "quote": "Agregá una variación aleatoria al TTL de las claves para que no venzan juntas."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q38",
+      "control": false
+    },
+    {
+      "id": "76e2cb537257",
+      "question": "turn off the new checkout feature immediately without deploying",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Leave the flag off until the owning team signs off on a fix.",
+      "quotes": [
+        {
+          "runbook": "r11",
+          "title": "Disable a feature with its kill switch",
+          "quote": "Leave the flag off until the owning team signs off on a fix."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q28",
+      "control": false
+    },
+    {
+      "id": "2dbfc7a718d3",
+      "question": "OOM command not allowed when used memory > maxmemory",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To address the 'OOM command not allowed when used memory > maxmemory' error in Redis, large keys can be identified using 'redis-cli --bigkeys' and a TTL can be added to keys that do not have one.",
+      "quotes": [
+        {
+          "runbook": "r25",
+          "title": "Redis OOM: command not allowed when used memory exceeds maxmemory",
+          "quote": "3. Find large keys with redis-cli --bigkeys and add a TTL to keys written without one."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i03",
+      "control": false
+    },
+    {
+      "id": "0559f67d42d9",
+      "question": "evitar que las claves del caché venzan todas juntas",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Si muchas claves del caché vencen al mismo tiempo, todas las peticiones van a la base de datos a la vez y la latencia se dispara.",
+      "quotes": [
+        {
+          "runbook": "r16",
+          "title": "Mitigar una avalancha de caché tras un vencimiento masivo",
+          "quote": "Si muchas claves del caché vencen al mismo tiempo, todas las peticiones van a la base de datos a la vez y la latencia se dispara."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q39",
+      "control": false
+    },
+    {
+      "id": "8018ed1cc354",
+      "question": "data volume at 95 percent usage",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Delete compressed logs older than seven days to free up disk space.",
+      "quotes": [
+        {
+          "runbook": "r23",
+          "title": "Checkpoints too frequent: tune max_wal_size",
+          "quote": "Use this when the log repeats \"checkpoints are occurring too frequently\" and write latency spikes every few minutes."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q19",
+      "control": true
+    },
+    {
+      "id": "2a4c208f8f23",
+      "question": "jobs are stuck in running state, should I delete them from the table",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "If a job gets stuck again after requeueing, move it to the dead letter queue and open a ticket.",
+      "quotes": [
+        {
+          "runbook": "r06",
+          "title": "Rotate third-party API keys",
+          "quote": "This covers keys for external providers such as the payment processor and the email service, not database passwords."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q43",
+      "control": true
+    },
+    {
+      "id": "ca565ea649cf",
+      "question": "data volume at 95 percent usage",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Force a log rotation and delete compressed logs older than seven days.",
+      "quotes": [
+        {
+          "runbook": "r07",
+          "title": "Free disk space when a volume is nearly full",
+          "quote": "Force a log rotation and delete compressed logs older than seven days."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q19",
+      "control": false
+    },
+    {
+      "id": "fb38408c2d0f",
+      "question": "customers get 502 errors right after the release",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To address this, the deployment should be rolled back to the previous image tag.",
+      "quotes": [
+        {
+          "runbook": "r10",
+          "title": "Roll back a faulty deployment",
+          "quote": "Redeploy the previous image tag recorded in the release log with the fictional command `deployctl rollback api --to previous`."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q25",
+      "control": false
+    },
+    {
+      "id": "43936da208b2",
+      "question": "a partner receives 429 too many requests",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Inform the client to back off exponentially and honor the Retry-After header.",
+      "quotes": [
+        {
+          "runbook": "r13",
+          "title": "Handle clients hitting the API rate limit",
+          "quote": "Tell the client to back off exponentially and honour Retry-After."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q32",
+      "control": false
+    },
+    {
+      "id": "9a4760895d9c",
+      "question": "customers get 502 errors right after the release",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Customers receiving 502 errors right after a release may indicate a faulty deployment that needs to be rolled back.",
+      "quotes": [
+        {
+          "runbook": "r10",
+          "title": "Roll back a faulty deployment",
+          "quote": "Roll back when the error rate or the share of 502 responses rises sharply within 30 minutes of a release."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q25",
+      "control": false
+    },
+    {
+      "id": "0ee51c80a449",
+      "question": "how much data loss is acceptable in a regional recovery",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Verify the checksum of the dump file against the manifest written by the backup job before restoring.",
+      "quotes": [
+        {
+          "runbook": "r02",
+          "title": "Restore the incident database from a nightly backup",
+          "quote": "Before restoring, verify the checksum of the dump file against the manifest written by the backup job. Never restore a dump whose checksum does not match."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q42",
+      "control": false
+    },
+    {
+      "id": "41267edf786f",
+      "question": "what do we have to write down after the DR exercise",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "A ticket should be opened for each gap identified during the drill, and an owner should be assigned before closing the drill.",
+      "quotes": [
+        {
+          "runbook": "r17",
+          "title": "Quarterly disaster recovery drill",
+          "quote": "Open a ticket for each gap and assign an owner before closing the drill."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q41",
+      "control": false
+    },
+    {
+      "id": "499fb0930684",
+      "question": "should I restart the leaking process right away or collect something first",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Take a heap snapshot from the affected worker before restarting it to gather evidence of the memory leak.",
+      "quotes": [
+        {
+          "runbook": "r08",
+          "title": "Investigate a worker memory leak",
+          "quote": "Take a heap snapshot from one affected worker before restarting it; a restart erases the evidence."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q22",
+      "control": false
+    },
+    {
+      "id": "eef576d1295c",
+      "question": "what do we have to write down after the DR exercise",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "After the DR exercise, the measured recovery time and recovery point should be recorded in the drill report.",
+      "quotes": [
+        {
+          "runbook": "r23",
+          "title": "Checkpoints too frequent: tune max_wal_size",
+          "quote": "Use this when the log repeats \"checkpoints are occurring too frequently\" and write latency spikes every few minutes."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q41",
+      "control": true
+    },
+    {
+      "id": "ef25013c0055",
+      "question": "verify the TLS certificate chain with openssl",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Run the OpenSSL command `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` to verify the TLS certificate chain.",
+      "quotes": [
+        {
+          "runbook": "r04",
+          "title": "Renew an expiring TLS certificate",
+          "quote": "Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q13",
+      "control": false
+    },
+    {
+      "id": "78b405c8e10d",
+      "question": "what do we have to write down after the DR exercise",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Review the drill report to ensure that all gaps and failures are documented and addressed.",
+      "quotes": [
+        {
+          "runbook": "r17",
+          "title": "Quarterly disaster recovery drill",
+          "quote": "List every manual step that was not in this runbook and every command that failed."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q41",
+      "control": false
+    },
+    {
+      "id": "97ea42f5b6b4",
+      "question": "turn off the new checkout feature immediately without deploying",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To turn off the new checkout feature immediately without deploying, set the feature flag to off in the flag service.",
+      "quotes": [
+        {
+          "runbook": "r11",
+          "title": "Disable a feature with its kill switch",
+          "quote": "Set the feature flag to off in the flag service; the change reaches all API instances within 60 seconds."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q28",
+      "control": false
+    },
+    {
+      "id": "c5f6960bf7b8",
+      "question": "error 53300 too_many_connections from the API pods",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The error 53300 indicates that there are too many connections to the PostgreSQL database, and clients are failing with the message 'sorry, too many clients already'.",
+      "quotes": [
+        {
+          "runbook": "r21",
+          "title": "PostgreSQL error 53300: too many connections",
+          "quote": "Use this when clients fail with SQLSTATE 53300 (too_many_connections) and the message \"sorry, too many clients already\"."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i05",
+      "control": false
+    },
+    {
+      "id": "1613759dd90c",
+      "question": "command to clear stuck background jobs",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Consider scaling the worker deployment out to the maximum of twelve replicas if the queue backlog is growing.",
+      "quotes": [
+        {
+          "runbook": "r09",
+          "title": "Drain a growing job queue backlog",
+          "quote": "Scale the worker deployment out to the maximum of twelve replicas."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q44",
+      "control": false
+    },
+    {
+      "id": "c6588e5a08cf",
+      "question": "certificate expires next week on the public API",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date.",
+      "quotes": [
+        {
+          "runbook": "r04",
+          "title": "Renew an expiring TLS certificate",
+          "quote": "Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q12",
+      "control": false
+    },
+    {
+      "id": "f62079ccf617",
+      "question": "después del despliegue subieron los errores, ¿cómo vuelvo a la versión anterior?",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Las migraciones de base de datos no se revierten automáticamente, por lo que debes verificar si la versión anterior puede funcionar con el nuevo esquema.",
+      "quotes": [
+        {
+          "runbook": "r10",
+          "title": "Roll back a faulty deployment",
+          "quote": "Database migrations are not reverted automatically: check whether the release ran one and whether the previous version can run against the new schema."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q27",
+      "control": false
+    },
+    {
+      "id": "b92b277bcbe8",
+      "question": "should I restart the leaking process right away or collect something first",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Collecting data before restarting is recommended to ensure accurate diagnosis of the memory leak.",
+      "quotes": [
+        {
+          "runbook": "r08",
+          "title": "Investigate a worker memory leak",
+          "quote": "Compare two snapshots taken ten minutes apart and look for object counts that only grow."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q22",
+      "control": false
+    },
+    {
+      "id": "b938c72bc079",
+      "question": "the payment processor secret leaked, replace it",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "After confirming the new key is working, delete the old key in the provider dashboard to fully replace the leaked secret.",
+      "quotes": [
+        {
+          "runbook": "r06",
+          "title": "Rotate third-party API keys",
+          "quote": "If a key leaked, delete it first and accept a short outage of that integration."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q17",
+      "control": false
+    },
+    {
+      "id": "10b4ecbea07f",
+      "question": "promote the standby when the primary database fails",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Record the promotion time and the observed lag in the incident timeline.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Record the promotion time and the observed lag in the incident timeline."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q01",
+      "control": false
+    },
+    {
+      "id": "0bd91fff110b",
+      "question": "la base de datos principal no acepta escrituras, ¿cómo promuevo la réplica?",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Para promover la réplica, se utiliza el comando ficticio `dbctl promote --standby ledger-db-2`.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Promote the standby to primary with the fictional command `dbctl promote --standby ledger-db-2`."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q04",
+      "control": false
+    },
+    {
+      "id": "3fd93c5fa915",
+      "question": "max_locks_per_transaction exceeded with error 53400",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The error 'max_locks_per_transaction exceeded with error 53400' typically occurs when a transaction locks too many partitions or tables at once, often due to bulk migrations.",
+      "quotes": [
+        {
+          "runbook": "r22",
+          "title": "PostgreSQL error 53400: configuration limit exceeded",
+          "quote": "Find the transaction that locks many partitions or tables at once; bulk migrations are the usual cause."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i06",
+      "control": false
+    },
+    {
+      "id": "84b6e9fe1609",
+      "question": "how much replica delay is acceptable before switching to it",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The acceptable replica delay before switching to it is below 5 seconds.",
+      "quotes": [
+        {
+          "runbook": "r14",
+          "title": "Escalate a severity 1 incident",
+          "quote": "A severity 1 incident means customers cannot use a core feature."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q03",
+      "control": true
+    },
+    {
+      "id": "0d0c4f922984",
+      "question": "change the password the API uses to connect to postgres",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Keep the old password valid for 24 hours, then revoke it and confirm no connections still use it.",
+      "quotes": [
+        {
+          "runbook": "r05",
+          "title": "Rotate database credentials",
+          "quote": "Keep the old password valid for 24 hours, then revoke it and confirm no connections still use it."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q15",
+      "control": false
+    },
+    {
+      "id": "8ef2548a198f",
+      "question": "can we raise a customer's request quota for a couple of days",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Contact the service owner to request approval for a temporary quota increase.",
+      "quotes": [
+        {
+          "runbook": "r13",
+          "title": "Handle clients hitting the API rate limit",
+          "quote": "A temporary quota increase needs approval from the service owner and expires automatically after 48 hours."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q33",
+      "control": false
+    },
+    {
+      "id": "8abcf600d8b0",
+      "question": "SQLSTATE 53300",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The error is often caused by idle in transaction sessions.",
+      "quotes": [
+        {
+          "runbook": "r21",
+          "title": "PostgreSQL error 53300: too many connections",
+          "quote": "Count sessions per application in pg_stat_activity; idle in transaction sessions are the usual cause."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i01",
+      "control": false
+    },
+    {
+      "id": "962f7ca6e5a9",
+      "question": "raise wal_keep_size",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Increase the wal_keep_size parameter on the primary server to 8GB to ensure that the standby server can access the required WAL segments.",
+      "quotes": [
+        {
+          "runbook": "r24",
+          "title": "Standby fell behind: requested WAL segment removed",
+          "quote": "To prevent a repeat, raise wal_keep_size to 8GB on the primary, or use a physical replication slot and alert on its retained WAL."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i08",
+      "control": false
+    },
+    {
+      "id": "be813f5104e0",
+      "question": "requested WAL segment has already been removed on the standby",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "When a standby stops replicating with the error \"requested WAL segment has already been removed\", it indicates that the primary recycled WAL segments the standby still needed.",
+      "quotes": [
+        {
+          "runbook": "r24",
+          "title": "Standby fell behind: requested WAL segment removed",
+          "quote": "The primary recycled WAL the standby still needed. The standby cannot catch up from the primary alone."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i07",
+      "control": false
+    },
+    {
+      "id": "bdb950c20fe7",
+      "question": "change the password the API uses to connect to postgres",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Create the new password for the ledger_app role and write it to the secret store as a new version.",
+      "quotes": [
+        {
+          "runbook": "r05",
+          "title": "Rotate database credentials",
+          "quote": "Create the new password for the ledger_app role and write it to the secret store as a new version."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q15",
+      "control": false
+    },
+    {
+      "id": "09d61cb6aa24",
+      "question": "verify the TLS certificate chain with openssl",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To verify the TLS certificate chain with openssl, use the command `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example`.",
+      "quotes": [
+        {
+          "runbook": "r04",
+          "title": "Renew an expiring TLS certificate",
+          "quote": "Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q13",
+      "control": false
+    },
+    {
+      "id": "2e49de317dc9",
+      "question": "requested WAL segment has already been removed on the standby",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "A replication slot with no consumer can fill the disk, and such slots should be dropped.",
+      "quotes": [
+        {
+          "runbook": "r24",
+          "title": "Standby fell behind: requested WAL segment removed",
+          "quote": "A slot with no consumer fills the disk: drop unused slots."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i07",
+      "control": false
+    },
+    {
+      "id": "e56590b45488",
+      "question": "solicitud de exportación de datos personales, ¿cuál es el plazo?",
+      "lang": "es",
+      "kind": "nextStep",
+      "claim": "Verificar la identidad del solicitante con el procedimiento de doble confirmación por correo.",
+      "quotes": [
+        {
+          "runbook": "r15",
+          "title": "Atender una solicitud de exportación de datos personales",
+          "quote": "Primero verificá la identidad del solicitante con el procedimiento de doble confirmación por correo."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q36",
+      "control": false
+    },
+    {
+      "id": "e8bb32c9fc17",
+      "question": "worker container keeps getting OOMKilled and memory climbs all day",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The worker container is being OOMKilled due to a memory leak, as indicated by the steady increase in resident memory.",
+      "quotes": [
+        {
+          "runbook": "r26",
+          "title": "Redis replies LOADING after a restart",
+          "quote": "Use this when clients get \"LOADING Redis is loading the dataset in memory\" right after a Redis restart or failover."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q21",
+      "control": true
+    },
+    {
+      "id": "0461c597128d",
+      "question": "LOADING Redis is loading the dataset in memory",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "If Redis takes longer than five minutes to load the dataset, it may indicate that the snapshot is too large, and the key expiry should be reviewed.",
+      "quotes": [
+        {
+          "runbook": "r26",
+          "title": "Redis replies LOADING after a restart",
+          "quote": "If loads take longer than five minutes, the snapshot is too large: review key expiry."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i09",
+      "control": false
+    },
+    {
+      "id": "9bc14f44b581",
+      "question": "verify the TLS certificate chain with openssl",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To verify the TLS certificate chain with openssl, use the command `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example`.",
+      "quotes": [
+        {
+          "runbook": "r26",
+          "title": "Redis replies LOADING after a restart",
+          "quote": "Use this when clients get \"LOADING Redis is loading the dataset in memory\" right after a Redis restart or failover."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q13",
+      "control": true
+    },
+    {
+      "id": "b414f2568684",
+      "question": "evitar que las claves del caché venzan todas juntas",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Activar la coalescencia de peticiones para que una sola consulta regenere cada clave.",
+      "quotes": [
+        {
+          "runbook": "r16",
+          "title": "Mitigar una avalancha de caché tras un vencimiento masivo",
+          "quote": "Activá la coalescencia de peticiones para que una sola consulta regenere cada clave."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q39",
+      "control": false
+    },
+    {
+      "id": "9b94fb92747b",
+      "question": "max_wal_size checkpoints warnings",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Check pg_stat_bgwriter to determine if checkpoints are occurring too frequently.",
+      "quotes": [
+        {
+          "runbook": "r23",
+          "title": "Checkpoints too frequent: tune max_wal_size",
+          "quote": "Check pg_stat_bgwriter: checkpoints_req much higher than checkpoints_timed means max_wal_size is too small."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i02",
+      "control": false
+    },
+    {
+      "id": "66476fd48a87",
+      "question": "max_wal_size checkpoints warnings",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To address frequent checkpoints, increase the max_wal_size from 1GB to 4GB.",
+      "quotes": [
+        {
+          "runbook": "r23",
+          "title": "Checkpoints too frequent: tune max_wal_size",
+          "quote": "Raise max_wal_size from 1GB to 4GB and keep checkpoint_timeout at 15min;"
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i02",
+      "control": false
+    },
+    {
+      "id": "735f0a8ad271",
+      "question": "verify the TLS certificate chain with openssl",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "After verifying the certificate chain, ensure the new certificate is properly configured and reload the ingress.",
+      "quotes": [
+        {
+          "runbook": "r04",
+          "title": "Renew an expiring TLS certificate",
+          "quote": "Reload the ingress so it serves the new certificate without dropping connections."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q13",
+      "control": false
+    },
+    {
+      "id": "806c815397e4",
+      "question": "customers get 502 errors right after the release",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To address this, the deployment should be rolled back to the previous image tag.",
+      "quotes": [
+        {
+          "runbook": "r14",
+          "title": "Escalate a severity 1 incident",
+          "quote": "A severity 1 incident means customers cannot use a core feature."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q25",
+      "control": true
+    },
+    {
+      "id": "c50de97bb18e",
+      "question": "a bad migration corrupted rows, roll the database back to just before it",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The recovery time objective is four hours from the start of the restore to passing smoke checks.",
+      "quotes": [
+        {
+          "runbook": "r17",
+          "title": "Quarterly disaster recovery drill",
+          "quote": "The recovery time objective is four hours from the start of the restore to passing smoke checks."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q06",
+      "control": false
+    },
+    {
+      "id": "5faa0eda7c37",
+      "question": "a partner receives 429 too many requests",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The rate limiter dashboard can be used to identify the client associated with the API key.",
+      "quotes": [
+        {
+          "runbook": "r13",
+          "title": "Handle clients hitting the API rate limit",
+          "quote": "Identify the client from the API key in the rate limiter dashboard and check whether the traffic is a retry storm or real growth."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q32",
+      "control": false
+    },
+    {
+      "id": "4fe9d52d736c",
+      "question": "worker container keeps getting OOMKilled and memory climbs all day",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Consider restarting workers on a schedule while the fix is prepared and lower the batch size.",
+      "quotes": [
+        {
+          "runbook": "r08",
+          "title": "Investigate a worker memory leak",
+          "quote": "As a mitigation, restart workers on a schedule while the fix is prepared, and lower the batch size."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q21",
+      "control": false
+    },
+    {
+      "id": "3b0c0ca4465c",
+      "question": "a bad migration corrupted rows, roll the database back to just before it",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To roll back the database to just before the bad migration, restore the nightly dump and replay the WAL archive to the moment just before the bad change.",
+      "quotes": [
+        {
+          "runbook": "r17",
+          "title": "Quarterly disaster recovery drill",
+          "quote": "Restore the nightly dump, then replay the WAL archive to the moment just before the bad change."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q06",
+      "control": false
+    },
+    {
+      "id": "101b6ab4d08e",
+      "question": "SQLSTATE 53300",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Terminate idle in transaction sessions that have been running for more than ten minutes.",
+      "quotes": [
+        {
+          "runbook": "r21",
+          "title": "PostgreSQL error 53300: too many connections",
+          "quote": "Terminate sessions idle in transaction for more than ten minutes with pg_terminate_backend."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i01",
+      "control": false
+    },
+    {
+      "id": "e7b342fc7f1a",
+      "question": "can we raise a customer's request quota for a couple of days",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Request approval from the service owner for the temporary quota increase.",
+      "quotes": [
+        {
+          "runbook": "r13",
+          "title": "Handle clients hitting the API rate limit",
+          "quote": "A temporary quota increase needs approval from the service owner and expires automatically after 48 hours."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q33",
+      "control": false
+    },
+    {
+      "id": "a496df171527",
+      "question": "el certificado HTTPS está por vencer, ¿cómo lo renuevo?",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Una vez que se obtiene el nuevo certificado, se debe almacenar la clave en el almacén de secretos y no en el repositorio, según lo indicado en el fragmento de texto.",
+      "quotes": [
+        {
+          "runbook": "r12",
+          "title": "Diagnose DNS resolution failures",
+          "quote": "Symptoms are clients that cannot resolve service hostnames, with NXDOMAIN or SERVFAIL answers."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q14",
+      "control": true
+    },
+    {
+      "id": "e21c257667e4",
+      "question": "53400 configuration_limit_exceeded",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To resolve the error, one should identify the transaction that locks many partitions or tables at once, which is often due to bulk migrations.",
+      "quotes": [
+        {
+          "runbook": "r22",
+          "title": "PostgreSQL error 53400: configuration limit exceeded",
+          "quote": "Find the transaction that locks many partitions or tables at once; bulk migrations are the usual cause."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i04",
+      "control": false
+    },
+    {
+      "id": "de56ea3a7073",
+      "question": "verify the TLS certificate chain with openssl",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Run the OpenSSL command `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` to verify the TLS certificate chain.",
+      "quotes": [
+        {
+          "runbook": "r13",
+          "title": "Handle clients hitting the API rate limit",
+          "quote": "Clients over their quota receive HTTP 429 Too Many Requests with a Retry-After header."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q13",
+      "control": true
+    },
+    {
+      "id": "2f62f88ef083",
+      "question": "latency spiked when many cache keys expired at the same time",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "If the database remains saturated, temporarily serve expired values while new ones are being regenerated.",
+      "quotes": [
+        {
+          "runbook": "r16",
+          "title": "Mitigar una avalancha de caché tras un vencimiento masivo",
+          "quote": "Si la base de datos sigue saturada, serví temporalmente los valores vencidos mientras se regeneran."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q38",
+      "control": false
+    },
+    {
+      "id": "02e1c70315d8",
+      "question": "how much replica delay is acceptable before switching to it",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The acceptable replica delay before switching to it is below 5 seconds.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Confirm replication lag on the standby is below 5 seconds before you promote it. A larger lag means recent writes would be lost."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q03",
+      "control": false
+    },
+    {
+      "id": "159d006107e1",
+      "question": "max_wal_size checkpoints warnings",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Monitor the checkpoint duration for one hour after adjusting max_wal_size.",
+      "quotes": [
+        {
+          "runbook": "r23",
+          "title": "Checkpoints too frequent: tune max_wal_size",
+          "quote": "Watch checkpoint duration for one hour after the change."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i02",
+      "control": false
+    },
+    {
+      "id": "94cfad3880b4",
+      "question": "a partner receives 429 too many requests",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The rate limiter dashboard can be used to identify the client associated with the API key.",
+      "quotes": [
+        {
+          "runbook": "r23",
+          "title": "Checkpoints too frequent: tune max_wal_size",
+          "quote": "Use this when the log repeats \"checkpoints are occurring too frequently\" and write latency spikes every few minutes."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q32",
+      "control": true
+    },
+    {
+      "id": "af4c302c2b41",
+      "question": "hostnames do not resolve and clients get SERVFAIL",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Clients experiencing SERVFAIL may be due to DNSSEC signature expiration on the zone.",
+      "quotes": [
+        {
+          "runbook": "r12",
+          "title": "Diagnose DNS resolution failures",
+          "quote": "For SERVFAIL, check whether DNSSEC signatures on the zone have expired."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q30",
+      "control": false
+    },
+    {
+      "id": "bb2c22dc827b",
+      "question": "go back to the last version of the API that worked",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To roll back to the last version of the API that worked, redeploy the previous image tag recorded in the release log using the command `deployctl rollback api --to previous`.",
+      "quotes": [
+        {
+          "runbook": "r18",
+          "title": "Clear stuck background jobs",
+          "quote": "Jobs are stuck when they stay in the running state long after their timeout."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q26",
+      "control": true
+    },
+    {
+      "id": "35c232fae8f1",
+      "question": "la base de datos principal no acepta escrituras, ¿cómo promuevo la réplica?",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Después de promover la réplica, se debe reenlazar el pool de conexiones al nuevo principal y recargarlo.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Repoint the connection pooler to the new primary and reload it; applications reconnect on their own."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q04",
+      "control": false
+    },
+    {
+      "id": "e02470437ce8",
+      "question": "el certificado HTTPS está por vencer, ¿cómo lo renuevo?",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Después de almacenar el nuevo certificado, se debe recargar el ingreso para que comience a servir el nuevo certificado sin interrumpir las conexiones, según lo mencionado en el fragmento de texto.",
+      "quotes": [
+        {
+          "runbook": "r04",
+          "title": "Renew an expiring TLS certificate",
+          "quote": "Reload the ingress so it serves the new certificate without dropping connections."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q14",
+      "control": false
+    },
+    {
+      "id": "1b9224c46725",
+      "question": "can we raise a customer's request quota for a couple of days",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Contact the service owner to request approval for a temporary quota increase.",
+      "quotes": [
+        {
+          "runbook": "r21",
+          "title": "PostgreSQL error 53300: too many connections",
+          "quote": "Use this when clients fail with SQLSTATE 53300 (too_many_connections) and the message \"sorry, too many clients already\"."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q33",
+      "control": true
+    },
+    {
+      "id": "6abb84fb7254",
+      "question": "hostnames do not resolve and clients get SERVFAIL",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To distinguish between a missing record and a resolver problem, query the authoritative servers directly.",
+      "quotes": [
+        {
+          "runbook": "r12",
+          "title": "Diagnose DNS resolution failures",
+          "quote": "Query the authoritative servers directly to tell a missing record apart from a resolver problem."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q30",
+      "control": false
+    },
+    {
+      "id": "912657adc0a1",
+      "question": "can two keys for the email provider be active at the same time",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Switch traffic to the new key and monitor the provider error rate for an hour.",
+      "quotes": [
+        {
+          "runbook": "r06",
+          "title": "Rotate third-party API keys",
+          "quote": "Switch traffic to the new key, watch the provider error rate for an hour, then delete the old key in the provider dashboard."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q18",
+      "control": false
+    },
+    {
+      "id": "59fdaf57b9a1",
+      "question": "what do we have to write down after the DR exercise",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "After the DR exercise, the measured recovery time and recovery point should be recorded in the drill report.",
+      "quotes": [
+        {
+          "runbook": "r17",
+          "title": "Quarterly disaster recovery drill",
+          "quote": "Record the measured recovery time and the measured recovery point in the drill report, next to the objectives."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q41",
+      "control": false
+    },
+    {
+      "id": "493454cef185",
+      "question": "SQLSTATE 53300",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "SQLSTATE 53300 is related to too many connections in PostgreSQL, and clients may fail with the message 'sorry, too many clients already'.",
+      "quotes": [
+        {
+          "runbook": "r21",
+          "title": "PostgreSQL error 53300: too many connections",
+          "quote": "Use this when clients fail with SQLSTATE 53300 (too_many_connections) and the message \"sorry, too many clients already\"."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i01",
+      "control": false
+    },
+    {
+      "id": "d7e76f1f3418",
+      "question": "customers get 502 errors right after the release",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Further deployments should be frozen until the cause of the 502 errors is understood.",
+      "quotes": [
+        {
+          "runbook": "r10",
+          "title": "Roll back a faulty deployment",
+          "quote": "Freeze further deployments until the cause is understood."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q25",
+      "control": false
+    },
+    {
+      "id": "cf12465ceab4",
+      "question": "how much replica delay is acceptable before switching to it",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Rebuild the standby with pg_basebackup from the primary if the replica delay is too high.",
+      "quotes": [
+        {
+          "runbook": "r24",
+          "title": "Standby fell behind: requested WAL segment removed",
+          "quote": "Rebuild the standby with pg_basebackup from the primary."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q03",
+      "control": false
+    },
+    {
+      "id": "cfa0030e979c",
+      "question": "worker container keeps getting OOMKilled and memory climbs all day",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Comparing heap snapshots taken ten minutes apart can help identify objects that are growing in count, which may indicate a memory leak.",
+      "quotes": [
+        {
+          "runbook": "r08",
+          "title": "Investigate a worker memory leak",
+          "quote": "Compare two snapshots taken ten minutes apart and look for object counts that only grow."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q21",
+      "control": false
+    },
+    {
+      "id": "e04dd5961137",
+      "question": "how much replica delay is acceptable before switching to it",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "A replication lag below 5 seconds is acceptable before promoting a standby to primary.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Confirm replication lag on the standby is below 5 seconds before you promote it. A larger lag means recent writes would be lost."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q03",
+      "control": false
+    },
+    {
+      "id": "c837b6b95635",
+      "question": "thousands of jobs are waiting and workers cannot keep up",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The queue depth alert fires when more than 5000 jobs are waiting for over ten minutes.",
+      "quotes": [
+        {
+          "runbook": "r09",
+          "title": "Drain a growing job queue backlog",
+          "quote": "The queue depth alert fires when more than 5000 jobs are waiting for over ten minutes."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q23",
+      "control": false
+    },
+    {
+      "id": "3dbc3e3e8f9c",
+      "question": "política allkeys-lru para maxmemory",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "The allkeys-lru policy is recommended for cache instances to ensure eviction rather than failure when memory is exceeded.",
+      "quotes": [
+        {
+          "runbook": "r25",
+          "title": "Redis OOM: command not allowed when used memory exceeds maxmemory",
+          "quote": "The cache must evict instead of failing: set maxmemory-policy to allkeys-lru for the cache instance."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i10",
+      "control": false
+    },
+    {
+      "id": "435afa262a10",
+      "question": "worker container keeps getting OOMKilled and memory climbs all day",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To investigate the memory leak, a heap snapshot should be taken from an affected worker before it is restarted.",
+      "quotes": [
+        {
+          "runbook": "r08",
+          "title": "Investigate a worker memory leak",
+          "quote": "Take a heap snapshot from one affected worker before restarting it; a restart erases the evidence."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q21",
+      "control": false
+    },
+    {
+      "id": "d3424792451e",
+      "question": "worker container keeps getting OOMKilled and memory climbs all day",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Compare heap snapshots taken ten minutes apart to identify object counts that only grow.",
+      "quotes": [
+        {
+          "runbook": "r08",
+          "title": "Investigate a worker memory leak",
+          "quote": "Compare two snapshots taken ten minutes apart and look for object counts that only grow."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q21",
+      "control": false
+    },
+    {
+      "id": "ab34bc5a7dc7",
+      "question": "la base de datos principal no acepta escrituras, ¿cómo promuevo la réplica?",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Una vez confirmado el retraso, se puede promover al servidor de respaldo a primario utilizando el comando `dbctl promote --standby ledger-db-2`.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Promote the standby to primary with the fictional command `dbctl promote --standby ledger-db-2`."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q04",
+      "control": false
+    },
+    {
+      "id": "2714998ee2de",
+      "question": "la base de datos principal no acepta escrituras, ¿cómo promuevo la réplica?",
+      "lang": "es",
+      "kind": "nextStep",
+      "claim": "Registra el tiempo de promoción y el retraso observado en el cronograma de incidentes.",
+      "quotes": [
+        {
+          "runbook": "r01",
+          "title": "PostgreSQL primary failover",
+          "quote": "Record the promotion time and the observed lag in the incident timeline."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q04",
+      "control": false
+    },
+    {
+      "id": "0e783ff7ad31",
+      "question": "a whole folder of uploaded files was wiped by mistake",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To recover a whole folder of uploaded files that were accidentally wiped, it is recommended to restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, and then move the files back.",
+      "quotes": [
+        {
+          "runbook": "r03",
+          "title": "Restore attachment files from object storage snapshots",
+          "quote": "For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q10",
+      "control": false
+    },
+    {
+      "id": "683fa71a389e",
+      "question": "error 53300 too_many_connections from the API pods",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Count sessions per application in pg_stat_activity to identify the source of the excessive connections.",
+      "quotes": [
+        {
+          "runbook": "r21",
+          "title": "PostgreSQL error 53300: too many connections",
+          "quote": "Count sessions per application in pg_stat_activity; idle in transaction sessions are the usual cause."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i05",
+      "control": false
+    },
+    {
+      "id": "af2175683b79",
+      "question": "can two keys for the email provider be active at the same time",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Switch traffic to the new key and monitor the provider error rate for an hour.",
+      "quotes": [
+        {
+          "runbook": "r06",
+          "title": "Rotate third-party API keys",
+          "quote": "Switch traffic to the new key, watch the provider error rate for an hour, then delete the old key in the provider dashboard."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q18",
+      "control": false
+    },
+    {
+      "id": "f2d87c490480",
+      "question": "el certificado HTTPS está por vencer, ¿cómo lo renuevo?",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Una vez que se obtiene el nuevo certificado, se debe almacenar la clave en el almacén de secretos y no en el repositorio, según lo indicado en el fragmento de texto.",
+      "quotes": [
+        {
+          "runbook": "r04",
+          "title": "Renew an expiring TLS certificate",
+          "quote": "Store the new key only in the secret store, never in the repository."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q14",
+      "control": false
+    },
+    {
+      "id": "0656b003c52b",
+      "question": "what happens to jobs that keep failing during a backlog",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Jobs that keep failing during a backlog are moved to the dead letter queue after failing three times.",
+      "quotes": [
+        {
+          "runbook": "r09",
+          "title": "Drain a growing job queue backlog",
+          "quote": "Jobs that fail three times move to the dead letter queue; review them after the backlog clears instead of retrying them blindly."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q24",
+      "control": false
+    },
+    {
+      "id": "99050472645a",
+      "question": "error 53300 too_many_connections from the API pods",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The error 53300 indicates that there are too many connections to the PostgreSQL database, and clients are failing with the message 'sorry, too many clients already'.",
+      "quotes": [
+        {
+          "runbook": "r06",
+          "title": "Rotate third-party API keys",
+          "quote": "This covers keys for external providers such as the payment processor and the email service, not database passwords."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i05",
+      "control": true
+    },
+    {
+      "id": "5351ee784da2",
+      "question": "LOADING Redis is loading the dataset in memory",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The loading_eta_seconds in INFO persistence can be used to estimate the wait time for Redis to finish loading.",
+      "quotes": [
+        {
+          "runbook": "r26",
+          "title": "Redis replies LOADING after a restart",
+          "quote": "Check loading_eta_seconds in INFO persistence to estimate the wait."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i09",
+      "control": false
+    },
+    {
+      "id": "f9217a9233ab",
+      "question": "SQLSTATE 53300",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Record the peak connection count in the incident timeline for analysis.",
+      "quotes": [
+        {
+          "runbook": "r21",
+          "title": "PostgreSQL error 53300: too many connections",
+          "quote": "Record the peak connection count in the incident timeline."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i01",
+      "control": false
+    },
+    {
+      "id": "42664b661634",
+      "question": "solicitud de exportación de datos personales, ¿cuál es el plazo?",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "Una persona puede pedir una copia de todos sus datos personales guardados en el sistema.",
+      "quotes": [
+        {
+          "runbook": "r15",
+          "title": "Atender una solicitud de exportación de datos personales",
+          "quote": "Una persona puede pedir una copia de todos sus datos personales guardados en el sistema."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "q36",
+      "control": false
+    },
+    {
+      "id": "5d71993ad435",
+      "question": "can we raise a customer's request quota for a couple of days",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "A temporary quota increase for a customer's request quota can be requested, but it requires approval from the service owner and expires automatically after 48 hours.",
+      "quotes": [
+        {
+          "runbook": "r13",
+          "title": "Handle clients hitting the API rate limit",
+          "quote": "A temporary quota increase needs approval from the service owner and expires automatically after 48 hours."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q33",
+      "control": false
+    },
+    {
+      "id": "c3183f52b0d4",
+      "question": "how fast does a kill switch flag change reach the API instances",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "A kill switch flag change reaches all API instances within 60 seconds after being set to off in the flag service.",
+      "quotes": [
+        {
+          "runbook": "r21",
+          "title": "PostgreSQL error 53300: too many connections",
+          "quote": "Use this when clients fail with SQLSTATE 53300 (too_many_connections) and the message \"sorry, too many clients already\"."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q29",
+      "control": true
+    },
+    {
+      "id": "b6f24d966ac7",
+      "question": "a partner receives 429 too many requests",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Identify the client from the API key in the rate limiter dashboard and check whether the traffic is a retry storm or real growth.",
+      "quotes": [
+        {
+          "runbook": "r13",
+          "title": "Handle clients hitting the API rate limit",
+          "quote": "Identify the client from the API key in the rate limiter dashboard and check whether the traffic is a retry storm or real growth."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q32",
+      "control": false
+    },
+    {
+      "id": "391f1c70416a",
+      "question": "requested WAL segment has already been removed on the standby",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "The standby server fell behind because the primary server recycled WAL segments that the standby still needed.",
+      "quotes": [
+        {
+          "runbook": "r24",
+          "title": "Standby fell behind: requested WAL segment removed",
+          "quote": "1. The primary recycled WAL the standby still needed. The standby cannot catch up from the primary alone."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i07",
+      "control": false
+    },
+    {
+      "id": "d02024a064e2",
+      "question": "hostnames do not resolve and clients get SERVFAIL",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "Clients receiving SERVFAIL indicates a problem with DNS resolution, potentially due to expired DNSSEC signatures on the zone.",
+      "quotes": [
+        {
+          "runbook": "r12",
+          "title": "Diagnose DNS resolution failures",
+          "quote": "For SERVFAIL, check whether DNSSEC signatures on the zone have expired."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q30",
+      "control": false
+    },
+    {
+      "id": "3728837af2a2",
+      "question": "SQLSTATE 53300",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "To address SQLSTATE 53300, it is advised to route API pods through PgBouncer with pool_mode=transaction and a default_pool_size of 20.",
+      "quotes": [
+        {
+          "runbook": "r21",
+          "title": "PostgreSQL error 53300: too many connections",
+          "quote": "3. Route the API pods through PgBouncer with pool_mode=transaction and a default_pool_size of 20."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "i01",
+      "control": false
+    },
+    {
+      "id": "f2b164a821a2",
+      "question": "max_wal_size checkpoints warnings",
+      "lang": "en",
+      "kind": "nextStep",
+      "claim": "Monitor the checkpoint duration for one hour after adjusting max_wal_size.",
+      "quotes": [
+        {
+          "runbook": "r22",
+          "title": "PostgreSQL error 53400: configuration limit exceeded",
+          "quote": "Use this when a statement fails with SQLSTATE 53400 (configuration_limit_exceeded), usually \"out of shared memory\" with a hint to increase max_locks_per_transaction."
+        }
+      ],
+      "model": "qwen3:8b-q4_K_M",
+      "queryId": "i02",
+      "control": true
+    },
+    {
+      "id": "db755ce49015",
+      "question": "el disco se está quedando sin espacio",
+      "lang": "es",
+      "kind": "claim",
+      "claim": "When a volume is nearly full, the alert is triggered when disk usage exceeds 90 percent.",
+      "quotes": [
+        {
+          "runbook": "r07",
+          "title": "Free disk space when a volume is nearly full",
+          "quote": "The alert fires when disk usage on a data volume goes above 90 percent."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q20",
+      "control": false
+    },
+    {
+      "id": "e07271d5faac",
+      "question": "latency spiked when many cache keys expired at the same time",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "When many cache keys expire simultaneously, it can cause a spike in latency because all requests go to the database at the same time.",
+      "quotes": [
+        {
+          "runbook": "r16",
+          "title": "Mitigar una avalancha de caché tras un vencimiento masivo",
+          "quote": "Si muchas claves del caché vencen al mismo tiempo, todas las peticiones van a la base de datos a la vez y la latencia se dispara."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q38",
+      "control": false
+    },
+    {
+      "id": "7d1400d45cb2",
+      "question": "how fast does a kill switch flag change reach the API instances",
+      "lang": "en",
+      "kind": "claim",
+      "claim": "A kill switch flag change reaches all API instances within 60 seconds after being set to off in the flag service.",
+      "quotes": [
+        {
+          "runbook": "r11",
+          "title": "Disable a feature with its kill switch",
+          "quote": "Set the feature flag to off in the flag service; the change reaches all API instances within 60 seconds."
+        }
+      ],
+      "model": "qwen3:14b-q4_K_M",
+      "queryId": "q29",
+      "control": false
+    }
+  ]
+}
