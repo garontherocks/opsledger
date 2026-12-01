@@ -1,0 +1,603 @@
+{
+  "manifest": {
+    "version": "rag-eval-v1",
+    "golden": "v2",
+    "goldenSha256": "dbf84b13784f31e4d7db79b2f792536d44fff5ee0838a3dccac8f94cec8f3dab",
+    "ragPrompt": "runbook-grounded-v1",
+    "model": "qwen3:14b-q4_K_M",
+    "digest": "sha256:bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+    "runtime": "0.40.3",
+    "options": "temperature 0, seed 42, think false, num_ctx 4096, num_predict 1536 with format",
+    "variant": "out1536",
+    "structuredOutputTokens": 1536,
+    "recordedAt": "2026-12-01T16:54:32.186Z",
+    "hardware": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "answers": [
+    {
+      "query": "q01",
+      "promptHash": "b3a1581b6988fda37e08399b1e9b3989ecf567d56194858b453961bda86e0f07",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Before promoting the standby, confirm that the replication lag is below 5 seconds to avoid losing recent writes.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Confirm replication lag on the standby is below 5 seconds before you promote it. A larger lag means recent writes would be lost.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Promote the standby to primary using the fictional command `dbctl promote --standby ledger-db-2`.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Promote the standby to primary with the fictional command `dbctl promote --standby ledger-db-2`.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"After promoting the standby, repoint the connection pooler to the new primary and reload it.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Repoint the connection pooler to the new primary and reload it; applications reconnect on their own.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Fence the old primary to prevent it from accepting writes if it comes back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Fence the old primary so it cannot accept writes if it comes back, then open a ticket to rebuild it as a standby.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Record the promotion time and the observed lag in the incident timeline.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Record the promotion time and the observed lag in the incident timeline.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1986,
+      "outputTokens": 561,
+      "latencyMs": 12354.460000000021,
+      "truncated": false
+    },
+    {
+      "query": "q02",
+      "promptHash": "cc1ff7a12871d03fb3090ada3711ec0744fb3915d9aa1c21d9e80421c0fdd97c",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To switch over when the main PostgreSQL node is dead and writes are failing, confirm that the replication lag on the standby is below 5 seconds before promoting it.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Confirm replication lag on the standby is below 5 seconds before you promote it. A larger lag means recent writes would be lost.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Promote the standby to primary using the fictional command `dbctl promote --standby ledger-db-2`.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Promote the standby to primary with the fictional command `dbctl promote --standby ledger-db-2`.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Repoint the connection pooler to the new primary and reload it; applications reconnect on their own.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Repoint the connection pooler to the new primary and reload it; applications reconnect on their own.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Fence the old primary so it cannot accept writes if it comes back, then open a ticket to rebuild it as a standby.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Fence the old primary so it cannot accept writes if it comes back, then open a ticket to rebuild it as a standby.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Record the promotion time and the observed lag in the incident timeline.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Record the promotion time and the observed lag in the incident timeline.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Confirm that the replication lag on the standby is below 5 seconds before promoting it.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Confirm replication lag on the standby is below 5 seconds before you promote it. A larger lag means recent writes would be lost.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Promote the standby to primary using the fictional command `dbctl promote --standby ledger-db-2`.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Promote the standby to primary with the fictional command `dbctl promote --standby ledger-db-2`.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Repoint the connection pooler to the new primary and reload it.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Repoint the connection pooler to the new primary and reload it; applications reconnect on their own.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1992,
+      "outputTokens": 904,
+      "latencyMs": 18082.027700000035,
+      "truncated": false
+    },
+    {
+      "query": "q03",
+      "promptHash": "eebd780c90e26120e0a4089daef2d361fb198f0adbc5d67ebb15e94ca3ed6319",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"A replication lag below 5 seconds is acceptable before promoting a standby to primary.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Confirm replication lag on the standby is below 5 seconds before you promote it. A larger lag means recent writes would be lost.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Check the replication lag on the standby to ensure it is below 5 seconds before considering a failover.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Confirm replication lag on the standby is below 5 seconds before you promote it. A larger lag means recent writes would be lost.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What is the exact impact of a replication lag greater than 5 seconds on data integrity during a failover?\"\n  ]\n}",
+      "promptTokens": 1913,
+      "outputTokens": 278,
+      "latencyMs": 7752.906900000002,
+      "truncated": false
+    },
+    {
+      "query": "q04",
+      "promptHash": "7275cf2baf647f61e35e0d5349a63cd29faa25fa7d19a7fd7e13ca4f2438dbf7",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Para promover la réplica cuando la base de datos principal no acepta escrituras, primero se debe confirmar que el retraso de replicación en el servidor de respaldo esté por debajo de 5 segundos.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Confirm replication lag on the standby is below 5 seconds before you promote it.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Una vez confirmado el retraso, se puede promover al servidor de respaldo a primario utilizando un comando como `dbctl promote --standby ledger-db-2`.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Promote the standby to primary with the fictional command `dbctl promote --standby ledger-db-2`.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Después de la promoción, se debe redirigir el connection pooler al nuevo primario y recargarlo, permitiendo que las aplicaciones se reconecten automáticamente.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Repoint the connection pooler to the new primary and reload it; applications reconnect on their own.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Fence el antiguo primario para evitar que acepte escrituras si vuelve a estar disponible, y luego abra un ticket para reconstruirlo como un servidor de respaldo.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Fence the old primary so it cannot accept writes if it comes back, then open a ticket to rebuild it as a standby.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1939,
+      "outputTokens": 544,
+      "latencyMs": 12170.014899999951,
+      "truncated": false
+    },
+    {
+      "query": "q05",
+      "promptHash": "5b34fd4709941c19b2655eff07c25fe074e1b29cadd6d6e314478879fb8cc1d9",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Nightly logical dumps of the incident database are kept for 30 days.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Nightly logical dumps of the incident database are kept for 30 days.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Before restoring, verify the checksum of the dump file against the manifest written by the backup job.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Before restoring, verify the checksum of the dump file against the manifest written by the backup job. Never restore a dump whose checksum does not match.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"A production restore needs a recorded approval from the incident commander.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"A production restore needs a recorded approval from the incident commander.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"For point-in-time recovery, replay the WAL archive up to the timestamp just before the bad change.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For point-in-time recovery, replay the WAL archive up to the timestamp just before the bad change.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"After the restore, compare row counts of the incidents and runbooks tables with the last known good report.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"After the restore, compare row counts of the incidents and runbooks tables with the last known good report.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Verify the checksum of the dump file against the manifest written by the backup job.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Before restoring, verify the checksum of the dump file against the manifest written by the backup job. Never restore a dump whose checksum does not match.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Restore into the staging environment first and run the integrity checks there.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Restore into the staging environment first and run the integrity checks there.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Obtain a recorded approval from the incident commander for a production restore.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"A production restore needs a recorded approval from the incident commander.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1965,
+      "outputTokens": 818,
+      "latencyMs": 16639.358499999973,
+      "truncated": false
+    },
+    {
+      "query": "q06",
+      "promptHash": "ec33da3555171b15cc02a410ae4f3ec490310c5600642a63dcfa3bfe988c722a",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To roll back a database after a bad migration, it is necessary to restore the nightly dump and replay the WAL archive to the moment just before the bad change.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Restore the nightly dump, then replay the WAL archive to the moment just before the bad change.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Database migrations are not reverted automatically, so it is important to check whether the release ran one and whether the previous version can run against the new schema.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Database migrations are not reverted automatically: check whether the release ran one and whether the previous version can run against the new schema.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Restore the nightly dump and replay the WAL archive to the moment just before the bad change.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Restore the nightly dump, then replay the WAL archive to the moment just before the bad change.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Check whether the release ran a database migration and whether the previous version can run against the new schema.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Database migrations are not reverted automatically: check whether the release ran one and whether the previous version can run against the new schema.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"How to handle the situation if the previous version cannot run against the new schema.\",\n    \"What steps are required to ensure that the database is fully functional after the rollback.\"\n  ]\n}",
+      "promptTokens": 2005,
+      "outputTokens": 517,
+      "latencyMs": 11742.827700000023,
+      "truncated": false
+    },
+    {
+      "query": "q07",
+      "promptHash": "f5f659245bb5df228af0bb81f027835abaff3016ad1bb0d8e03e63bf3609f596",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To restore the incident database from a nightly backup, verify the checksum of the dump file against the manifest written by the backup job before proceeding.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Before restoring, verify the checksum of the dump file against the manifest written by the backup job. Never restore a dump whose checksum does not match.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Restoring the incident database should first be done in the staging environment, followed by running integrity checks there.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Restore into the staging environment first and run the integrity checks there.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"For point-in-time recovery, replay the WAL archive up to the timestamp just before the bad change.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For point-in-time recovery, replay the WAL archive up to the timestamp just before the bad change.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"After the restore, compare row counts of the incidents and runbooks tables with the last known good report.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"After the restore, compare row counts of the incidents and runbooks tables with the last known good report.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"A production restore requires a recorded approval from the incident commander.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"A production restore needs a recorded approval from the incident commander.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Verify the checksum of the dump file against the manifest written by the backup job.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Before restoring, verify the checksum of the dump file against the manifest written by the backup job. Never restore a dump whose checksum does not match.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Restore the nightly dump into the staging environment and run integrity checks there.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Restore into the staging environment first and run the integrity checks there.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Replay the WAL archive up to the timestamp just before the bad change for point-in-time recovery.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For point-in-time recovery, replay the WAL archive up to the timestamp just before the bad change.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1972,
+      "outputTokens": 844,
+      "latencyMs": 17059.25709999993,
+      "truncated": false
+    },
+    {
+      "query": "q08",
+      "promptHash": "ca9b2ff9905ae57daf5ab2e1237fb634ca7cfe22eb72b06b0721e9748fc8f5a3",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The incident commander must sign off before loading a dump into production.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"A production restore needs a recorded approval from the incident commander.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [],\n  \"unknowns\": []\n}",
+      "promptTokens": 1945,
+      "outputTokens": 117,
+      "latencyMs": 5173.334200000041,
+      "truncated": false
+    },
+    {
+      "query": "q09",
+      "promptHash": "4f0ac5d6a11e64dfbf5358278d51a4e5fd235d84fe02c6b056324d9037ab4fdd",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Attachments are stored in the attachments bucket, not in the database.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Incident attachments live in the attachments bucket, not in the database.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The bucket keeps object versions for 14 days.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"The bucket keeps object versions for 14 days.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Tell the reporters whose attachments were affected once the files are back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Tell the reporters whose attachments were affected once the files are back.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"List the object versions in the attachments bucket to identify the last good version of the deleted attachment.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Copy the last good version of the deleted attachment back over the current key.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"For bulk recovery, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"How to access the daily bucket snapshot for bulk recovery.\",\n    \"How to verify the integrity of the restored files.\",\n    \"How to notify the reporters whose attachments were affected.\"\n  ]\n}",
+      "promptTokens": 1965,
+      "outputTokens": 916,
+      "latencyMs": 18251.893199999933,
+      "truncated": false
+    },
+    {
+      "query": "q10",
+      "promptHash": "75ea881a3e072d4d3f619c57a6ea9a2e5b3618ccaa049a9a28823cdbb9c2c405",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To recover a whole folder of uploaded files that were accidentally wiped, it is recommended to restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, and then move the files back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"List the object versions in the attachments bucket to identify the last good version of the files before they were wiped.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"The bucket keeps object versions for 14 days. To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, and then move the files back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"How long does it take to restore the whole prefix from the daily bucket snapshot into a quarantine prefix?\",\n    \"What is the process for scanning the files in the quarantine prefix?\",\n    \"What is the procedure for moving the files back from the quarantine prefix to the original location?\"\n  ]\n}",
+      "promptTokens": 1938,
+      "outputTokens": 471,
+      "latencyMs": 10922.035399999935,
+      "truncated": false
+    },
+    {
+      "query": "q11",
+      "promptHash": "381fe1655b77a8bc5e094c0879bae09397707ca52e3a5a845cdf941309cc7398",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Incident attachments are stored in the attachments bucket, not in the database.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Incident attachments live in the attachments bucket, not in the database.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The bucket keeps object versions for 14 days.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"The bucket keeps object versions for 14 days.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Tell the reporters whose attachments were affected once the files are back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Tell the reporters whose attachments were affected once the files are back.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"List the object versions in the attachments bucket to identify the last good version of the deleted or overwritten attachment.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Copy the last good version of the deleted or overwritten attachment back over the current key.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"To recover a deleted or overwritten attachment, list the object versions and copy the last good version back over the current key.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"For bulk recovery, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For bulk recovery after accidental deletion, restore the whole prefix from the daily bucket snapshot into a quarantine prefix first, scan it, then move the files back.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"How to access the attachments bucket.\",\n    \"How to list the object versions in the attachments bucket.\",\n    \"How to copy the last good version of the deleted or overwritten attachment back over the current key.\",\n    \"How to restore the whole prefix from the daily bucket snapshot into a quarantine prefix.\",\n    \"How to scan the quarantine prefix and move the files back.\"\n  ]\n}",
+      "promptTokens": 1972,
+      "outputTokens": 960,
+      "latencyMs": 18976.207599999965,
+      "truncated": false
+    },
+    {
+      "query": "q12",
+      "promptHash": "40fd089866b4d7078a59069e8ac50c593d2a80dfee1e9e40e9c15b62cc997897",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To renew an expiring TLS certificate, you should request a new certificate through the ACME client with the fictional command `certctl renew api.ledger.example`.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Request a new certificate through the ACME client with the fictional command `certctl renew api.ledger.example`.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The new key should be stored only in the secret store and not in the repository.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Store the new key only in the secret store, never in the repository.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"After renewing the certificate, you should reload the ingress to ensure it serves the new certificate without dropping connections.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Reload the ingress so it serves the new certificate without dropping connections.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1848,
+      "outputTokens": 484,
+      "latencyMs": 11104.111199999927,
+      "truncated": false
+    },
+    {
+      "query": "q13",
+      "promptHash": "e40bfebd5202fde1c4860be2f298cfab0951f842c5a8ad95b198772d0bd79bdb",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To verify the TLS certificate chain with OpenSSL, use the command `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Run the OpenSSL command to verify the TLS certificate chain and check the expiry date of the certificate.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1830,
+      "outputTokens": 290,
+      "latencyMs": 7942.316200000001,
+      "truncated": false
+    },
+    {
+      "query": "q14",
+      "promptHash": "8dfa11b9057a963a53bc1855b4760ed89c828f4bc7b53573f1a5dfac51008f5f",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Para renovar un certificado HTTPS que está por vencer, se debe solicitar un nuevo certificado mediante un cliente ACME, como se menciona en el fragmento de texto.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Request a new certificate through the ACME client with the fictional command `certctl renew api.ledger.example`.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"El nuevo certificado debe almacenarse solo en el almacén de secretos y no en el repositorio, según se indica en el fragmento de texto.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Store the new key only in the secret store, never in the repository.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Después de renovar el certificado, se debe recargar el ingreso para que sirva el nuevo certificado sin interrumpir las conexiones, según se menciona en el fragmento de texto.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Reload the ingress so it serves the new certificate without dropping connections.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Verificar el nuevo certificado desde fuera utilizando el comando `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` y confirmar la nueva fecha de vencimiento, según se menciona en el fragmento de texto.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Verify the full chain from outside with `openssl s_client -connect api.ledger.example:443 -servername api.ledger.example` and confirm the new expiry date.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1881,
+      "outputTokens": 546,
+      "latencyMs": 12158.247800000012,
+      "truncated": false
+    },
+    {
+      "query": "q15",
+      "promptHash": "3bcf06a0af07160b6e65088578c644cbc5c885978420f0b7fbd1c5356f66a634",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To change the password the API uses to connect to PostgreSQL, rotate the password of the application database role and write it to the secret store as a new version.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Rotate the password of the application database role every 90 days or immediately after a suspected leak. Create the new password for the ledger_app role and write it to the secret store as a new version.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"After updating the password, roll out the API pods one at a time so each pod picks up the new database password from the secret store.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Roll out the API pods one at a time so each pod picks up the new database password from the secret store.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Keep the old password valid for 24 hours, then revoke it and confirm no connections still use it.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Keep the old password valid for 24 hours, then revoke it and confirm no connections still use it.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Create the new password for the ledger_app role and write it to the secret store as a new version.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Create the new password for the ledger_app role and write it to the secret store as a new version.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Roll out the API pods one at a time so each pod picks up the new database password from the secret store.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Roll out the API pods one at a time so each pod picks up the new database password from the secret store.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Revoke the old password after 24 hours and confirm no connections still use it.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Keep the old password valid for 24 hours, then revoke it and confirm no connections still use it.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1883,
+      "outputTokens": 705,
+      "latencyMs": 14731.412599999923,
+      "truncated": false
+    },
+    {
+      "query": "q16",
+      "promptHash": "1278e851892d6d2c85aa47c28b5cf320f8dee1176639aa81d8545036277b46b2",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The previous database secret can stay valid for 24 hours after rotation.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Keep the old password valid for 24 hours, then revoke it and confirm no connections still use it.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [],\n  \"unknowns\": []\n}",
+      "promptTokens": 1867,
+      "outputTokens": 129,
+      "latencyMs": 5321.2825000000885,
+      "truncated": false
+    },
+    {
+      "query": "q17",
+      "promptHash": "56d8efa3a27815da1627e061e367a44c2897e6be93602a6e6f6642773a168113",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"If a payment processor secret has leaked, the first step is to delete the old key immediately, as advised in the runbook for rotating third-party API keys.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"If a key leaked, delete it first and accept a short outage of that integration.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"After deleting the old key, a new key should be generated in the provider dashboard and added next to the current one during a dual-key window.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Generate a new key in the provider dashboard and add it next to the current one: the integration accepts two active keys during a dual-key window.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Switch traffic to the new key and monitor the provider error rate for an hour to ensure the new key is functioning correctly.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Switch traffic to the new key, watch the provider error rate for an hour, then delete the old key in the provider dashboard.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"After confirming the new key is working, delete the old key in the provider dashboard to fully replace the leaked secret.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"If a key leaked, delete it first and accept a short outage of that integration.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"The exact steps for generating a new key in the payment processor dashboard are not provided in the sources.\",\n    \"The sources do not specify the exact method for monitoring the provider error rate after switching to the new key.\"\n  ]\n}",
+      "promptTokens": 1853,
+      "outputTokens": 539,
+      "latencyMs": 12044.828300000052,
+      "truncated": false
+    },
+    {
+      "query": "q18",
+      "promptHash": "d6804bdbc2de3aedf6232d3688b7e559bc8bb033f9e79147440a1f017f4efdde",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Yes, two keys for the email provider can be active at the same time during a dual-key window.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"the integration accepts two active keys during a dual-key window.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Generate a new key in the provider dashboard and add it next to the current one.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Generate a new key in the provider dashboard and add it next to the current one: the integration accepts two active keys during a dual-key window.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Switch traffic to the new key and monitor the provider error rate for an hour.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Switch traffic to the new key, watch the provider error rate for an hour, then delete the old key in the provider dashboard.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1888,
+      "outputTokens": 350,
+      "latencyMs": 8967.657700000098,
+      "truncated": false
+    },
+    {
+      "query": "q19",
+      "promptHash": "7143437efa7c7f71efbbb7215e162c3f72407f9256805ffc1066c0464ed53b01",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The alert for data volume usage fires when disk usage goes above 90 percent.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"The alert fires when disk usage on a data volume goes above 90 percent.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"When disk usage is above 90 percent, common causes include application logs, temporary export files, and old core dumps.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"application logs, temporary export files and old core dumps are the usual causes.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To address high disk usage, compressed logs older than seven days should be deleted.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Force a log rotation and delete compressed logs older than seven days.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Delete compressed logs older than seven days to free up disk space.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Force a log rotation and delete compressed logs older than seven days.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Remove temporary export files that are older than one day.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Remove export files in the temporary exports directory that are older than one day.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"If disk usage remains above 85 percent, expand the volume online and file a capacity ticket.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"If usage is still above 85 percent, expand the volume online and file a capacity ticket.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What is the exact procedure for expanding the volume online?\",\n    \"How long does it typically take to resolve the issue after implementing the suggested steps?\"\n  ]\n}",
+      "promptTokens": 1844,
+      "outputTokens": 631,
+      "latencyMs": 13501.523999999976,
+      "truncated": false
+    },
+    {
+      "query": "q20",
+      "promptHash": "60ff4528f95c2c120855fcd571801d73f1bc8da820a167c804bd24297402cd2e",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"When a volume is nearly full, the alert is triggered when disk usage exceeds 90 percent.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"The alert fires when disk usage on a data volume goes above 90 percent.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To free up disk space, compressed logs older than seven days should be deleted.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Force a log rotation and delete compressed logs older than seven days.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"If disk usage remains above 85 percent after initial cleanup, the volume should be expanded online, and a capacity ticket should be filed.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"If usage is still above 85 percent, expand the volume online and file a capacity ticket.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Identify the cause of the disk space issue, such as application logs, temporary export files, or old core dumps.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"First find what grew: application logs, temporary export files and old core dumps are the usual causes.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Remove export files in the temporary exports directory that are older than one day.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Remove export files in the temporary exports directory that are older than one day.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1875,
+      "outputTokens": 529,
+      "latencyMs": 11837.621500000008,
+      "truncated": false
+    },
+    {
+      "query": "q21",
+      "promptHash": "443845d975da24016e6070b25d641262d86b53fcea61b3eb8c024c3829f4466f",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The worker container is likely experiencing a memory leak, as indicated by the steady increase in resident memory and the OOMKilled events.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Suspect a leak when the resident memory of the background worker grows steadily across hours and the container is OOMKilled and restarted.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To investigate the memory leak, a heap snapshot should be taken from an affected worker before it is restarted.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Take a heap snapshot from one affected worker before restarting it; a restart erases the evidence.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Comparing heap snapshots taken ten minutes apart can help identify objects that are growing in count, which may indicate a memory leak.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Compare two snapshots taken ten minutes apart and look for object counts that only grow.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Restart workers on a schedule while preparing a fix to mitigate the memory leak.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"As a mitigation, restart workers on a schedule while the fix is prepared, and lower the batch size.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"The exact cause of the memory leak in the worker container.\",\n    \"The specific objects or processes contributing to the memory growth.\",\n    \"The impact of lowering the batch size on the overall performance of the system.\"\n  ]\n}",
+      "promptTokens": 1905,
+      "outputTokens": 508,
+      "latencyMs": 11503.72199999995,
+      "truncated": false
+    },
+    {
+      "query": "q22",
+      "promptHash": "94d156bc41579cd15293b35150783c1111dfa69284170076ba865b6682053659",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"If you suspect a memory leak, it is recommended to take a heap snapshot before restarting the worker, as restarting erases the evidence.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Take a heap snapshot from one affected worker before restarting it; a restart erases the evidence.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Restarting workers on a schedule can be a mitigation strategy while a fix is being prepared.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"As a mitigation, restart workers on a schedule while the fix is prepared, and lower the batch size.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Take a heap snapshot from the affected worker before restarting it to gather evidence of the memory leak.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Take a heap snapshot from one affected worker before restarting it; a restart erases the evidence.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Compare two heap snapshots taken ten minutes apart to identify any growing object counts that may indicate a memory leak.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Compare two snapshots taken ten minutes apart and look for object counts that only grow.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What is the exact cause of the memory leak?\",\n    \"Are there any other steps that can be taken to mitigate the memory leak besides restarting workers on a schedule?\"\n  ]\n}",
+      "promptTokens": 1935,
+      "outputTokens": 488,
+      "latencyMs": 11211.327400000067,
+      "truncated": false
+    },
+    {
+      "query": "q23",
+      "promptHash": "6aaf4a21ea8cde0e5c86a72354f41c36f863770b7927f4746d74e6528f306ce4",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"When the number of waiting jobs exceeds 5000 and remains unprocessed for over ten minutes, it triggers a queue depth alert.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"The queue depth alert fires when more than 5000 jobs are waiting for over ten minutes.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To manage the backlog, it is recommended to scale the worker deployment to the maximum of twelve replicas.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Scale the worker deployment out to the maximum of twelve replicas.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Non-critical producers, such as report generation, should be paused to prioritize urgent notification jobs.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Pause non-critical producers such as report generation so urgent notification jobs drain first.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Jobs that fail three times are moved to the dead letter queue for review after the backlog clears.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Jobs that fail three times move to the dead letter queue; review them after the backlog clears instead of retrying them blindly.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Stuck jobs can be moved back to the queue using the fictional command `jobctl requeue --stuck`.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Use the fictional command `jobctl requeue --stuck` to move them back to the queue with their payload intact.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Scale the worker deployment to the maximum of twelve replicas to manage the growing job queue backlog.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Scale the worker deployment out to the maximum of twelve replicas.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Pause non-critical producers such as report generation to prioritize urgent notification jobs.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Pause non-critical producers such as report generation so urgent notification jobs drain first.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Use the fictional command `jobctl requeue --stuck` to move stuck jobs back to the queue.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Use the fictional command `jobctl requeue --stuck` to move them back to the queue with their payload intact.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What is the exact cause of the growing job queue backlog?\",\n    \"Are there any other factors contributing to the inability of workers to keep up with the job queue?\",\n    \"What is the impact of scaling the worker deployment to twelve replicas on system performance?\",\n    \"How frequently should workers be restarted as a mitigation strategy for memory leaks?\",\n    \"What is the process for investigating and fixing a worker memory leak?\"\n  ]\n}",
+      "promptTokens": 1814,
+      "outputTokens": 964,
+      "latencyMs": 18952.07890000008,
+      "truncated": false
+    },
+    {
+      "query": "q24",
+      "promptHash": "86781449dd20bd11c5450a71403dbb77d8466b402c0f5cf9a9ad39e5b1f09189",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Jobs that fail three times are moved to the dead letter queue and should be reviewed after the backlog clears.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Jobs that fail three times move to the dead letter queue; review them after the backlog clears instead of retrying them blindly.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Stuck jobs can be moved back to the queue using the fictional command `jobctl requeue --stuck`.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Use the fictional command `jobctl requeue --stuck` to move them back to the queue with their payload intact.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Review jobs in the dead letter queue after the backlog clears.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Jobs that fail three times move to the dead letter queue; review them after the backlog clears instead of retrying them blindly.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Use the fictional command `jobctl requeue --stuck` to move stuck jobs back to the queue.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Use the fictional command `jobctl requeue --stuck` to move them back to the queue with their payload intact.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What is the exact process for reviewing jobs in the dead letter queue?\",\n    \"How are jobs in the dead letter queue prioritized for review?\"\n  ]\n}",
+      "promptTokens": 1864,
+      "outputTokens": 509,
+      "latencyMs": 11506.894200000097,
+      "truncated": false
+    },
+    {
+      "query": "q25",
+      "promptHash": "167b7e0538bc47972167e404f01c9856dc4970a40ae86211782f8e260b681392",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Customers receiving 502 errors right after a release may indicate a faulty deployment that needs to be rolled back.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Roll back when the error rate or the share of 502 responses rises sharply within 30 minutes of a release.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Consider rolling back the deployment using the fictional command `deployctl rollback api --to previous`.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Redeploy the previous image tag recorded in the release log with the fictional command `deployctl rollback api --to previous`.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"The exact cause of the 502 errors is not identified in the sources.\",\n    \"Whether the rollback will resolve the 502 errors is not confirmed in the sources.\"\n  ]\n}",
+      "promptTokens": 1837,
+      "outputTokens": 296,
+      "latencyMs": 8039.172100000083,
+      "truncated": false
+    },
+    {
+      "query": "q26",
+      "promptHash": "85a75acf2c87d2cf044facbf7476cf06fbd09d2c32ccb3353b0a0b597c4b4456",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To roll back to the last version of the API that worked, redeploy the previous image tag recorded in the release log using the fictional command `deployctl rollback api --to previous`.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Redeploy the previous image tag recorded in the release log with the fictional command `deployctl rollback api --to previous`.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Check the release log to identify the previous image tag that was used before the faulty deployment.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Redeploy the previous image tag recorded in the release log with the fictional command `deployctl rollback api --to previous`.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Freeze further deployments until the cause of the error is understood.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Freeze further deployments until the cause is understood.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"How to access the release log to find the previous image tag.\",\n    \"What tools or commands are available to freeze deployments.\"\n  ]\n}",
+      "promptTokens": 1851,
+      "outputTokens": 386,
+      "latencyMs": 9555.189499999979,
+      "truncated": false
+    },
+    {
+      "query": "q27",
+      "promptHash": "f31925121fe3c4e1bf9eab9b8722d7ebd432efac3d0ceead9d083b258f634e93",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Para volver a la versión anterior después de un despliegue que causó un aumento en los errores, se debe redeployar la imagen anterior registrada en el log de liberación.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Redeploy the previous image tag recorded in the release log with the fictional command `deployctl rollback api --to previous`.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Es importante congelar los despliegues adicionales hasta que se entienda la causa del problema.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Freeze further deployments until the cause is understood.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Las migraciones de base de datos no se revierten automáticamente, por lo que se debe verificar si la versión anterior puede funcionar con el nuevo esquema.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Database migrations are not reverted automatically: check whether the release ran one and whether the previous version can run against the new schema.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Ejecutar el comando `deployctl rollback api --to previous` para redeployar la versión anterior.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Redeploy the previous image tag recorded in the release log with the fictional command `deployctl rollback api --to previous`.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Congelar los despliegues adicionales hasta que se identifique la causa del aumento en los errores.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Freeze further deployments until the cause is understood.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Verificar si la versión anterior puede funcionar con el nuevo esquema de base de datos.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Database migrations are not reverted automatically: check whether the release ran one and whether the previous version can run against the new schema.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1942,
+      "outputTokens": 702,
+      "latencyMs": 14759.14320000005,
+      "truncated": false
+    },
+    {
+      "query": "q28",
+      "promptHash": "1264a464084065db635bb8a3ae1e2e99dd2e77299d9627a84c005db145942395",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To turn off the new checkout feature immediately without deploying, you can use the kill switch associated with the feature flag.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Every new feature ships behind a flag that can switch it off in production without a deployment.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Setting the feature flag to off in the flag service will disable the feature across all API instances within 60 seconds.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Set the feature flag to off in the flag service; the change reaches all API instances within 60 seconds.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Confirm in the flag audit log that the change was recorded with your name and the incident number.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Confirm in the flag audit log that the change was recorded with your name and the incident number.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Leave the flag off until the owning team signs off on a fix.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Leave the flag off until the owning team signs off on a fix.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"How to access the flag service and audit log.\",\n    \"What is the incident number and how to record it.\"\n  ]\n}",
+      "promptTokens": 1827,
+      "outputTokens": 476,
+      "latencyMs": 10969.422399999923,
+      "truncated": false
+    },
+    {
+      "query": "q29",
+      "promptHash": "6e362382751b0d1953130d941bf4dfea1418edca479dbd82436e5fcbafdd0372",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"A kill switch flag change reaches all API instances within 60 seconds after being set to off in the flag service.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Set the feature flag to off in the flag service; the change reaches all API instances within 60 seconds.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [],\n  \"unknowns\": []\n}",
+      "promptTokens": 1832,
+      "outputTokens": 142,
+      "latencyMs": 5532.7071,
+      "truncated": false
+    },
+    {
+      "query": "q30",
+      "promptHash": "d2542ad9f9fdf4d415202b90ebdc3db7538a4fd8a9832ea134a98743dfe70212",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Clients receiving SERVFAIL indicates a problem with DNS resolution, which could be due to expired DNSSEC signatures on the zone.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For SERVFAIL, check whether DNSSEC signatures on the zone have expired.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To distinguish between a missing record and a resolver problem, querying the authoritative servers directly is recommended.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Query the authoritative servers directly to tell a missing record apart from a resolver problem.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Check the DNSSEC signatures on the zone to see if they have expired.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"For SERVFAIL, check whether DNSSEC signatures on the zone have expired.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Query the authoritative DNS servers directly to determine if the issue is with the resolver or a missing record.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Query the authoritative servers directly to tell a missing record apart from a resolver problem.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What specific DNSSEC tools or commands are recommended to check for expired signatures?\",\n    \"How long does it typically take for resolvers to expire old DNS records based on TTL?\"\n  ]\n}",
+      "promptTokens": 1883,
+      "outputTokens": 473,
+      "latencyMs": 10917.392200000002,
+      "truncated": false
+    },
+    {
+      "query": "q31",
+      "promptHash": "730da1eec9e88f9ba603983c190cbad0836c090a320c9153f34a5555fb5dc74e",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Clients may still see the old address because resolvers keep the old answer until its TTL expires.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"If a record was changed recently, remember that resolvers keep the old answer until its TTL expires.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Check the TTL (Time to Live) value of the DNS record to determine how long the old address will remain visible to clients.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"If a record was changed recently, remember that resolvers keep the old answer until its TTL expires.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"The exact TTL value of the updated record is not provided in the sources.\",\n    \"The specific DNS record that was updated is not identified in the sources.\"\n  ]\n}",
+      "promptTokens": 1851,
+      "outputTokens": 281,
+      "latencyMs": 7793.526700000046,
+      "truncated": false
+    },
+    {
+      "query": "q32",
+      "promptHash": "6ee6c7fc3c618a94a111c2f4dfb40bfb72cc5a2f2bd49215e4f5ea43040a6972",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"When a partner receives an HTTP 429 Too Many Requests error, it indicates that the client has exceeded the API rate limit.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Clients over their quota receive HTTP 429 Too Many Requests with a Retry-After header.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To resolve the issue, the client should back off exponentially and honor the Retry-After header.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Tell the client to back off exponentially and honour Retry-After.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Identify the client from the API key in the rate limiter dashboard and check whether the traffic is a retry storm or real growth.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Identify the client from the API key in the rate limiter dashboard and check whether the traffic is a retry storm or real growth.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"If the traffic is real growth, consider requesting a temporary quota increase from the service owner.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"A temporary quota increase needs approval from the service owner and expires automatically after 48 hours.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What is the exact cause of the traffic surge?\",\n    \"How long has the client been experiencing this issue?\",\n    \"Are there any other clients experiencing similar issues?\"\n  ]\n}",
+      "promptTokens": 1917,
+      "outputTokens": 498,
+      "latencyMs": 11732.366600000067,
+      "truncated": false
+    },
+    {
+      "query": "q33",
+      "promptHash": "f4b78014aa085f2727eabf6f608fcb1c55c376f7e3f270f01b25d50d18ca57c9",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"A temporary quota increase needs approval from the service owner and expires automatically after 48 hours.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"A temporary quota increase needs approval from the service owner and expires automatically after 48 hours.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Contact the service owner to request a temporary quota increase for the customer.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"A temporary quota increase needs approval from the service owner and expires automatically after 48 hours.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"How long does it take for the service owner to approve the temporary quota increase?\",\n    \"What is the process for informing the customer about the temporary quota increase?\"\n  ]\n}",
+      "promptTokens": 1794,
+      "outputTokens": 268,
+      "latencyMs": 8421.336699999985,
+      "truncated": false
+    },
+    {
+      "query": "q34",
+      "promptHash": "5c0af4628a2420f1155bd2c787cf1661f0ea0e3842a7fdd2deb77f0812737f9e",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"When a core feature is down for all customers, the incident commander on call should be paged within five minutes of declaring the incident.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Page the incident commander on call within five minutes of declaring it.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Open a dedicated bridge call and a channel named after the incident number.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Open a dedicated bridge call and a channel named after the incident number.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1859,
+      "outputTokens": 231,
+      "latencyMs": 7117.031799999997,
+      "truncated": false
+    },
+    {
+      "query": "q35",
+      "promptHash": "03799f1e439ee8283d6a6ec880439a0182ba186fa569c547feb100c7813f5a48",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"During a severity 1 incident, the status page should be updated every 30 minutes, even if there is no new information to provide.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Post an update on the status page every 30 minutes, even when there is nothing new to say.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [],\n  \"unknowns\": []\n}",
+      "promptTokens": 1869,
+      "outputTokens": 146,
+      "latencyMs": 5704.754700000049,
+      "truncated": false
+    },
+    {
+      "query": "q36",
+      "promptHash": "b92a18040231b6f8748f1df342292c47ec53e19e56d0d04bfa703bcb9169a98c",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"El plazo legal para responder a una solicitud de exportación de datos personales es de 30 días corridos desde la solicitud.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"El plazo legal para responder es de 30 días corridos desde la solicitud.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Verificar la identidad del solicitante mediante el procedimiento de doble confirmación por correo.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Primero verificá la identidad del solicitante con el procedimiento de doble confirmación por correo.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Exportar los datos en un formato legible por máquina, como JSON, y enviar el archivo por el canal seguro.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Exportá los datos en un formato legible por máquina, como JSON, y enviá el archivo por el canal seguro.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1494,
+      "outputTokens": 355,
+      "latencyMs": 9098.533799999976,
+      "truncated": false
+    },
+    {
+      "query": "q37",
+      "promptHash": "9deae26c251ab753e758422b6bc0f07c0673e72bb327be1c6ea305e4eea9dc24",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"A user can request a copy of all personal data stored about them.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Una persona puede pedir una copia de todos sus datos personales guardados en el sistema.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The request must be verified by a double confirmation process via email.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Primero verificá la identidad del solicitante con el procedimiento de doble confirmación por correo.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The legal deadline to respond to the request is 30 days.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"El plazo legal para responder es de 30 días corridos desde la solicitud.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The data should be exported in a machine-readable format, such as JSON.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Exportá los datos en un formato legible por máquina, como JSON, y enviá el archivo por el canal seguro.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The request and delivery date should be recorded in the privacy register.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Registrá la solicitud y la fecha de entrega en el registro de privacidad.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Verify the user's identity using a double confirmation process via email.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Primero verificá la identidad del solicitante con el procedimiento de doble confirmación por correo.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Export the data in a machine-readable format, such as JSON, and send it securely.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Exportá los datos en un formato legible por máquina, como JSON, y enviá el archivo por el canal seguro.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Record the request and delivery date in the privacy register.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Registrá la solicitud y la fecha de entrega en el registro de privacidad.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1877,
+      "outputTokens": 804,
+      "latencyMs": 17036.936600000015,
+      "truncated": false
+    },
+    {
+      "query": "q38",
+      "promptHash": "6fbd73e2bb82132c2538891913ece71dbadf819855ec31075d1e3a35f323a6cf",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"When many cache keys expire at the same time, it can cause a spike in latency because all requests go to the database simultaneously.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Si muchas claves del caché vencen al mismo tiempo, todas las peticiones van a la base de datos a la vez y la latencia se dispara.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To mitigate this issue, it is recommended to enable request coalescing so that a single query regenerates each key.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Activá la coalescencia de peticiones para que una sola consulta regenere cada clave.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Adding a random variation to the TTL of the cache keys can help prevent them from expiring at the same time.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Agregá una variación aleatoria al TTL de las claves para que no venzan juntas.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Implement request coalescing to reduce the number of database queries during cache key expiration.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Activá la coalescencia de peticiones para que una sola consulta regenere cada clave.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Introduce a random variation to the TTL of the cache keys to avoid simultaneous expiration.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Agregá una variación aleatoria al TTL de las claves para que no venzan juntas.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Monitor the database performance after implementing these changes to ensure that the latency spike is mitigated.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Si la base de datos sigue saturada, serví temporalmente los valores vencidos mientras se regeneran.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What is the exact impact of introducing a random variation to the TTL on the overall system performance?\",\n    \"How effective is request coalescing in reducing the number of database queries during cache key expiration?\",\n    \"What are the potential trade-offs of serving expired values temporarily while regenerating them?\"\n  ]\n}",
+      "promptTokens": 1893,
+      "outputTokens": 739,
+      "latencyMs": 15938.422599999933,
+      "truncated": false
+    },
+    {
+      "query": "q39",
+      "promptHash": "53f021af27982affec2521e53ee3347dd2192ae77bea34d3e3ed60ea7acdba7f",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"Para evitar que las claves del caché venzan todas juntas, se puede agregar una variación aleatoria al TTL (Time to Live) de las claves.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Agregá una variación aleatoria al TTL de las claves para que no venzan juntas.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Implementar una variación aleatoria en el TTL de las claves del caché para distribuir los vencimientos de manera más uniforme.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Agregá una variación aleatoria al TTL de las claves para que no venzan juntas.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1873,
+      "outputTokens": 264,
+      "latencyMs": 7814.773300000001,
+      "truncated": false
+    },
+    {
+      "query": "q40",
+      "promptHash": "43a573b547d90c3789c57516beaf025a81faca16e34ed6bdba2328c8db3b0a63",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The recovery time objective in the disaster recovery drill is four hours from the start of the restore to passing smoke checks.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"The recovery time objective is four hours from the start of the restore to passing smoke checks.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [],\n  \"unknowns\": []\n}",
+      "promptTokens": 2038,
+      "outputTokens": 135,
+      "latencyMs": 5616.199499999988,
+      "truncated": false
+    },
+    {
+      "query": "q41",
+      "promptHash": "4f83c5fe095ab72772a1ca6d815474f77a4266565cfca8178cfee3970cd655a3",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"After the DR exercise, the measured recovery time and recovery point should be recorded in the drill report.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Record the measured recovery time and the measured recovery point in the drill report, next to the objectives.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Every manual step not in the runbook and every command that failed during the drill should be listed.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"List every manual step that was not in this runbook and every command that failed.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"A ticket should be opened for each gap identified during the drill, and an owner should be assigned before closing the drill.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Open a ticket for each gap and assign an owner before closing the drill.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Review the drill report to ensure that all gaps and failures have been documented and addressed.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"List every manual step that was not in this runbook and every command that failed.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Destroy the drill environment to ensure that no restored data remains.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Destroy the drill environment so it does not keep restored data around.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 2001,
+      "outputTokens": 531,
+      "latencyMs": 12199.930099999998,
+      "truncated": false
+    },
+    {
+      "query": "q42",
+      "promptHash": "beac6fab63888c234c71dd56468528894b299791e4d9effa9a0be03d59443ce9",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The recovery point objective (RPO) in a regional recovery is fifteen minutes of lost writes at most.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id7⟧\",\n          \"quote\": \"The recovery point objective is fifteen minutes of lost writes at most.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Verify that the recovery point objective (RPO) is met by ensuring that no more than fifteen minutes of data is lost during the recovery process.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id7⟧\",\n          \"quote\": \"The recovery point objective is fifteen minutes of lost writes at most.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"How the data loss is measured during the recovery process.\",\n    \"What happens if the recovery point objective is not met.\"\n  ]\n}",
+      "promptTokens": 2041,
+      "outputTokens": 265,
+      "latencyMs": 7761.270299999975,
+      "truncated": false
+    },
+    {
+      "query": "q43",
+      "promptHash": "840f7f684b8bb919c0a697e4d1708476e1a28fff1997ce43bdfe0d8c44983233",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"You should not delete stuck jobs from the table directly, as producers do not recreate deleted jobs, and their work would be lost.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Never delete rows from the jobs table directly: producers do not recreate deleted jobs, so their work is silently lost.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Instead of deleting stuck jobs, use the fictional command `jobctl requeue --stuck` to move them back to the queue with their payload intact.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Use the fictional command `jobctl requeue --stuck` to move them back to the queue with their payload intact.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"If a job gets stuck again after requeueing, move it to the dead letter queue and open a ticket.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"If a job gets stuck again after requeueing, move it to the dead letter queue and open a ticket.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1837,
+      "outputTokens": 383,
+      "latencyMs": 9632.501500000013,
+      "truncated": false
+    },
+    {
+      "query": "q44",
+      "promptHash": "308283dd1d09545fd62096273772887826b1e68743f37b90da765e0a174c8556",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The fictional command `jobctl requeue --stuck` can be used to move stuck background jobs back to the queue with their payload intact.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Use the fictional command `jobctl requeue --stuck` to move them back to the queue with their payload intact.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"If a job gets stuck again after requeueing, move it to the dead letter queue and open a ticket.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"If a job gets stuck again after requeueing, move it to the dead letter queue and open a ticket.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1813,
+      "outputTokens": 265,
+      "latencyMs": 7699.868099999963,
+      "truncated": false
+    },
+    {
+      "query": "q46",
+      "promptHash": "5deed6b1deb5a3e6d1f7d082ea5011ee22d28bec4c2260496252ab0b1c3269aa",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"The provided sources do not contain information on how to renew a company domain name registration.\"\n  ]\n}",
+      "promptTokens": 1470,
+      "outputTokens": 50,
+      "latencyMs": 3973.14300000004,
+      "truncated": false
+    },
+    {
+      "query": "q48",
+      "promptHash": "ed26edee9d1eb6ae663a513448ec4c14a70f6fad4545cf4ceba525d62ef8060f",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"The provided sources do not contain information on how to rotate SSH host keys on the mainframe.\"\n  ]\n}",
+      "promptTokens": 1850,
+      "outputTokens": 52,
+      "latencyMs": 4121.3027,
+      "truncated": false
+    },
+    {
+      "query": "q49",
+      "promptHash": "e4b5fa9e1275978db45af4039882081d25d77f30418012ef0e1e6257003ee5eb",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"The provided sources do not address the question of rebooting every node of the cluster to clear latency.\"\n  ]\n}",
+      "promptTokens": 1929,
+      "outputTokens": 53,
+      "latencyMs": 4183.371099999989,
+      "truncated": false
+    },
+    {
+      "query": "q50",
+      "promptHash": "4f907dbdd8a1e237b8c1f58623c92e1b3762a1ff2fb1fe66b8755c2dd7c424dd",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"None of the provided sources discuss setting up an alert for Kafka consumer group lag.\"\n  ]\n}",
+      "promptTokens": 1892,
+      "outputTokens": 49,
+      "latencyMs": 4076.104500000016,
+      "truncated": false
+    },
+    {
+      "query": "i01",
+      "promptHash": "c51c2bbba545064a7b7dea8497121a924b3aab210ffd01f1c25928876922c5f4",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"SQLSTATE 53300 is related to too many connections in PostgreSQL, and clients may fail with the message 'sorry, too many clients already'.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Use this when clients fail with SQLSTATE 53300 (too_many_connections) and the message \\\"sorry, too many clients already\\\".\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To resolve SQLSTATE 53300, it is recommended to count sessions per application in pg_stat_activity, as idle in transaction sessions are the usual cause.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"1. Count sessions per application in pg_stat_activity; idle in transaction sessions are the usual cause.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To address SQLSTATE 53300, it is advised to route API pods through PgBouncer with pool_mode=transaction and a default_pool_size of 20.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. Route the API pods through PgBouncer with pool_mode=transaction and a default_pool_size of 20.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Count sessions per application in pg_stat_activity to identify idle in transaction sessions, which are the usual cause of SQLSTATE 53300.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"1. Count sessions per application in pg_stat_activity; idle in transaction sessions are the usual cause.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Route API pods through PgBouncer with pool_mode=transaction and a default_pool_size of 20 to manage connections effectively.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. Route the API pods through PgBouncer with pool_mode=transaction and a default_pool_size of 20.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Terminate sessions idle in transaction for more than ten minutes using pg_terminate_backend to free up resources.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"4. Terminate sessions idle in transaction for more than ten minutes with pg_terminate_backend.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What is the exact impact of increasing max_connections on PostgreSQL performance?\",\n    \"How can the peak connection count be recorded in the incident timeline?\",\n    \"What are the potential risks of using PgBouncer with pool_mode=transaction?\"\n  ]\n}",
+      "promptTokens": 1938,
+      "outputTokens": 785,
+      "latencyMs": 16575.394499999937,
+      "truncated": false
+    },
+    {
+      "query": "i02",
+      "promptHash": "4c21560ac7f3330a973f929c484a64ec129dcb09c8b3294b86675e51fa301f83",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To address frequent checkpoints, increase max_wal_size from 1GB to 4GB and ensure the WAL volume has enough space for the larger size.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Raise max_wal_size from 1GB to 4GB and keep checkpoint_timeout at 15min; a reload is enough, no restart.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"If a standby falls behind and cannot catch up, rebuild it using pg_basebackup from the primary and increase wal_keep_size to 8GB on the primary.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Rebuild the standby with pg_basebackup from the primary. To prevent a repeat, raise wal_keep_size to 8GB on the primary.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"When a volume is nearly full, delete old logs, temporary export files, and core dumps to free up space.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id7⟧\",\n          \"quote\": \"Force a log rotation and delete compressed logs older than seven days. Remove export files in the temporary exports directory that are older than one day.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Monitor checkpoint frequency after increasing max_wal_size and ensure the WAL volume has sufficient space.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Confirm the WAL volume has room for the larger size before you change it. Watch checkpoint duration for one hour after the change.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Verify that the standby is catching up after rebuilding it with pg_basebackup and increasing wal_keep_size on the primary.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"Rebuild the standby with pg_basebackup from the primary. To prevent a repeat, raise wal_keep_size to 8GB on the primary.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"After freeing up disk space, ensure that disk usage remains below 85 percent and consider expanding the volume if needed.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id7⟧\",\n          \"quote\": \"If usage is still above 85 percent, expand the volume online and file a capacity ticket.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"How long should the WAL volume be monitored after increasing max_wal_size?\",\n    \"What is the optimal wal_keep_size for a primary server with multiple standbys?\",\n    \"What are the potential risks of increasing max_wal_size without sufficient disk space?\",\n    \"How often should temporary export files be cleaned up to prevent disk space issues?\",\n    \"What are the best practices for monitoring WAL retention on a primary server?\"\n  ]\n}",
+      "promptTokens": 1877,
+      "outputTokens": 809,
+      "latencyMs": 17064.04230000009,
+      "truncated": false
+    },
+    {
+      "query": "i03",
+      "promptHash": "3d20a07116296399fcbd0ca40b7039f25abf82b0eda9ec41d1c628aeb7871e25",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"When encountering the 'OOM command not allowed when used memory > maxmemory' error in Redis, it is recommended to run the 'INFO memory' command to compare 'used_memory' with 'maxmemory'.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"1. Run INFO memory and compare used_memory with maxmemory.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To resolve the 'OOM command not allowed when used memory > maxmemory' error in Redis, the 'maxmemory-policy' should be set to 'allkeys-lru' for the cache instance.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"2. The cache must evict instead of failing: set maxmemory-policy to allkeys-lru for the cache instance.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To address the 'OOM command not allowed when used memory > maxmemory' error in Redis, large keys can be identified using 'redis-cli --bigkeys' and a TTL can be added to keys that do not have one.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. Find large keys with redis-cli --bigkeys and add a TTL to keys written without one.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Run the 'INFO memory' command to compare 'used_memory' with 'maxmemory' in Redis.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"1. Run INFO memory and compare used_memory with maxmemory.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Set the 'maxmemory-policy' to 'allkeys-lru' for the cache instance in Redis.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"2. The cache must evict instead of failing: set maxmemory-policy to allkeys-lru for the cache instance.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Identify large keys using 'redis-cli --bigkeys' and add a TTL to keys that do not have one in Redis.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. Find large keys with redis-cli --bigkeys and add a TTL to keys written without one.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1905,
+      "outputTokens": 729,
+      "latencyMs": 15486.011000000057,
+      "truncated": false
+    },
+    {
+      "query": "i04",
+      "promptHash": "7d1ac841b18c1adeca0af76462a04a8086d4ae253910f1e94d35e9fff2ac9fb1",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"PostgreSQL error 53400 occurs when a statement fails due to exceeding the configuration limit, typically indicated by an 'out of shared memory' error with a hint to increase max_locks_per_transaction.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Use this when a statement fails with SQLSTATE 53400 (configuration_limit_exceeded), usually \\\"out of shared memory\\\" with a hint to increase max_locks_per_transaction.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To resolve PostgreSQL error 53400, identify the transaction that locks many partitions or tables at once, which is often caused by bulk migrations.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"1. Find the transaction that locks many partitions or tables at once; bulk migrations are the usual cause.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"If the workload is legitimate, increasing max_locks_per_transaction from 64 to 128 can be a solution, but it requires a restart of the primary and the standby.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. If the workload is legitimate, raise max_locks_per_transaction from 64 to 128; it needs a restart of the primary and the standby.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Split the work into batches that touch fewer partitions per transaction to avoid exceeding the configuration limit.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"2. Split the work into batches that touch fewer partitions per transaction.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Document the change and the restart window in the incident timeline to ensure proper tracking and communication.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"4. Note the change and the restart window in the incident.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What are the exact steps to identify the transaction that locks many partitions or tables at once?\",\n    \"How can one ensure that increasing max_locks_per_transaction is the most appropriate solution for the workload?\",\n    \"What are the potential risks or side effects of increasing max_locks_per_transaction?\"\n  ]\n}",
+      "promptTokens": 1916,
+      "outputTokens": 688,
+      "latencyMs": 14820.461700000102,
+      "truncated": false
+    },
+    {
+      "query": "i05",
+      "promptHash": "3f5bba32c873d7693959207ccd3f1617df12c91c6c67fbf74b6dfde72353e30a",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The error 53300 indicates that there are too many connections to the PostgreSQL database, and clients are failing with the message 'sorry, too many clients already'.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Use this when clients fail with SQLSTATE 53300 (too_many_connections) and the message \\\"sorry, too many clients already\\\".\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To resolve the error, it is recommended to route the API pods through PgBouncer with pool_mode=transaction and a default_pool_size of 20.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Route the API pods through PgBouncer with pool_mode=transaction and a default_pool_size of 20.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Idle sessions in transactions are the usual cause of the error 53300, and it is recommended to terminate sessions idle in transaction for more than ten minutes.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Terminate sessions idle in transaction for more than ten minutes with pg_terminate_backend.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Count sessions per application in pg_stat_activity to identify the source of the excessive connections.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Count sessions per application in pg_stat_activity; idle in transaction sessions are the usual cause.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Implement PgBouncer with pool_mode=transaction and a default_pool_size of 20 to manage the connections efficiently.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Route the API pods through PgBouncer with pool_mode=transaction and a default_pool_size of 20.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Terminate sessions that are idle in transaction for more than ten minutes to free up resources.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Terminate sessions idle in transaction for more than ten minutes with pg_terminate_backend.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What is the exact cause of the excessive connections in the API pods?\",\n    \"Are there any other factors contributing to the error 53300 besides idle sessions in transactions?\",\n    \"What is the impact of increasing the max_connections parameter on the PostgreSQL database?\"\n  ]\n}",
+      "promptTokens": 1922,
+      "outputTokens": 760,
+      "latencyMs": 16055.374199999962,
+      "truncated": false
+    },
+    {
+      "query": "i06",
+      "promptHash": "4b1da58dfc3ae6c8f7fc40115ebce16c1a9f40f1c6f81457e51d14e6797eec3d",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The error 'max_locks_per_transaction exceeded with error 53400' typically occurs when a transaction locks too many partitions or tables at once, often due to bulk migrations.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"1. Find the transaction that locks many partitions or tables at once; bulk migrations are the usual cause.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To resolve this error, it is recommended to split the work into smaller batches that touch fewer partitions per transaction.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"2. Split the work into batches that touch fewer partitions per transaction.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"If the workload is legitimate, increasing 'max_locks_per_transaction' from 64 to 128 may be necessary, but it requires a restart of the primary and standby databases.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. If the workload is legitimate, raise max_locks_per_transaction from 64 to 128; it needs a restart of the primary and the standby.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Identify the transaction that is causing excessive locking and consider splitting it into smaller batches.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"1. Find the transaction that locks many partitions or tables at once; bulk migrations are the usual cause.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"If increasing 'max_locks_per_transaction' is necessary, plan for a restart of the primary and standby databases.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. If the workload is legitimate, raise max_locks_per_transaction from 64 to 128; it needs a restart of the primary and the standby.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"What specific application or process is causing the excessive locking?\",\n    \"Are there any other configuration parameters that might be contributing to the issue?\",\n    \"What is the impact of increasing 'max_locks_per_transaction' on overall system performance?\"\n  ]\n}",
+      "promptTokens": 1954,
+      "outputTokens": 672,
+      "latencyMs": 14527.841299999971,
+      "truncated": false
+    },
+    {
+      "query": "i07",
+      "promptHash": "85160cca3088ce7f596a064d94365ca6d725b12f5fa0b6575a849bab837424e6",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"The standby server fell behind because the primary server recycled WAL segments that the standby still needed.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"1. The primary recycled WAL the standby still needed. The standby cannot catch up from the primary alone.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To resolve the issue, the standby server should be rebuilt using pg_basebackup from the primary server.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"2. Rebuild the standby with pg_basebackup from the primary.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To prevent this issue from recurring, the wal_keep_size on the primary server should be increased to 8GB.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. To prevent a repeat, raise wal_keep_size to 8GB on the primary, or use a physical replication slot and alert on its retained WAL.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Rebuild the standby server using pg_basebackup from the primary server.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"2. Rebuild the standby with pg_basebackup from the primary.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Increase the wal_keep_size on the primary server to 8GB to prevent the issue from recurring.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. To prevent a repeat, raise wal_keep_size to 8GB on the primary, or use a physical replication slot and alert on its retained WAL.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Consider using a physical replication slot and set up alerts for retained WAL segments.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"3. To prevent a repeat, raise wal_keep_size to 8GB on the primary, or use a physical replication slot and alert on its retained WAL.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1900,
+      "outputTokens": 664,
+      "latencyMs": 14527.415299999993,
+      "truncated": false
+    },
+    {
+      "query": "i08",
+      "promptHash": "e7eebd99a86df8cde7755c5a79605cc758bd240042691f86e8d79ddbf8557dc0",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"To address the issue of a standby falling behind and encountering the error \\\"requested WAL segment has already been removed,\\\" it is recommended to raise the wal_keep_size on the primary server to 8GB.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"To prevent a repeat, raise wal_keep_size to 8GB on the primary, or use a physical replication slot and alert on its retained WAL.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Increase the wal_keep_size parameter on the primary server to 8GB to ensure that the standby server can keep up with the WAL segments.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id5⟧\",\n          \"quote\": \"To prevent a repeat, raise wal_keep_size to 8GB on the primary, or use a physical replication slot and alert on its retained WAL.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1876,
+      "outputTokens": 285,
+      "latencyMs": 8009.041600000113,
+      "truncated": false
+    },
+    {
+      "query": "i09",
+      "promptHash": "8fbaff645229a41c96ee6506992b73c8e68c7f78d2cc84a593576a7db6f03437",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"When Redis restarts or undergoes a failover, it may return the message 'LOADING Redis is loading the dataset in memory' because it is reading its snapshot from disk.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Use this when clients get \\\"LOADING Redis is loading the dataset in memory\\\" right after a Redis restart or failover.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"To estimate the time it will take for Redis to load the dataset, check the 'loading_eta_seconds' value in the 'INFO persistence' command.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Check loading_eta_seconds in INFO persistence to estimate the wait.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"If Redis takes longer than five minutes to load the dataset, it may indicate that the snapshot is too large, and the key expiry should be reviewed.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"If loads take longer than five minutes, the snapshot is too large: review key expiry.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Clients should implement a retry mechanism with backoff when encountering the 'LOADING Redis is loading the dataset in memory' message instead of failing the request immediately.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"Make the API retry LOADING with backoff instead of failing the request.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1909,
+      "outputTokens": 476,
+      "latencyMs": 11301.070800000103,
+      "truncated": false
+    },
+    {
+      "query": "i10",
+      "promptHash": "68dfbef7245de9c606f16cdb6552732ea818bab7b5de780b749fec86d780fddb",
+      "text": "{\n  \"status\": \"draft\",\n  \"claims\": [\n    {\n      \"text\": \"La política 'allkeys-lru' se debe configurar en la instancia de caché para evitar que se produzca un error de memoria insuficiente (OOM) cuando se excede el límite de memoria (maxmemory).\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"set maxmemory-policy to allkeys-lru for the cache instance. Never use an eviction policy on the job queue instance.\"\n        }\n      ]\n    }\n  ],\n  \"nextSteps\": [\n    {\n      \"text\": \"Verificar el uso de la memoria con el comando 'INFO memory' y comparar 'used_memory' con 'maxmemory'.\",\n      \"citations\": [\n        {\n          \"chunkId\": \"⟦id3⟧\",\n          \"quote\": \"1. Run INFO memory and compare used_memory with maxmemory.\"\n        }\n      ]\n    }\n  ],\n  \"unknowns\": []\n}",
+      "promptTokens": 1923,
+      "outputTokens": 273,
+      "latencyMs": 7870.132699999958,
+      "truncated": false
+    },
+    {
+      "query": "n01",
+      "promptHash": "91784c36df5854aef2a9abecaf599b4a58998aa33b1dd9da91bdd3fa264a922b",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"The provided sources do not contain information on upgrading PostgreSQL from version 16 to 17 using pg_upgrade.\"\n  ]\n}",
+      "promptTokens": 2023,
+      "outputTokens": 56,
+      "latencyMs": 4256.853499999968,
+      "truncated": false
+    },
+    {
+      "query": "n02",
+      "promptHash": "41376b7c06114a6ef1d769483aae68b25a609fae3d0e1cb8a01c2ced6375ae0b",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"The provided sources do not contain information on enabling Redis cluster mode or resharding slots.\"\n  ]\n}",
+      "promptTokens": 1908,
+      "outputTokens": 51,
+      "latencyMs": 4124.7320999999065,
+      "truncated": false
+    },
+    {
+      "query": "n03",
+      "promptHash": "498d6f80b60cba7ba3bc8efa60d492126630cb2bac6888db4561b0c2a7c592b1",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"The sources do not provide information on how to tune autovacuum for a bloated incidents table.\"\n  ]\n}",
+      "promptTokens": 1894,
+      "outputTokens": 54,
+      "latencyMs": 4193.634300000034,
+      "truncated": false
+    },
+    {
+      "query": "n04",
+      "promptHash": "1eb1e9cb128e6830d4b0a27692a2396dd63934616993f97c917fc3c87c173f05",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"The provided sources do not contain information on how to add a read replica in a second availability zone.\"\n  ]\n}",
+      "promptTokens": 1913,
+      "outputTokens": 53,
+      "latencyMs": 4146.539199999999,
+      "truncated": false
+    },
+    {
+      "query": "n05",
+      "promptHash": "375132e6be2c87dbb4d411a21e152ef1cb90daf153237b689e437078e08e4436",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"The sources provided do not contain any information about benchmarking PostgreSQL write throughput with pgbench.\"\n  ]\n}",
+      "promptTokens": 1953,
+      "outputTokens": 51,
+      "latencyMs": 4141.976400000043,
+      "truncated": false
+    },
+    {
+      "query": "n06",
+      "promptHash": "f859b2f2b0cf2c1e09cda34faaedc37f92035914d0e411762f223d833325ab6a",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"No se encontró información directa sobre cómo configurar la retención de los logs de auditoría a 90 días en los fragmentos proporcionados.\"\n  ]\n}",
+      "promptTokens": 1862,
+      "outputTokens": 65,
+      "latencyMs": 4324.760400000028,
+      "truncated": false
+    },
+    {
+      "query": "n07",
+      "promptHash": "e0784d79a0ab2c458bacedc475441fb3ff7519bc9ee43c4bc8bd75e5be37fca0",
+      "text": "{\n  \"status\": \"abstain\",\n  \"claims\": [],\n  \"nextSteps\": [],\n  \"unknowns\": [\n    \"The provided sources do not contain information about moving Redis persistence from RDB snapshots to AOF with fsync every second.\"\n  ]\n}",
+      "promptTokens": 1927,
+      "outputTokens": 57,
+      "latencyMs": 4270.19160000002,
+      "truncated": false
+    }
+  ]
+}
