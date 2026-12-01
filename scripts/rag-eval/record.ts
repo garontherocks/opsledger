@@ -77,9 +77,11 @@ const scoreAll = (run: Awaited<ReturnType<typeof runRagEval>>) =>
       run.queries.find(q => q.id === r.id)!,
     ),
   );
-const baseline = scoreAll(await runRagEval(() => topSourceBaseline, 55491));
+// The eval egress guard (scripts/eval-egress.mjs) allows only Ollama and the lab's disposable database port, 55446.
+// Each run starts and closes its own PGlite database on that port, one after another.
+const DB_PORT = 55446;
+const baseline = scoreAll(await runRagEval(() => topSourceBaseline, DB_PORT));
 mkdirSync(RAG_EVAL_DIR, { recursive: true });
-let port = 55492;
 for (const model of models) {
   const ollama = new OllamaProvider({
     ...settings,
@@ -102,11 +104,11 @@ for (const model of models) {
     return {
       async generate(text, format) {
         const result = await recorder.generate(text, format);
-        console.log(`${model.name}  ${current()}  ${result.latencyMs} ms`);
+        console.log(`${model.name}  ${current()}  ${Math.round(result.latencyMs)} ms`);
         return result;
       },
     };
-  }, port++);
+  }, DB_PORT);
   const manifest: RagRecording['manifest'] = {
     version: 'rag-eval-v1',
     golden: RAG_EVAL_SET,
