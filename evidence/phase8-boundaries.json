@@ -1,8 +1,8 @@
 {
-  "at": "2026-10-08T17:43:49.044Z",
+  "at": "2026-12-01T16:20:01.613Z",
   "backend": "pglite-socket",
   "extension": {
-    "extversion": "0.8.1"
+    "extversion": "0.8.7"
   },
   "provider": "synthetic fixed embeddings; not live model proof",
   "records": [

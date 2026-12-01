@@ -50,9 +50,11 @@ export async function testDatabase(port = 55432, options: { engine?: 'pglite' } 
   const db = await PGlite.create({ extensions: { vector } });
   const socket = new PGLiteSocketServer({ db, host: '127.0.0.1', port });
   await socket.start();
+  // Port 0 lets the OS pick a free port, so a fixed one can never collide with another process's ephemeral port.
+  const listening = port === 0 ? Number(socket.getServerConn().split(':').pop()) : port;
   const pool = new Pool({
     host: '127.0.0.1',
-    port,
+    port: listening,
     database: 'postgres',
     user: 'postgres',
     max: 1,

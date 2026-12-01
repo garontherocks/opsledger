@@ -29,8 +29,12 @@ export const RAG_EVAL_SET = 'v2' as const;
 export const SECRET = 'rag-eval-synthetic-secret-'.padEnd(40, 'x');
 
 export const slug = (model: string) => model.replace(/[^a-z0-9.]+/gi, '-').replace(/-+$/, '');
-export const recordingFile = (model: string) => `${RAG_EVAL_DIR}/recording-${slug(model)}.json`;
-export const reportFile = (model: string) => `evidence/rag-eval-${slug(model)}.json`;
+/** A lab variant of the answer path, e.g. `out1536` for a raised structured output budget; none for the product. */
+const suffix = (variant?: string) => (variant ? `-${variant}` : '');
+export const recordingFile = (model: string, variant?: string) =>
+  `${RAG_EVAL_DIR}/recording-${slug(model)}${suffix(variant)}.json`;
+export const reportFile = (model: string, variant?: string) =>
+  `evidence/rag-eval-${slug(model)}${suffix(variant)}.json`;
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
 // --- Stable identities -------------------------------------------------------------------------------------------
@@ -77,6 +81,9 @@ export type RagRecording = {
     digest: string;
     runtime: string;
     options: string;
+    /** Set for lab variants; absent for the product configuration. */
+    variant?: string;
+    structuredOutputTokens?: number;
     recordedAt: string;
     hardware: string;
     synthetic?: boolean;
@@ -181,7 +188,8 @@ export type AnswerResult = {
  * Indexes the golden corpus, then asks every golden question through Rag.answer as the North reporter.
  * `provider` is called with `current()` set to the question being answered.
  */
-export async function runRagEval(makeProvider: (current: () => string) => TextProvider, port = 55481) {
+/** `port` 0 (the default) picks a free port; the desktop recording passes 55446, the one its network guard allows. */
+export async function runRagEval(makeProvider: (current: () => string) => TextProvider, port = 0) {
   const golden = loadGolden(goldenDir(RAG_EVAL_SET));
   const embeddings = golden.recording;
   if (!embeddings) throw new Error(`golden ${RAG_EVAL_SET} embeddings are not recorded`);

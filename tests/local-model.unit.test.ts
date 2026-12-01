@@ -168,6 +168,13 @@ test('structured generation sends provider JSON schema with a bounded larger out
     await new OllamaProvider(runtime.settings).generate('Structured prompt', format);
     assert.deepEqual(body?.format, format);
     assert.deepEqual(body?.options, { temperature: 0, seed: 42, num_ctx: 4096, num_predict: 768 });
+    // Lab experiments may raise the structured budget within a hard maximum; the product default is unchanged.
+    await new OllamaProvider(runtime.settings, { structuredOutputTokens: 1536 }).generate('Structured prompt', format);
+    assert.equal((body?.options as { num_predict: number }).num_predict, 1536);
+    await new OllamaProvider(runtime.settings, { structuredOutputTokens: 1536 }).generate('Plain prompt');
+    assert.equal((body?.options as { num_predict: number }).num_predict, 256);
+    for (const bad of [512, 4097, 1000.5])
+      assert.throws(() => new OllamaProvider(runtime.settings, { structuredOutputTokens: bad }));
   } finally {
     await runtime.close();
   }

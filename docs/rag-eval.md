@@ -101,7 +101,17 @@ and they quote the evidence the golden set expects (36 and 42 times against 6).
 parser refused the partial answer. The 8B is also weak on cross-lingual questions (2 of 8, against 5 of 8 for the 14B).
 
 **Next experiment:** raise the output budget and measure whether the truncated answers come back without new
-unsupported citations, the same one-variable ablation as the agent prompts.
+unsupported citations, the same one-variable ablation as the agent prompts. The product keeps 768 tokens; the lab
+records the variant on the desktop:
+
+```powershell
+git pull
+npm run rag:eval:record -- --output-tokens 1536
+npm run rag:eval
+```
+
+It writes `recording-<model>-out1536.json` and `evidence/rag-eval-<model>-out1536.json` next to the product run, and CI
+replays both.
 
 ## Tests (`tests/rag-eval.integration.test.ts`)
 
