@@ -1,0 +1,522 @@
+{
+  "prompt": "claim-judge-v1",
+  "items": {
+    "total": 120,
+    "real": 100,
+    "controls": 20
+  },
+  "method": "Blind human labels on accepted RAG claims (support: supported/partial/unsupported; answers the question: yes/no), compared with each judge on the same items. Binary support: only \"supported\" passes. Unsure human labels are left out. Controls cite an unrelated runbook, so anything but \"supported\" is right.",
+  "human": {
+    "labelled": 40,
+    "unsure": 0,
+    "byModel": {
+      "qwen3:14b-q4_K_M": {
+        "labelled": 16,
+        "supported": 10,
+        "partial": 6,
+        "unsupported": 0,
+        "supportedRate": 0.625,
+        "supportedInterval": [
+          0.386,
+          0.815
+        ],
+        "answersQuestion": 0.75
+      },
+      "qwen3:8b-q4_K_M": {
+        "labelled": 16,
+        "supported": 5,
+        "partial": 8,
+        "unsupported": 3,
+        "supportedRate": 0.313,
+        "supportedInterval": [
+          0.142,
+          0.556
+        ],
+        "answersQuestion": 0.438
+      }
+    },
+    "controls": {
+      "n": 8,
+      "caught": 8
+    }
+  },
+  "baseline": {
+    "judge": "always supported",
+    "labelled": 40,
+    "judged": 40,
+    "support": {
+      "n": 40,
+      "agreement": 15,
+      "agreementRate": 0.375,
+      "agreementInterval": [
+        0.242,
+        0.53
+      ],
+      "kappa": 0,
+      "threeWayKappa": 0,
+      "falsePass": 25,
+      "falseFail": 0,
+      "confusion": {
+        "supported": {
+          "supported": 15,
+          "partial": 0,
+          "unsupported": 0
+        },
+        "partial": {
+          "supported": 14,
+          "partial": 0,
+          "unsupported": 0
+        },
+        "unsupported": {
+          "supported": 11,
+          "partial": 0,
+          "unsupported": 0
+        }
+      }
+    },
+    "answers": {
+      "n": 40,
+      "agreement": 26,
+      "kappa": 0
+    },
+    "controls": {
+      "n": 8,
+      "caught": 0
+    },
+    "disagreements": [
+      {
+        "id": "08eac7da9fb9",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "672a652c5bbb",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "3f730e4358a5",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "22b89953b7b5",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "8018ed1cc354",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "2a4c208f8f23",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "1613759dd90c",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "3fd93c5fa915",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "09d61cb6aa24",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "9b94fb92747b",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "66476fd48a87",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "735f0a8ad271",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "94cfad3880b4",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "af4c302c2b41",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "35c232fae8f1",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "683fa71a389e",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "af2175683b79",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "0656b003c52b",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "99050472645a",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "5351ee784da2",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "c3183f52b0d4",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "b6f24d966ac7",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "391f1c70416a",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "f2b164a821a2",
+        "human": "unsupported",
+        "judge": "supported",
+        "reason": ""
+      },
+      {
+        "id": "7d1400d45cb2",
+        "human": "partial",
+        "judge": "supported",
+        "reason": ""
+      }
+    ]
+  },
+  "judges": [
+    {
+      "judge": "gemini:gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "modelVersion": "gemini-3.1-flash-lite",
+      "batch": 10,
+      "recordedAt": "2026-12-01T19:01:23.467Z",
+      "issues": [],
+      "noVerdict": {
+        "judge_contract": 10
+      },
+      "tokens": {
+        "input": 14099,
+        "output": 7554
+      },
+      "labelled": 40,
+      "judged": 31,
+      "support": {
+        "n": 31,
+        "agreement": 19,
+        "agreementRate": 0.613,
+        "agreementInterval": [
+          0.438,
+          0.763
+        ],
+        "kappa": 0.321,
+        "threeWayKappa": 0.415,
+        "falsePass": 12,
+        "falseFail": 0,
+        "confusion": {
+          "supported": {
+            "supported": 11,
+            "partial": 0,
+            "unsupported": 0
+          },
+          "partial": {
+            "supported": 11,
+            "partial": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "supported": 1,
+            "partial": 0,
+            "unsupported": 8
+          }
+        }
+      },
+      "answers": {
+        "n": 31,
+        "agreement": 18,
+        "kappa": -0.052
+      },
+      "controls": {
+        "n": 7,
+        "caught": 7
+      },
+      "disagreements": [
+        {
+          "id": "08eac7da9fb9",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The claim correctly suggests raising wal_keep_size as mentioned in the runbook."
+        },
+        {
+          "id": "22b89953b7b5",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote confirms that steady growth in resident memory combined with OOMKills indicates a memory leak."
+        },
+        {
+          "id": "1613759dd90c",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The claim accurately reflects the instruction provided in the quote."
+        },
+        {
+          "id": "3fd93c5fa915",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The claim accurately reflects the cause of the error mentioned in the runbook."
+        },
+        {
+          "id": "09d61cb6aa24",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The claim provides the exact command mentioned in the runbook for verification."
+        },
+        {
+          "id": "9b94fb92747b",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The claim correctly identifies the tool to check for frequent checkpoints as stated in the quote."
+        },
+        {
+          "id": "66476fd48a87",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The claim provides the specific configuration change recommended in the runbook."
+        },
+        {
+          "id": "af4c302c2b41",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The claim directly reflects the diagnostic step provided in the quote."
+        },
+        {
+          "id": "35c232fae8f1",
+          "human": "unsupported",
+          "judge": "supported",
+          "reason": "The claim accurately translates the instruction from the quote regarding the connection pooler."
+        },
+        {
+          "id": "b6f24d966ac7",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The claim matches the instructions provided in the quote for handling rate limit issues."
+        },
+        {
+          "id": "391f1c70416a",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The claim accurately reflects the cause of the standby falling behind as stated in the quote."
+        },
+        {
+          "id": "7d1400d45cb2",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote confirms that the flag change reaches all API instances within 60 seconds."
+        }
+      ]
+    },
+    {
+      "judge": "qwen3:14b-q4_K_M",
+      "provider": "ollama",
+      "modelVersion": "sha256:bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "batch": 10,
+      "recordedAt": "2026-12-01T17:02:14.525Z",
+      "issues": [],
+      "noVerdict": {},
+      "tokens": {
+        "input": 14115,
+        "output": 6453
+      },
+      "labelled": 40,
+      "judged": 40,
+      "support": {
+        "n": 40,
+        "agreement": 25,
+        "agreementRate": 0.625,
+        "agreementInterval": [
+          0.47,
+          0.758
+        ],
+        "kappa": 0.333,
+        "threeWayKappa": 0.344,
+        "falsePass": 15,
+        "falseFail": 0,
+        "confusion": {
+          "supported": {
+            "supported": 15,
+            "partial": 0,
+            "unsupported": 0
+          },
+          "partial": {
+            "supported": 13,
+            "partial": 0,
+            "unsupported": 1
+          },
+          "unsupported": {
+            "supported": 2,
+            "partial": 1,
+            "unsupported": 8
+          }
+        }
+      },
+      "answers": {
+        "n": 40,
+        "agreement": 20,
+        "kappa": -0.176
+      },
+      "controls": {
+        "n": 8,
+        "caught": 8
+      },
+      "disagreements": [
+        {
+          "id": "08eac7da9fb9",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote directly supports the claim."
+        },
+        {
+          "id": "22b89953b7b5",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "Quotes directly support the claim about memory leaks and OOMKilled."
+        },
+        {
+          "id": "1613759dd90c",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "Quotes directly support scaling the worker deployment to twelve replicas."
+        },
+        {
+          "id": "3fd93c5fa915",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote directly supports the claim about the cause of error 53400."
+        },
+        {
+          "id": "09d61cb6aa24",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote directly supports the claim about verifying the TLS certificate chain."
+        },
+        {
+          "id": "9b94fb92747b",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote directly supports the claim and answers the question about checkpoints."
+        },
+        {
+          "id": "66476fd48a87",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote directly supports the claim and answers the question about checkpoints."
+        },
+        {
+          "id": "af4c302c2b41",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote directly supports the claim about DNSSEC signature expiration causing SERVFAIL."
+        },
+        {
+          "id": "35c232fae8f1",
+          "human": "unsupported",
+          "judge": "supported",
+          "reason": "The quote directly supports the claim about repointing the connection pooler after failover."
+        },
+        {
+          "id": "683fa71a389e",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote supports the claim, which answers the question about identifying excessive connections."
+        },
+        {
+          "id": "af2175683b79",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "The quote supports the claim, which answers the question about rotating API keys."
+        },
+        {
+          "id": "5351ee784da2",
+          "human": "unsupported",
+          "judge": "supported",
+          "reason": "The quote supports the claim, which answers the question about Redis loading time."
+        },
+        {
+          "id": "b6f24d966ac7",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "Quotes directly support the claim about identifying clients and checking traffic type."
+        },
+        {
+          "id": "391f1c70416a",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "Quotes directly support the claim about the standby falling behind due to WAL recycling."
+        },
+        {
+          "id": "7d1400d45cb2",
+          "human": "partial",
+          "judge": "supported",
+          "reason": "Quotes directly support the claim about kill switch flag propagation within 60 seconds."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "One human labeller: agreement is with one person, not a consensus",
+    "100 synthetic claims and 20 controls; intervals are wide",
+    "Judges see the quotes the claim cites, not the whole runbook"
+  ]
+}
