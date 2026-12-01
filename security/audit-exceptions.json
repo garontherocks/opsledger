@@ -15,7 +15,7 @@
       "package": "glob",
       "severity": "moderate",
       "requiredAncestors": ["promptfoo"],
-      "reason": "Nested glob@11.1.0 installed only by dev dependency promptfoo@0.116.7. The fix requires promptfoo 0.125.1 (breaking); kept for M2 eval reproducibility. The runtime glob (via @fastify/static 10.1.10) is the patched 14.0.4. The eval profile does not pass AbortSignal-cancelled globs over untrusted directories.",
+      "reason": "Nested glob@11.1.0 installed only by dev dependency promptfoo@0.116.7. The fix requires promptfoo 0.125.1 (breaking); kept for M2 eval reproducibility. The runtime glob (via @fastify/static 10.1.10) is overridden to the patched 14.0.6 (2026-12-01). The eval profile does not pass AbortSignal-cancelled globs over untrusted directories.",
       "decided": "2026-11-06",
       "expires": "2027-02-06"
     },

@@ -105,7 +105,10 @@
   },
   "overrides": {
     "test-exclude": {
-      "glob": "14.0.4"
+      "glob": "14.0.6"
+    },
+    "@fastify/static": {
+      "glob": "14.0.6"
     },
     "typed-rest-client": {
       "qs": "6.17.1"
@@ -123,7 +126,8 @@
       "sharp": "0.35.5",
       "tmp": "0.2.7",
       "uuid": "11.1.1",
-      "mongoose": "9.11.4"
+      "mongoose": "9.11.4",
+      "engine.io": "6.6.12"
     },
     "drizzle-orm": "$drizzle-orm",
     "playwright": "$@playwright/test",
