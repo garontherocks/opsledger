@@ -113,6 +113,33 @@ npm run rag:eval
 It writes `recording-<model>-out1536.json` and `evidence/rag-eval-<model>-out1536.json` next to the product run, and CI
 replays both.
 
+## Ablation: 1536-token output budget (2026-12-01)
+
+Same machine, runtime, models, questions and prompt; only `num_predict` for structured output changes, 768 → 1536
+(lab variant `out1536`; the product keeps 768).
+
+| 67 questions | 8B · 768 | 8B · 1536 | 14B · 768 | 14B · 1536 |
+| --- | --- | --- | --- | --- |
+| Correct (95% CI) | 50 (0.63–0.84) | **63 (0.86–0.98)** | 57 (0.75–0.92) | **64 (0.88–0.99)** |
+| Held-out correct | 28 / 36 | 34 / 36 | 31 / 36 | 35 / 36 |
+| Rejected: truncated | 13 | **0** | 8 | **0** |
+| Rejected: invalid citation | 3 | 3 | 1 | 2 |
+| Cross-lingual correct | 2 / 8 | **8 / 8** | 5 / 8 | **8 / 8** |
+| Citation precision | 0.91 | 0.90 | 1.00 | 0.96 |
+| No-answer: accepted drafts | 0 / 13 | 0 / 13 | 0 / 13 | 0 / 13 |
+
+**Finding: the output budget, not the model, was the main failure.** Raising it removed every truncation and moved
+both models well above the trivial baseline (53). The 8B gained the most (+13), mainly on cross-lingual questions,
+whose longer Spanish answers had hit the budget. With the budget fixed, the 8B is within one question of the 14B.
+
+**What did not get worse:** both models still accepted no draft for any of the 13 questions without an answer, and
+invalid citations stayed rare (3 and 2), all rejected by the validator. The 14B's citation precision fell from 1.00 to
+0.96: longer answers cite a related runbook more often, which the deterministic checks cannot judge and the
+[calibrated judge](llm-judge.md) is meant to.
+
+**Decision:** recommend 1536 tokens for structured RAG answers. Changing the product default is a separate change with
+its own review (latency and the 32 KiB response cap); the lab evidence is the case for it.
+
 ## Tests (`tests/rag-eval.integration.test.ts`)
 
 - Canonical ids round-trip; invented ids survive unchanged.
