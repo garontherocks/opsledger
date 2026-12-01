@@ -118,10 +118,10 @@ export const SKILLS: Skill[] = [
   {
     id: 'agent-observability',
     name: 'Agent observability (OpenTelemetry GenAI)',
-    tool: 'OpenTelemetry · GenAI semantic conventions · trace-based tests',
+    tool: 'OpenTelemetry · GenAI semantic conventions · trace-based tests · Arize Phoenix',
     provenance: 'fixture',
-    note: 'Agent runs, model calls, embeddings, retrieval and MCP tool calls emit gen_ai spans; tests assert the trajectory on the spans and that no prompt or source text is exported.',
-    files: ['agent-tracing.unit.test.ts'],
+    note: 'Agent runs, model calls, embeddings, retrieval and MCP tool calls emit gen_ai spans; tests assert the trajectory on the spans and that no prompt or source text is exported. Recorded runs are exported over OTLP to a real Arize Phoenix, which classifies them from the standard attributes alone.',
+    files: ['agent-tracing.unit.test.ts', 'otlp-export.unit.test.ts', 'phoenix-interop.integration.test.ts'],
     steps: [],
     flows: [],
   },
