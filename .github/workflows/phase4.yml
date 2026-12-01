@@ -99,6 +99,17 @@ jobs:
         name: Retrieval golden set replayed with recorded embeddings (docs/retrieval-golden.md)
         run: npm run rag:golden
       - if: matrix.lane == 'api'
+        name: Agent traces read back by a real Arize Phoenix 21.0.0 (docs/observability.md)
+        env:
+          PHOENIX_TELEMETRY_ENABLED: 'false'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/phoenix"
+          "$RUNNER_TEMP/phoenix/bin/pip" install --quiet arize-phoenix==21.0.0
+          PHOENIX_WORKING_DIR="$RUNNER_TEMP/phoenix-data" "$RUNNER_TEMP/phoenix/bin/phoenix" serve > "$RUNNER_TEMP/phoenix.log" 2>&1 &
+          for attempt in $(seq 1 90); do curl -sf http://127.0.0.1:6006/healthz >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:6006/healthz >/dev/null || { tail -40 "$RUNNER_TEMP/phoenix.log"; exit 1; }
+          PHOENIX_URL=http://127.0.0.1:6006 npm run traces:phoenix-test
+      - if: matrix.lane == 'api'
         run: node scripts/run-feed/record-step.mjs quality-baseline -- env -u TEST_DATABASE_URL npm run quality:baseline | tee evidence/phase10-ci-baseline.log
       - if: matrix.lane == 'api'
         name: Coverage of the API and contracts across the API lane
