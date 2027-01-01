@@ -107,7 +107,7 @@ jobs:
           PHOENIX_TELEMETRY_ENABLED: 'false'
         run: |
           python3 -m venv "$RUNNER_TEMP/phoenix"
-          "$RUNNER_TEMP/phoenix/bin/pip" install --quiet arize-phoenix==21.0.0
+          "$RUNNER_TEMP/phoenix/bin/pip" install --quiet arize-phoenix==21.0.0 opentelemetry-sdk==1.45.0 opentelemetry-exporter-otlp==1.45.0
           PHOENIX_WORKING_DIR="$RUNNER_TEMP/phoenix-data" "$RUNNER_TEMP/phoenix/bin/phoenix" serve > "$RUNNER_TEMP/phoenix.log" 2>&1 &
           for attempt in $(seq 1 90); do curl -sf http://127.0.0.1:6006/healthz >/dev/null && break; sleep 1; done
           curl -sf http://127.0.0.1:6006/healthz >/dev/null || { tail -40 "$RUNNER_TEMP/phoenix.log"; exit 1; }
