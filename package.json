@@ -139,7 +139,10 @@
       "mongoose": "9.14.2",
       "engine.io": "6.6.13",
       "glob": "15.0.21",
-      "axios": "1.23.0"
+      "axios": "1.23.0",
+      "rimraf": {
+        "glob": "7.2.3"
+      }
     },
     "drizzle-orm": "$drizzle-orm",
     "playwright": "$@playwright/test",

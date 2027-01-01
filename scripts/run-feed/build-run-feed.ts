@@ -303,7 +303,7 @@ export function buildFeed(input: BuildInput) {
     totals: totalsOf(collected),
     suites,
     environment: {
-      database: 'PostgreSQL 18.6 + pgvector 0.8.7',
+      database: 'PostgreSQL 19.0 + pgvector 0.8.7',
       browsers: ['Chromium'],
       runner: 'Linux X64 · Windows',
       node: input.node,

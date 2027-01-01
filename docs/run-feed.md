@@ -21,7 +21,7 @@ Anything unmapped still appears, under "Other checks", instead of disappearing.
 
 | Skill | Provenance | Evidence in CI |
 | --- | --- | --- |
-| Product contracts & data integrity | deterministic | Domain and integration tests on PostgreSQL 18.6, quality baseline |
+| Product contracts & data integrity | deterministic | Domain and integration tests on PostgreSQL 19.0, quality baseline |
 | Product UI end to end | deterministic | Playwright flows on Chromium, lifecycle regression on five fresh server lifetimes |
 | Structured output contracts | fixture | Strict JSON contracts, refusals, assistance API and UI |
 | RAG, embeddings & citations | fixture | Fixed vectors, citation spans, source versions, M2 harness retrieval metrics |

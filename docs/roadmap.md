@@ -266,7 +266,7 @@ Cost below means software/license cost for personal local learning; hardware, el
 | Runtime | Node.js 24 LTS; TS strict | Node 26 Current gains little for this lab | $0; native | Stable LTS; pin patch; do not use EOL Node |
 | UI | React 19 + Vite 8; selected | Next.js introduces SSR/server component surfaces not needed; Vue is viable but adds different conventions | $0; native | Mature; focus on state/error/accessibility rather than frontend depth |
 | API | Fastify 5 modular monolith | NestJS adds framework ceremony; Express requires more conventions | $0; native | Schemas and injection testing; plugin compatibility needs spike |
-| Data | PostgreSQL 18 supported line | SQLite is simpler but reduces concurrency/vector parity; no second DB | $0; Compose | Transactions, indexing, migrations; operational responsibility |
+| Data | PostgreSQL 19 supported line | SQLite is simpler but reduces concurrency/vector parity; no second DB | $0; Compose | Transactions, indexing, migrations; operational responsibility |
 | Query | Drizzle; provisional stable release | Prisma is viable; Kysely + manual SQL is fallback if compatible Drizzle requires prerelease | $0; native | SQL visibility; inspect migrations, never blindly push shared schema |
 | Validation | Zod 4 + reviewed JSON Schema | TypeBox has official Fastify provider; avoid two independent schemas for one DTO | $0; native | Cross-layer reuse; Zod conversion/provider compatibility is a Phase 0 gate |
 | Auth | Better Auth; provisional | Managed auth adds network/cost; own password/session implementation adds security burden | $0 core; local | Documented Fastify integration; own domain authorization still required |

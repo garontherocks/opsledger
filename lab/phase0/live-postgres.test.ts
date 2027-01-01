@@ -24,7 +24,7 @@ test('real PostgreSQL migration, auth cookie and revocation', { skip: !databaseU
   const baseURL = 'http://localhost:3100';
   try {
     const version = await pool.query<{ server_version: string }>('show server_version');
-    assert.ok(version.rows[0]?.server_version.startsWith('18.6'), 'Target PostgreSQL patch differs');
+    assert.ok(version.rows[0]?.server_version.startsWith('19.0'), 'Target PostgreSQL patch differs');
     await migrate(db, { migrationsFolder: './migrations' });
     await migrate(db, { migrationsFolder: './migrations' });
     const auth = betterAuth({
