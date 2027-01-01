@@ -27,6 +27,8 @@ The existing browser runner launches a separate server per flow. AI/embedding br
 
 ## Local deterministic product with native database
 
+If you already have a PostgreSQL 18 volume, [migrate it](../postgres-upgrade.md) first.
+
 Requires Docker and a private local `.env`; [example keys](../../.env.example) are placeholders, not usable secrets. Generate your own DB password and auth secret, use an owned empty database and private storage, and keep AI/embedding/QA flags off initially. Export the locally chosen `DB_PASSWORD` for Compose without printing it.
 
 ```bash
@@ -48,7 +50,7 @@ Credential-free fixture regressions (`npm run ai:regression`, `npm run mcp:test`
 
 ## n8n lab
 
-Follow [the bounded lab guide](../../lab/n8n/README.md), unchanged pinned n8n `2.42.6` and PostgreSQL `18.6` with pgvector `0.8.7`. The actual smoke is `npm run m5:n8n-smoke` and requires its documented database/runtime setup. Credentials are operator-created local references; the checked-in export contains no values. Do not expose n8n administration, local model endpoints or the QA bridge publicly. n8n orchestration is not QA authority or an OS sandbox.
+Follow [the bounded lab guide](../../lab/n8n/README.md), unchanged pinned n8n `2.42.6` and PostgreSQL `19.0` with pgvector `0.8.7`. The actual smoke is `npm run m5:n8n-smoke` and requires its documented database/runtime setup. Credentials are operator-created local references; the checked-in export contains no values. Do not expose n8n administration, local model endpoints or the QA bridge publicly. n8n orchestration is not QA authority or an OS sandbox.
 
 CI authenticates Docker Hub pulls using repository secrets before access, password-stdin and an ephemeral Docker config with cleanup. Manual users may need their own registry credentials/rate-limit capacity; tags remain mutable. Do not alter a pin or skip runtime validation to obtain green.
 

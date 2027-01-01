@@ -187,7 +187,7 @@ test('feed groups results by skill with provenance, lanes and totals', () => {
   assert.equal(byId['other']!.tests[0]!.name, 'new thing', 'unmapped results stay visible instead of disappearing');
   assert.deepEqual(
     byId['mcp-contract']!.targets.map(t => t.name),
-    ['API lane · PostgreSQL 18.6 + pgvector'],
+    ['API lane · PostgreSQL 19.0 + pgvector'],
   );
   assert.deepEqual(feed.window, {
     startedAt: '2026-11-12T00:00:00.000Z',

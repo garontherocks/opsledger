@@ -229,7 +229,7 @@ export const STEP_COMMANDS: Record<string, string> = {
 };
 
 export const LANES: Record<string, string> = {
-  api: 'API lane · PostgreSQL 18.6 + pgvector',
+  api: 'API lane · PostgreSQL 19.0 + pgvector',
   browser: 'Browser lane · Chromium',
   windows: 'Windows',
 };

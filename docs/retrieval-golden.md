@@ -76,7 +76,7 @@ The script refuses to run if the Ollama version differs from `OLLAMA_EXPECTED_VE
 differs from `EMBEDDING_DIGEST`. It writes only `tests/fixtures/retrieval-golden-v1/embeddings.json`.
 
 Optionally replay locally (embedded PGlite, no Docker needed): `npm run rag:golden`. Then commit and push the
-recording; CI replays it on native PostgreSQL 18.6 with pgvector. After the first green run, the measured metrics
+recording; CI replays it on native PostgreSQL 19.0 with pgvector. After the first green run, the measured metrics
 become `baseline.json`.
 
 Re-record whenever the corpus, the queries, the chunker or the embedding model changes, and update the baseline in
