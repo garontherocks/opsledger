@@ -31,7 +31,9 @@ export class GeminiProvider implements TextProvider {
   private key: string;
   private maxOutputTokens: number;
   modelVersion = '';
-  constructor(model: string, key: string, maxOutputTokens = 4096) {
+  private retryBaseMs: number;
+  constructor(model: string, key: string, maxOutputTokens = 4096, retryBaseMs = 15000) {
+    this.retryBaseMs = retryBaseMs;
     if (!/^[a-z0-9.-]+$/.test(model))
       throw new Error('Gemini model ids are lower-case letters, digits, dots and dashes');
     if (!key) throw new Error('Set GEMINI_API_KEY in .env');
@@ -72,6 +74,11 @@ export class GeminiProvider implements TextProvider {
           continue;
         }
         throw new QuotaExhausted(message.slice(0, 300));
+      }
+      // 500 and 503 mean the service is overloaded or briefly unavailable: wait and retry, 15 s, 30 s, then 60 s.
+      if ((response.status === 503 || response.status === 500) && attempt < 3) {
+        await new Promise(resolve => setTimeout(resolve, this.retryBaseMs * 2 ** attempt));
+        continue;
       }
       if (!response.ok) throw new Error(`gemini_${response.status}: ${(body.error?.message ?? '').slice(0, 300)}`);
       const candidate = body.candidates?.[0];

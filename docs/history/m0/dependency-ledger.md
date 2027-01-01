@@ -55,3 +55,7 @@ PostgreSQL 18.6 / pgvector 0.8.7 source-hash-verified image builds and all 82 na
 ## Audit gate and patch pins — 2026-11-06
 
 Lockfile-only `npm audit fix` (no --force). Exact patch pins zod 4.6.6, @fastify/static 10.1.10 (glob 14.0.4) and fastify 5.12.8; scoped override @modelcontextprotocol/node → @hono/node-server 2.1.6 (2.1.2 of that package ships identical code and declares ^2.1.3 compatible). Promptfoo stays exact 0.116.7. Remaining dev-only zod/glob (via Promptfoo) and minimatch (via eslint/typescript-eslint/Promptfoo) advisories are scoped, expiring exceptions in security/audit-exceptions.json, enforced by scripts/audit-gate.ts. See ADR 0019.
+
+## Dependabot consolidation and audit overrides — 2027-01-01
+
+Merged the open Dependabot bumps (@fastify/static 11.0.0, vite 8.4.6, better-auth 1.7.29, pg-boss 12.40.0, PGlite 0.6.1, @playwright/test 1.65.1 and the rest of the group). Advisories published since 2026-12-01 are patched through overrides rather than excepted: ws 8.23.4, hono 4.13.28, glob 15.0.21 (@fastify/static, test-exclude, Promptfoo) and, scoped to Promptfoo, axios 1.23.0, mongoose 9.14.2, engine.io 6.6.13 and fast-xml-parser 5.12.2. Promptfoo stays exact 0.116.7 (ADR 0019). The GHSA-3g3m-2fjr-6pw4 glob exception is no longer needed and was removed.

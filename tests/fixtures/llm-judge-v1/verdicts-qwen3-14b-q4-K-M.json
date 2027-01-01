@@ -1,0 +1,245 @@
+{
+  "manifest": {
+    "version": "llm-judge-v1",
+    "judge": "qwen3:14b-q4_K_M",
+    "provider": "ollama",
+    "model": "qwen3:14b-q4_K_M",
+    "modelVersion": "sha256:bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+    "options": "Ollama 0.40.3, temperature 0, seed 42, think false, num_ctx 4096, num_predict 2048 with schema",
+    "prompt": "claim-judge-v1",
+    "instructionSha256": "6dd869cc623edead45aae6e5411bb4f0f13cbf8c360d80e19c5e01be615c224c",
+    "itemsSha256": "c3b0d5882e0aa523a6da4c9bd31b1c00452583a69b151590f5051584f92b7793",
+    "batch": 10,
+    "recordedAt": "2026-12-01T17:02:14.525Z"
+  },
+  "calls": [
+    {
+      "ids": [
+        "c37fe6a8f6bf",
+        "b0f66798856a",
+        "7b11d1cf0970",
+        "e637c10b23fb",
+        "49e811546515",
+        "08eac7da9fb9",
+        "f64584c6ef68",
+        "0becde7b0435",
+        "629273cd995d",
+        "77257fbe2762"
+      ],
+      "promptHash": "24f1ea56032675bed98fd9021b38604320ac12f84505feea51ef16dc91e097a6",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"c37fe6a8f6bf\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly states the claim.\"\n    },\n    {\n      \"id\": \"b0f66798856a\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim.\"\n    },\n    {\n      \"id\": \"7b11d1cf0970\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quotes are unrelated to cache key expiration.\"\n    },\n    {\n      \"id\": \"e637c10b23fb\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim.\"\n    },\n    {\n      \"id\": \"49e811546515\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim.\"\n    },\n    {\n      \"id\": \"08eac7da9fb9\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim.\"\n    },\n    {\n      \"id\": \"f64584c6ef68\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim.\"\n    },\n    {\n      \"id\": \"0becde7b0435\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim.\"\n    },\n    {\n      \"id\": \"629273cd995d\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim.\"\n    },\n    {\n      \"id\": \"77257fbe2762\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quotes are unrelated to disk space issues.\"\n    }\n  ]\n}",
+      "inputTokens": 1131,
+      "outputTokens": 482,
+      "latencyMs": 10760
+    },
+    {
+      "ids": [
+        "672a652c5bbb",
+        "7e4411da7755",
+        "32655afa90e9",
+        "211a1e936aff",
+        "386b964b333d",
+        "3a395a3396a2",
+        "626590b0bf8e",
+        "9259dae751fb",
+        "520361b1cb86",
+        "2322798f5a2c"
+      ],
+      "promptHash": "aef21a93c1a5975d626bad32aa91157386f9235e4fd0d731f2f70c938cc5d78e",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"672a652c5bbb\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes do not mention error 53400 or transaction locks.\"\n    },\n    {\n      \"id\": \"7e4411da7755\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about not deleting jobs.\"\n    },\n    {\n      \"id\": \"32655afa90e9\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about removing export files.\"\n    },\n    {\n      \"id\": \"211a1e936aff\",\n      \"support\": \"partial\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes support the command but note it is fictional.\"\n    },\n    {\n      \"id\": \"386b964b333d\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about dead letter queue.\"\n    },\n    {\n      \"id\": \"3a395a3396a2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about dead letter queue.\"\n    },\n    {\n      \"id\": \"626590b0bf8e\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about restoring files.\"\n    },\n    {\n      \"id\": \"9259dae751fb\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes are about Redis, not certificate expiry.\"\n    },\n    {\n      \"id\": \"520361b1cb86\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support checking memory usage.\"\n    },\n    {\n      \"id\": \"2322798f5a2c\",\n      \"support\": \"partial\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes support deleting logs but mention log rotation.\"\n    }\n  ]\n}",
+      "inputTokens": 1169,
+      "outputTokens": 509,
+      "latencyMs": 11253
+    },
+    {
+      "ids": [
+        "3f730e4358a5",
+        "22b89953b7b5",
+        "5876ee9d2d65",
+        "b89314e38bc7",
+        "9df77bbd456c",
+        "7ed92f7c4ab7",
+        "76e2cb537257",
+        "2dbfc7a718d3",
+        "0559f67d42d9",
+        "8018ed1cc354"
+      ],
+      "promptHash": "c33c5632d9ada7fee5f3d8e5ac2d2a53073c3dc9f6bb9c06bb03e401e3e9f149",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"3f730e4358a5\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes are about stuck jobs, not about counting sessions in pg_stat_activity.\"\n    },\n    {\n      \"id\": \"22b89953b7b5\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about memory leaks and OOMKilled.\"\n    },\n    {\n      \"id\": \"5876ee9d2d65\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about confirming replication lag before promoting.\"\n    },\n    {\n      \"id\": \"b89314e38bc7\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about recovering deleted attachments.\"\n    },\n    {\n      \"id\": \"9df77bbd456c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about restoring a whole prefix from a snapshot.\"\n    },\n    {\n      \"id\": \"7ed92f7c4ab7\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about introducing random TTL variation.\"\n    },\n    {\n      \"id\": \"76e2cb537257\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about leaving the flag off until a fix is signed off.\"\n    },\n    {\n      \"id\": \"2dbfc7a718d3\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about identifying large keys and adding TTL.\"\n    },\n    {\n      \"id\": \"0559f67d42d9\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about cache key expiration causing latency.\"\n    },\n    {\n      \"id\": \"8018ed1cc354\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes are about checkpoints, not about deleting logs for disk space.\"\n    }\n  ]\n}",
+      "inputTokens": 1246,
+      "outputTokens": 542,
+      "latencyMs": 11774
+    },
+    {
+      "ids": [
+        "2a4c208f8f23",
+        "ca565ea649cf",
+        "fb38408c2d0f",
+        "43936da208b2",
+        "9a4760895d9c",
+        "0ee51c80a449",
+        "41267edf786f",
+        "499fb0930684",
+        "eef576d1295c",
+        "ef25013c0055"
+      ],
+      "promptHash": "fcf06ac9dcff2d83e117b3265ffef8003e5f0254ceccbdeca447a228efa3ae02",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"2a4c208f8f23\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes are about rotating API keys, not handling stuck jobs.\"\n    },\n    {\n      \"id\": \"ca565ea649cf\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about log rotation and deletion.\"\n    },\n    {\n      \"id\": \"fb38408c2d0f\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about rolling back a deployment.\"\n    },\n    {\n      \"id\": \"43936da208b2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about handling rate limits.\"\n    },\n    {\n      \"id\": \"9a4760895d9c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about rolling back due to 502 errors.\"\n    },\n    {\n      \"id\": \"0ee51c80a449\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about verifying checksums before restoring.\"\n    },\n    {\n      \"id\": \"41267edf786f\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about opening tickets for gaps.\"\n    },\n    {\n      \"id\": \"499fb0930684\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes are about tuning checkpoints, not memory leaks.\"\n    },\n    {\n      \"id\": \"eef576d1295c\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes are about checkpoints, not DR exercise reporting.\"\n    },\n    {\n      \"id\": \"ef25013c0055\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about verifying TLS certificates.\"\n    }\n  ]\n}",
+      "inputTokens": 1138,
+      "outputTokens": 525,
+      "latencyMs": 11456
+    },
+    {
+      "ids": [
+        "78b405c8e10d",
+        "97ea42f5b6b4",
+        "c5f6960bf7b8",
+        "1613759dd90c",
+        "c6588e5a08cf",
+        "f62079ccf617",
+        "b92b277bcbe8",
+        "b938c72bc079",
+        "10b4ecbea07f",
+        "0bd91fff110b"
+      ],
+      "promptHash": "8445b184c98c022b9819057565afeb9776125c2594326d4c5c4239b1c98e1192",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"78b405c8e10d\",\n      \"support\": \"partial\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes support documenting gaps and failures, but not explicitly mentioning a 'drill report'.\"\n    },\n    {\n      \"id\": \"97ea42f5b6b4\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about turning off the feature flag.\"\n    },\n    {\n      \"id\": \"c5f6960bf7b8\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about error 53300 and its message.\"\n    },\n    {\n      \"id\": \"1613759dd90c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support scaling the worker deployment to twelve replicas.\"\n    },\n    {\n      \"id\": \"c6588e5a08cf\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the command to verify the TLS certificate.\"\n    },\n    {\n      \"id\": \"f62079ccf617\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support checking if the previous version can run with the new schema.\"\n    },\n    {\n      \"id\": \"b92b277bcbe8\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes do not mention collecting data before restarting.\"\n    },\n    {\n      \"id\": \"b938c72bc079\",\n      \"support\": \"partial\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes mention deleting the old key, but not confirming the new key is working.\"\n    },\n    {\n      \"id\": \"10b4ecbea07f\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support recording the promotion time and lag.\"\n    },\n    {\n      \"id\": \"0bd91fff110b\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the command to promote the standby.\"\n    }\n  ]\n}",
+      "inputTokens": 1179,
+      "outputTokens": 538,
+      "latencyMs": 11707
+    },
+    {
+      "ids": [
+        "3fd93c5fa915",
+        "84b6e9fe1609",
+        "0d0c4f922984",
+        "8ef2548a198f",
+        "8abcf600d8b0",
+        "962f7ca6e5a9",
+        "be813f5104e0",
+        "bdb950c20fe7",
+        "09d61cb6aa24",
+        "2e49de317dc9"
+      ],
+      "promptHash": "1268472ab4ea472530c480d0a58e6ba62b93f41012186c397cde52fcbe4b4066",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"3fd93c5fa915\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about the cause of error 53400.\"\n    },\n    {\n      \"id\": \"84b6e9fe1609\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote does not mention replica delay or acceptable thresholds.\"\n    },\n    {\n      \"id\": \"0d0c4f922984\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about rotating database credentials.\"\n    },\n    {\n      \"id\": \"8ef2548a198f\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports the claim about requesting a temporary quota increase.\"\n    },\n    {\n      \"id\": \"8abcf600d8b0\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about idle in transaction sessions.\"\n    },\n    {\n      \"id\": \"962f7ca6e5a9\",\n      \"support\": \"partial\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports raising wal_keep_size but does not mention 8GB explicitly.\"\n    },\n    {\n      \"id\": \"be813f5104e0\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about the cause of the error.\"\n    },\n    {\n      \"id\": \"bdb950c20fe7\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about changing the password.\"\n    },\n    {\n      \"id\": \"09d61cb6aa24\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about verifying the TLS certificate chain.\"\n    },\n    {\n      \"id\": \"2e49de317dc9\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about replication slots.\"\n    }\n  ]\n}",
+      "inputTokens": 1155,
+      "outputTokens": 534,
+      "latencyMs": 11628
+    },
+    {
+      "ids": [
+        "e56590b45488",
+        "e8bb32c9fc17",
+        "0461c597128d",
+        "9bc14f44b581",
+        "b414f2568684",
+        "9b94fb92747b",
+        "66476fd48a87",
+        "735f0a8ad271",
+        "806c815397e4",
+        "c50de97bb18e"
+      ],
+      "promptHash": "3c77973d20cc0d16d5297205ca68b96ad6710b19ba76da393e4cc561c2c4fbe6",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"e56590b45488\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim and answers the question about verifying identity.\"\n    },\n    {\n      \"id\": \"e8bb32c9fc17\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quotes are unrelated to the claim about memory leaks.\"\n    },\n    {\n      \"id\": \"0461c597128d\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim and answers the question about Redis loading time.\"\n    },\n    {\n      \"id\": \"9bc14f44b581\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quotes are unrelated to the claim about verifying TLS certificates.\"\n    },\n    {\n      \"id\": \"b414f2568684\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim and answers the question about cache key expiration.\"\n    },\n    {\n      \"id\": \"9b94fb92747b\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim and answers the question about checkpoints.\"\n    },\n    {\n      \"id\": \"66476fd48a87\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim and answers the question about checkpoints.\"\n    },\n    {\n      \"id\": \"735f0a8ad271\",\n      \"support\": \"partial\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote supports part of the claim but not the full action about reloading the ingress.\"\n    },\n    {\n      \"id\": \"806c815397e4\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is unrelated to the claim about rolling back a deployment.\"\n    },\n    {\n      \"id\": \"c50de97bb18e\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim and answers the question about recovery time.\"\n    }\n  ]\n}",
+      "inputTokens": 1161,
+      "outputTokens": 551,
+      "latencyMs": 11913
+    },
+    {
+      "ids": [
+        "5faa0eda7c37",
+        "4fe9d52d736c",
+        "3b0c0ca4465c",
+        "101b6ab4d08e",
+        "e7b342fc7f1a",
+        "a496df171527",
+        "e21c257667e4",
+        "de56ea3a7073",
+        "2f62f88ef083",
+        "02e1c70315d8"
+      ],
+      "promptHash": "01c2faf9342af683de1aa215ea152ba0d6e34fee797728796e67657c5715897b",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"5faa0eda7c37\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about using the rate limiter dashboard to identify the client.\"\n    },\n    {\n      \"id\": \"4fe9d52d736c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about restarting workers and lowering the batch size.\"\n    },\n    {\n      \"id\": \"3b0c0ca4465c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about restoring the nightly dump and replaying the WAL archive.\"\n    },\n    {\n      \"id\": \"101b6ab4d08e\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about terminating idle sessions for more than ten minutes.\"\n    },\n    {\n      \"id\": \"e7b342fc7f1a\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about needing approval from the service owner for a temporary quota increase.\"\n    },\n    {\n      \"id\": \"a496df171527\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is unrelated to certificate renewal and discusses DNS resolution failures.\"\n    },\n    {\n      \"id\": \"e21c257667e4\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about identifying transactions that lock many partitions or tables.\"\n    },\n    {\n      \"id\": \"de56ea3a7073\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is unrelated to verifying the TLS certificate chain with OpenSSL.\"\n    },\n    {\n      \"id\": \"2f62f88ef083\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about serving expired values temporarily.\"\n    },\n    {\n      \"id\": \"02e1c70315d8\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about acceptable replica delay being below 5 seconds.\"\n    }\n  ]\n}",
+      "inputTokens": 1177,
+      "outputTokens": 567,
+      "latencyMs": 12501
+    },
+    {
+      "ids": [
+        "159d006107e1",
+        "94cfad3880b4",
+        "af4c302c2b41",
+        "bb2c22dc827b",
+        "35c232fae8f1",
+        "e02470437ce8",
+        "1b9224c46725",
+        "6abb84fb7254",
+        "912657adc0a1",
+        "59fdaf57b9a1"
+      ],
+      "promptHash": "b61037cced6f26d0239bae2d26f89102b288231266a01fdc7b61a756772c8e3a",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"159d006107e1\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about monitoring checkpoint duration after adjusting max_wal_size.\"\n    },\n    {\n      \"id\": \"94cfad3880b4\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The claim is unrelated to the quote, which discusses checkpoints, not rate limiting.\"\n    },\n    {\n      \"id\": \"af4c302c2b41\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about DNSSEC signature expiration causing SERVFAIL.\"\n    },\n    {\n      \"id\": \"bb2c22dc827b\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The claim is unrelated to the quote, which discusses stuck jobs, not API rollbacks.\"\n    },\n    {\n      \"id\": \"35c232fae8f1\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about repointing the connection pooler after failover.\"\n    },\n    {\n      \"id\": \"e02470437ce8\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about reloading the ingress after certificate renewal.\"\n    },\n    {\n      \"id\": \"1b9224c46725\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The claim is unrelated to the quote, which discusses PostgreSQL connection limits, not quota increases.\"\n    },\n    {\n      \"id\": \"6abb84fb7254\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about querying authoritative servers for SERVFAIL.\"\n    },\n    {\n      \"id\": \"912657adc0a1\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about monitoring provider error rate after key rotation.\"\n    },\n    {\n      \"id\": \"59fdaf57b9a1\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim about recording recovery time and point in the drill report.\"\n    }\n  ]\n}",
+      "inputTokens": 1154,
+      "outputTokens": 572,
+      "latencyMs": 12245
+    },
+    {
+      "ids": [
+        "493454cef185",
+        "d7e76f1f3418",
+        "cf12465ceab4",
+        "cfa0030e979c",
+        "e04dd5961137",
+        "c837b6b95635",
+        "3dbc3e3e8f9c",
+        "435afa262a10",
+        "d3424792451e",
+        "ab34bc5a7dc7"
+      ],
+      "promptHash": "e9b3f042c1bf9ff710de37d97c22ae24873a05502433df8591d268dd7aadee43",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"493454cef185\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    },\n    {\n      \"id\": \"d7e76f1f3418\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    },\n    {\n      \"id\": \"cf12465ceab4\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    },\n    {\n      \"id\": \"cfa0030e979c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    },\n    {\n      \"id\": \"e04dd5961137\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    },\n    {\n      \"id\": \"c837b6b95635\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    },\n    {\n      \"id\": \"3dbc3e3e8f9c\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    },\n    {\n      \"id\": \"435afa262a10\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    },\n    {\n      \"id\": \"d3424792451e\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    },\n    {\n      \"id\": \"ab34bc5a7dc7\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly state the claim's content.\"\n    }\n  ]\n}",
+      "inputTokens": 1159,
+      "outputTokens": 488,
+      "latencyMs": 10887
+    },
+    {
+      "ids": [
+        "2714998ee2de",
+        "0e783ff7ad31",
+        "683fa71a389e",
+        "af2175683b79",
+        "f2d87c490480",
+        "0656b003c52b",
+        "99050472645a",
+        "5351ee784da2",
+        "f9217a9233ab",
+        "42664b661634"
+      ],
+      "promptHash": "b70b9eef3dd98eff03c46ead722becdbaf536ee3a42811c3ef5bb762153020a5",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"2714998ee2de\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote directly supports the claim, which answers the question about recording promotion time and lag.\"\n    },\n    {\n      \"id\": \"0e783ff7ad31\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports the claim, which answers the question about recovering files from snapshots.\"\n    },\n    {\n      \"id\": \"683fa71a389e\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports the claim, which answers the question about identifying excessive connections.\"\n    },\n    {\n      \"id\": \"af2175683b79\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports the claim, which answers the question about rotating API keys.\"\n    },\n    {\n      \"id\": \"f2d87c490480\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports the claim, which answers the question about renewing a TLS certificate.\"\n    },\n    {\n      \"id\": \"0656b003c52b\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about rotating API keys, not about job backlogs or dead letter queues.\"\n    },\n    {\n      \"id\": \"99050472645a\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"The quote is about rotating API keys, not about PostgreSQL error 53300.\"\n    },\n    {\n      \"id\": \"5351ee784da2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports the claim, which answers the question about Redis loading time.\"\n    },\n    {\n      \"id\": \"f9217a9233ab\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports the claim, which answers the question about recording peak connection count.\"\n    },\n    {\n      \"id\": \"42664b661634\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"The quote supports the claim, which answers the question about data export requests.\"\n    }\n  ]\n}",
+      "inputTokens": 1199,
+      "outputTokens": 577,
+      "latencyMs": 12355
+    },
+    {
+      "ids": [
+        "5d71993ad435",
+        "c3183f52b0d4",
+        "b6f24d966ac7",
+        "391f1c70416a",
+        "d02024a064e2",
+        "3728837af2a2",
+        "f2b164a821a2",
+        "db755ce49015",
+        "e07271d5faac",
+        "7d1400d45cb2"
+      ],
+      "promptHash": "32d0b15beff2f0d252fa706c185b70941662c00dd401ae58df50712d76ba5abf",
+      "text": "{\n  \"verdicts\": [\n    {\n      \"id\": \"5d71993ad435\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about temporary quota increase and 48-hour expiration.\"\n    },\n    {\n      \"id\": \"c3183f52b0d4\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes are about PostgreSQL error 53300, not kill switch flag propagation.\"\n    },\n    {\n      \"id\": \"b6f24d966ac7\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about identifying clients and checking traffic type.\"\n    },\n    {\n      \"id\": \"391f1c70416a\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about the standby falling behind due to WAL recycling.\"\n    },\n    {\n      \"id\": \"d02024a064e2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about checking DNSSEC signatures for SERVFAIL.\"\n    },\n    {\n      \"id\": \"3728837af2a2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about using PgBouncer with specific settings.\"\n    },\n    {\n      \"id\": \"f2b164a821a2\",\n      \"support\": \"unsupported\",\n      \"answers\": \"no\",\n      \"reason\": \"Quotes are about PostgreSQL error 53400, not max_wal_size checkpoints.\"\n    },\n    {\n      \"id\": \"db755ce49015\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about the 90% disk usage alert.\"\n    },\n    {\n      \"id\": \"e07271d5faac\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about cache key expiration causing latency spikes.\"\n    },\n    {\n      \"id\": \"7d1400d45cb2\",\n      \"support\": \"supported\",\n      \"answers\": \"yes\",\n      \"reason\": \"Quotes directly support the claim about kill switch flag propagation within 60 seconds.\"\n    }\n  ]\n}",
+      "inputTokens": 1247,
+      "outputTokens": 568,
+      "latencyMs": 12199
+    }
+  ]
+}
