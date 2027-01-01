@@ -52,7 +52,7 @@ model runs. Each model reply waits its recorded latency, so the timeline matches
 all three versions); `--latency-scale 0` replays instantly, `--prompt qa-direct-v3` picks one version.
 
 ```powershell
-# Phoenix 21.0.0 in Docker (or: pip install arize-phoenix==21.0.0; phoenix serve)
+# Phoenix 21.0.0 in Docker (or: pip install arize-phoenix==21.0.0 opentelemetry-sdk==1.45.0 opentelemetry-exporter-otlp==1.45.0; phoenix serve)
 docker run --rm -p 6006:6006 -e PHOENIX_TELEMETRY_ENABLED=false arizephoenix/phoenix:version-21.0.0
 npm run traces:replay
 # open http://localhost:6006
