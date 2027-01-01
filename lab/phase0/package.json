@@ -11,25 +11,25 @@
     "test:live": "node --experimental-strip-types --test live-postgres.test.ts"
   },
   "dependencies": {
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vite": "8.4.6",
-    "@vitejs/plugin-react": "6.3.0",
-    "fastify": "5.12.8",
+    "@vitejs/plugin-react": "6.4.0",
+    "fastify": "5.12.10",
     "zod": "4.6.7",
     "fastify-type-provider-zod": "7.0.0",
-    "@fastify/swagger": "9.9.5",
-    "better-auth": "1.7.29",
-    "@better-auth/drizzle-adapter": "1.7.29",
+    "@fastify/swagger": "9.10.0",
+    "better-auth": "1.7.32",
+    "@better-auth/drizzle-adapter": "1.7.32",
     "drizzle-orm": "0.45.4",
     "drizzle-kit": "0.31.11",
     "pg": "8.23.1",
     "@types/pg": "8.23.1",
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.66.1"
   },
   "overrides": {
     "@esbuild-kit/core-utils": {
